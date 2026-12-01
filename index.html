@@ -973,7 +973,7 @@ input,select,textarea{font-size:16px}
   const save=navigator.connection&&navigator.connection.saveData;
   const small=matchMedia("(max-width:760px)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(save||still)return;
-  v.src=small?"video/hero-480.mp4":"video/hero-720.mp4";
+  v.src=small?"video/hero-480.mp4":"video/hero-720.mp4";v.preload="auto";v.load();v.play().then(()=>{b.hidden=false}).catch(()=>{});
   v.addEventListener("canplay",()=>{v.play().catch(()=>{});b.hidden=false},{once:true});
   v.addEventListener("error",()=>{v.remove()},{once:true});
   b.onclick=()=>{if(v.paused){v.play();b.textContent="Pausa video"}else{v.pause();b.textContent="Riproduci video"}};
