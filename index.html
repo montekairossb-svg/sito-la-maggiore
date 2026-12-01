@@ -488,14 +488,19 @@ input,select,textarea{font-size:16px}
 .burger[aria-expanded="true"] .bl:nth-child(2){opacity:0;transform:translateX(8px)}
 .burger[aria-expanded="true"] .bl:nth-child(3){top:22px;transform:rotate(-45deg)}
 .burger:focus-visible{outline:3px solid #e39a3b;outline-offset:3px}
-.mnav{position:fixed;left:0;right:0;bottom:0;top:var(--mtop,70px);z-index:49;visibility:hidden;pointer-events:none}
+.mnav{position:fixed;inset:0;height:100vh;height:100dvh;z-index:65;visibility:hidden;pointer-events:none}
 .mnav::before{content:"";position:absolute;inset:0;background:rgba(17,22,51,.5);opacity:0;transition:opacity .3s}
-.mnav-in{position:absolute;inset:0;background:#283c80;color:#f7f2e8;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;clip-path:circle(0 at calc(100% - 40px) 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:8px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 22px) max(20px,env(safe-area-inset-left,0px))}
+.mnav-in{position:absolute;inset:0;background:#283c80;color:#f7f2e8;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 22px) max(20px,env(safe-area-inset-left,0px))}
 .mnav-in::after{content:"";position:absolute;right:0;bottom:0;width:min(300px,80%);height:300px;pointer-events:none;background:radial-gradient(circle at 100% 100%,transparent 0 210px,#283c80 300px),repeating-radial-gradient(circle at 100% 100%,rgba(247,242,232,.08) 0 1.5px,transparent 1.5px 22px)}
 .mnav.open{visibility:visible;pointer-events:auto}
 .mnav.open::before{opacity:1}
-.mnav.open .mnav-in{clip-path:circle(150% at calc(100% - 40px) 0)}
+.mnav.open .mnav-in{clip-path:circle(150% at calc(100% - 44px) 40px)}
 .mlinks{display:flex;flex-direction:column;position:relative;z-index:1}
+.mtop{display:flex;align-items:center;justify-content:space-between;min-height:56px;margin-bottom:6px;position:relative;z-index:1}
+.mtop img{height:32px;width:auto}
+.mclose{width:44px;height:44px;border-radius:50%;border:0;background:#e39a3b;color:#1d2752;display:grid;place-items:center;cursor:pointer}
+.mclose svg{width:20px;height:20px}
+.mclose:focus-visible{outline:3px solid #f7f2e8;outline-offset:3px}
 .mlinks a{display:grid;grid-template-columns:34px 1fr 24px;align-items:center;gap:10px;padding:15px 2px;border-bottom:1px solid rgba(247,242,232,.14);text-decoration:none;color:inherit;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .mnav.open .mlinks a{opacity:1;transform:none}
 .mlinks a .n{font:500 .72rem var(--mono);color:rgba(247,242,232,.5);letter-spacing:.08em}
@@ -557,6 +562,7 @@ input,select,textarea{font-size:16px}
 </header>
 <div class="mnav" id="mnav" aria-hidden="true" inert>
   <div class="mnav-in" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mtop"><img src="img/logo-scritta.png" alt="La Maggiore"><button class="mclose" id="mClose2" aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <nav class="mlinks" aria-label="Menu principale"><a href="#home" style="transition-delay:0.06s"><span class="n">01</span><span class="t"><b data-i="nav_home">Home</b><small>Il forno, il video, i più scelti</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#scuola" style="transition-delay:0.10s"><span class="n">02</span><span class="t"><b data-i="nav_scuola">La scuola del pane</b><small>Il pane al microscopio, in quattro lezioni</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#storia" style="transition-delay:0.15s"><span class="n">03</span><span class="t"><b data-i="nav_storia">La nostra storia</b><small>Dal 1880 ad Altamura</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#negozio" style="transition-delay:0.20s"><span class="n">04</span><span class="t"><b data-i="nav_shop">Negozio</b><small>42 prodotti · spedizione gratuita da 50 €</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#professionisti" style="transition-delay:0.24s"><span class="n">05</span><span class="t"><b data-i="nav_pro">Professionisti</b><small>Listino per ristoranti e negozi</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#contatti" style="transition-delay:0.28s"><span class="n">06</span><span class="t"><b data-i="nav_contact">Contatti</b><small>WhatsApp, telefono e punto vendita</small></span><span class="ar" aria-hidden="true">→</span></a></nav>
     <div class="mquick">
       <a class="qa" href="https://wa.me/393520147756" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.2-1.2 2 .9c-.2 1.3-1.3 2-2.6 1.8-3.4-.5-6.2-3.3-6.7-6.6-.2-1.3.6-2.4 1.8-2.6l.9 2z"/></svg>WhatsApp</a>
@@ -578,7 +584,6 @@ input,select,textarea{font-size:16px}
     <div class="shade"></div>
     <button class="vctrl" id="vctrl" hidden>Pausa video</button>
     <div class="wrap">
-      <img class="vlogo" src="img/logo.png" alt="La Maggiore, impresa storica dal 1880">
       <h1>Qui è nato il Pane di Altamura DOP. <em>Ogni giorno, dal 1880.</em></h1>
       <div class="btns"><a class="btn primary" href="#negozio" style="background:#e39a3b;border-color:#e39a3b;color:#1d2752">Ordina il pane</a><a class="btn" href="#scuola">Il pane al microscopio</a></div>
 
@@ -1040,7 +1045,7 @@ input,select,textarea{font-size:16px}
   const save=navigator.connection&&navigator.connection.saveData;
   const small=matchMedia("(max-width:760px)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(save||still)return;
-  v.src=small?"video/hero-480.mp4":"video/hero-720.mp4";v.preload="auto";v.load();v.play().then(()=>{b.hidden=false}).catch(()=>{});
+  v.src="video/hero-720.mp4";v.preload="auto";v.load();v.play().then(()=>{b.hidden=false}).catch(()=>{});
   v.addEventListener("canplay",()=>{v.play().catch(()=>{});b.hidden=false},{once:true});
   v.addEventListener("error",()=>{v.remove()},{once:true});
   b.onclick=()=>{if(v.paused){v.play();b.textContent="Pausa video"}else{v.pause();b.textContent="Riproduci video"}};
@@ -1671,12 +1676,12 @@ function route(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-scroll]");if(b)document.getElementById(b.dataset.scroll).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 window.addEventListener("hashchange",route);route();
 function setMenu(o){const m=document.getElementById("mnav"),b=document.getElementById("menuT");if(!m)return;
-  if(o)m.style.setProperty("--mtop",Math.max(0,document.querySelector("header.site").getBoundingClientRect().bottom)+"px");
   m.classList.toggle("open",o);m.setAttribute("aria-hidden",String(!o));m.inert=!o;b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Chiudi il menu":"Apri il menu");
   if(o||document.documentElement.classList.contains("locked"))lock(o);
   if(o)setTimeout(()=>{const a=m.querySelector('[aria-current="page"]')||m.querySelector(".mlinks a");a&&a.focus({preventScroll:true})},120)}
 document.getElementById("menuT").onclick=function(){setMenu(this.getAttribute("aria-expanded")!=="true")};
 document.getElementById("mnav").addEventListener("click",e=>{if(e.target.id==="mnav")setMenu(false);const a=e.target.closest(".mlinks a");if(a&&a.getAttribute("href")==="#"+(location.hash.slice(1)||"home"))setMenu(false)});
+document.getElementById("mClose2").onclick=()=>{setMenu(false);document.getElementById("menuT").focus({preventScroll:true})};
 document.getElementById("mnCartBtn").onclick=()=>{setMenu(false);drawer.hidden=false;lock(true)};
 document.getElementById("mLang").onclick=function(){document.getElementById("langBtn").click();this.innerHTML=document.getElementById("langBtn").innerHTML};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
