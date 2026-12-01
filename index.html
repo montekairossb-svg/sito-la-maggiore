@@ -61,7 +61,9 @@ section.band{padding-block:76px}
 .band-ochre{background:var(--ochre);color:#1d2752}
 .band-ochre .spaced{color:#1d2752}
 .rings{background-color:var(--ochre);background-image:repeating-radial-gradient(circle at 50% 50%,#283c80 0 2px,transparent 2px 8px);background-size:64px 64px}
-.rings-soft{background-image:repeating-radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--ochre) 35%,transparent) 0 1.5px,transparent 1.5px 8px);background-size:72px 72px}
+.rings-soft{position:relative;isolation:isolate}
+.rings-soft::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:repeating-radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--ochre) 22%,transparent) 0 1.2px,transparent 1.2px 8px);background-size:72px 72px;-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 14%,transparent 86%,#000 100%);mask-image:linear-gradient(90deg,#000 0,transparent 14%,transparent 86%,#000 100%)}
+@media (max-width:760px){.rings-soft::before{display:none}}
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:12px 20px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn.primary{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
 .band-blue .btn.primary,.hero .btn.primary{background:var(--ochre);border-color:var(--ochre);color:#1d2752}
@@ -188,7 +190,7 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 .zpanel .bridge img{width:56px;height:56px}
 /* hero + pagnotta didattica */
 .hero{background:#283c80;color:#f7f2e8;padding-block:40px 64px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(227,154,59,.28) 0 2px,transparent 2px 14px);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(227,154,59,.14) 0 2px,transparent 2px 14px);pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
 .hgrid{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-areas:"text loaf" "lesson loaf";gap:24px 40px;align-items:center}
 .htext{grid-area:text}.hlesson{grid-area:lesson;align-self:start}.loafbox{grid-area:loaf}
