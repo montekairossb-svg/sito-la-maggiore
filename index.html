@@ -570,6 +570,27 @@ input,select,textarea{font-size:16px}
 .faq details p{margin:8px 0 0;color:var(--muted)}
 @media (max-width:900px){.ctiles{grid-template-columns:1fr 1fr}.visit{grid-template-columns:1fr}.vmap{min-height:200px;order:-1}}
 @media (max-width:760px){.ct{padding:16px;border-radius:16px}.ct svg{width:24px;height:24px;margin-bottom:4px}.ct b{font-size:1.02rem}.ct span{font-size:.8rem}.ct small{font-size:.74rem}.wrap.two .faq{margin-top:10px}}
+
+/* ciambella federiciana */
+.cf-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px)}
+.cf-two>div{border-top:2px solid var(--ochre);padding-top:16px}
+.cf-two h3{margin:.3em 0}
+.cf-tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;margin-top:8px}
+.cf-tl::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px dashed color-mix(in srgb,var(--ochre) 70%,transparent)}
+.cf-st{position:relative;display:flex;flex-direction:column;gap:6px}
+.cf-st i{width:32px;height:32px;border-radius:50%;background:var(--ochre);border:5px solid #f7f2e8;box-sizing:border-box;display:block}
+.cf-st b{font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.cf-st p{margin:0}
+.cf-reg{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:18px;padding:18px 22px}
+.cf-reg svg{width:46px;height:46px;flex:none;color:var(--ochre)}
+.cf-reg .num{font-family:"DM Mono",monospace;letter-spacing:.04em}
+.cf-end{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+@media (max-width:760px){
+ .cf-two{grid-template-columns:1fr}
+ .cf-tl{grid-template-columns:1fr;gap:22px;padding-left:46px}
+ .cf-tl::before{left:15px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed color-mix(in srgb,var(--ochre) 70%,transparent)}
+ .cf-st i{position:absolute;left:-46px;top:0}
+}
 </style>
 </head>
 <body>
@@ -950,7 +971,7 @@ input,select,textarea{font-size:16px}
   <section class="band band-blue">
     <div class="wrap two">
       <div class="stack">
-        <span class="spaced">Prodotto bandiera</span>
+        <span class="spaced">Prodotto bandiera · forma depositata</span>
         <h1>La Ciambella <span class="serif" style="color:#e39a3b">Federiciana</span></h1>
         <p class="muted" style="font-size:1.1rem">Il Panificio La Maggiore riporta alla luce la forma di pane a ciambella, con il cereale più antico, sua maestà il farro, e il primo lievito naturale premiato e conservato nella Biblioteca Mondiale dei Lieviti.</p>
         <div class="btns"><button class="btn primary" data-add="ciambella">Aggiungi · 5,00 €</button><button class="btn" data-info="ciambella">Ingredienti e valori</button></div>
@@ -959,10 +980,36 @@ input,select,textarea{font-size:16px}
     </div>
   </section>
   <section class="band">
+    <div class="wrap stack" style="gap:28px">
+      <div class="stack" style="gap:10px;max-width:60ch"><span class="spaced">Perché è nata</span><h2>Dove la ricerca incontra <span class="serif">la storia</span></h2><p class="muted" style="font-size:1.08rem">La Ciambella Federiciana mette insieme le due strade su cui il panificio ha costruito la sua missione: la ricerca scientifica, attenta alla salute di chi mangia il nostro pane, e la cura del patrimonio storico e culturale di Altamura.</p></div>
+      <div class="cf-two">
+        <div><span class="spaced">La ricerca</span><h3>Un lievito da biblioteca</h3><p class="muted">Il nostro lievito naturale, realizzato con l'Istituto di Microbiologia dell'Università degli Studi di Bari, è il primo premiato e conservato nella Biblioteca Mondiale dei Lieviti.</p></div>
+        <div><span class="spaced">Il territorio</span><h3>Una forma ritrovata</h3><p class="muted">Riportiamo in tavola il pane a ciambella con le sue caratteristiche originali, impastato con il cereale più antico: sua maestà il farro.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band band-blue">
+    <div class="wrap stack" style="gap:26px">
+      <div class="stack" style="gap:10px"><span class="spaced">Sua maestà il farro</span><h2>Il padre dei <span class="serif" style="color:#e39a3b">frumenti</span></h2></div>
+      <div class="cf-tl">
+        <div class="cf-st"><i></i><b>10.000 anni fa</b><p class="muted">Nasce nella Mezzaluna Fertile: è il primo frumento coltivato dall'uomo.</p></div>
+        <div class="cf-st"><i></i><b>Faraoni e Romani</b><p class="muted">Diventa cibo rituale, scelto per le sue proprietà salutari.</p></div>
+        <div class="cf-st"><i></i><b>Federico II</b><p class="muted">Il pane a ciambella resta scolpito sulla Cattedrale di Altamura.</p></div>
+        <div class="cf-st"><i></i><b>Oggi</b><p class="muted">Torna protagonista sulle tavole, con la Ciambella Federiciana.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
     <div class="wrap grid3">
       <div class="stack" style="gap:10px"><div class="frame" style="aspect-ratio:4/3"><img class="ph" src="img/cattedrale.jpg" alt="Il pane a ciambella scolpito sulla Cattedrale di Altamura" loading="lazy"></div><span class="spaced">La pietra</span><h3>Scolpita sulla Cattedrale</h3><p class="muted">La raffigurazione del pane a ciambella sulla Cattedrale di Altamura, l'unica costruita per volontà di Federico II di Svevia.</p></div>
-      <div class="stack" style="gap:10px"><div class="frame" style="aspect-ratio:4/3"><img class="ph" src="img/ciambella-forma.jpg" alt="La forma della ciambella sull'impasto" loading="lazy"></div><span class="spaced">La ricerca</span><h3>Con l'Università di Bari</h3><p class="muted">Il lievito è realizzato in collaborazione con l'Istituto di Microbiologia dell'Università degli Studi di Bari.</p></div>
+      <div class="stack" style="gap:10px"><div class="frame" style="aspect-ratio:4/3"><img class="ph" src="img/ciambella-forma.jpg" alt="La forma della ciambella sull'impasto" loading="lazy"></div><span class="spaced">La forma</span><h3>Una forma tutta sua</h3><p class="muted">Il disegno della ciambella è un modello depositato dal panificio: la riconosci al primo sguardo, come quella scolpita nella pietra.</p></div>
       <div class="stack" style="gap:10px"><div class="frame" style="aspect-ratio:4/3"><img class="ph" src="img/crostini.jpg" alt="Bruschette con pomodoro" loading="lazy"></div><span class="spaced">A tavola</span><h3>Come si mangia</h3><p class="muted">A fette, tostata, con olio extravergine e pomodoro. Farro integrale macinato a pietra, acqua, lievito naturale, sale marino: nient'altro.</p></div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap stack" style="gap:22px">
+      <div class="cf-reg"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6"/></svg><div class="stack" style="gap:2px"><b>Forma depositata dal Panificio La Maggiore</b><span class="muted">Modello n. <span class="num">402020000000569</span></span></div></div>
+      <div class="cf-end"><button class="btn primary" data-add="ciambella">Aggiungi al carrello · 5,00 €</button><a class="btn" href="https://ciambellafedericiana.it" target="_blank" rel="noopener">Scopri di più su ciambellafedericiana.it ↗</a></div>
     </div>
   </section>
 </div>
