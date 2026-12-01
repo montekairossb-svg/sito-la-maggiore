@@ -582,7 +582,6 @@ input,select,textarea{font-size:16px}
     <img class="poster" src="img/hero-poster.jpg" alt="">
     <video id="heroVideo" muted loop playsinline preload="none" poster="img/hero-poster.jpg" aria-hidden="true"></video>
     <div class="shade"></div>
-    <button class="vctrl" id="vctrl" hidden>Pausa video</button>
     <div class="wrap">
       <h1>Qui è nato il Pane di Altamura DOP. <em>Ogni giorno, dal 1880.</em></h1>
       <div class="btns"><a class="btn primary" href="#negozio" style="background:#e39a3b;border-color:#e39a3b;color:#1d2752">Ordina il pane</a><a class="btn" href="#scuola">Il pane al microscopio</a></div>
@@ -1041,14 +1040,13 @@ input,select,textarea{font-size:16px}
 (function(){
 /* ---------- video di apertura ---------- */
 (function(){
-  const v=document.getElementById("heroVideo"),b=document.getElementById("vctrl");
+  const v=document.getElementById("heroVideo"),b={hidden:true};
   const save=navigator.connection&&navigator.connection.saveData;
   const small=matchMedia("(max-width:760px)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(save||still)return;
   v.src="video/hero-720.mp4";v.preload="auto";v.load();v.play().then(()=>{b.hidden=false}).catch(()=>{});
   v.addEventListener("canplay",()=>{v.play().catch(()=>{});b.hidden=false},{once:true});
   v.addEventListener("error",()=>{v.remove()},{once:true});
-  b.onclick=()=>{if(v.paused){v.play();b.textContent="Pausa video"}else{v.pause();b.textContent="Riproduci video"}};
 })();
 
 /* ---------- pagnotta didattica: esploratore a zoom ---------- */
