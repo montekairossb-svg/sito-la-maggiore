@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#283c80">
 <meta name="description" content="Mockup del nuovo sito di Panificio La Maggiore, Altamura: Pane di Altamura DOP, scuola del pane, negozio.">
 <meta name="robots" content="noindex">
 <title>La Maggiore nuovo sito</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600;700&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap">
+<script>window.__imgFb=function(i){var f=i.getAttribute("data-fb");i.onerror=null;if(f&&i.src.indexOf(f)<0){i.src=f}else{i.style.visibility="hidden"}}</script>
 <style>
 /* Layout: sito a pagine con header blu del marchio; fasce alterne crema / blu / ocra; il motivo a cerchi concentrici del catalogo fa da firma */
 :root{
@@ -142,11 +144,20 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 
 
 /* struttura scuola e ponti al negozio */
-.teaser .tlens{position:relative;display:block;aspect-ratio:4/3;border-radius:22px;overflow:hidden}
-.teaser .lens{position:absolute;right:10%;top:12%;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--blue);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-.teaser .lens img{width:100%;height:100%;object-fit:cover;transform:scale(3.2);transform-origin:40% 60%}
-.teaser .tchips{position:absolute;left:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px}
-.teaser .tchips span{font:500 .72rem var(--mono);background:rgba(29,39,82,.85);color:#fff;border-radius:999px;padding:3px 9px}
+.teaser .wrap.two{align-items:center}
+.teaser .tlens{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#2a180c;user-select:none;-webkit-user-select:none}
+.teaser .tlens .ph{object-position:50% 50%}
+.teaser .lens{position:absolute;left:0;top:0;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--blue);box-shadow:0 22px 44px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.35);cursor:grab;touch-action:none;will-change:transform;background:#1d2752}
+.teaser .lens:active{cursor:grabbing}
+.teaser .lens:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.teaser .lens canvas{width:100%;height:100%;display:block}
+.teaser .lhint{position:absolute;right:14px;top:14px;font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(29,39,82,.8);color:#fff;border-radius:999px;padding:4px 10px;pointer-events:none}
+.teaser .tbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
+.teaser .lcap{font:600 .8rem var(--body);background:rgba(247,242,232,.92);color:#1d2752;border-radius:10px;padding:5px 10px}
+.teaser .tchips{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.teaser .tchips button{font:500 .78rem var(--mono);background:rgba(29,39,82,.85);color:#fff;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:34px}
+.teaser .tchips button[aria-pressed="true"]{background:#e39a3b;color:#1d2752}
+@media (max-width:760px){.teaser .tlens{aspect-ratio:4/5}.teaser .lens{width:62%}}
 .goal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
 .goal b{font:600 1.1rem var(--display)}
 .goal ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
@@ -341,12 +352,134 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
 .fgrid h4{margin:0 0 8px;font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#e39a3b}
 @media (max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
 .note{font:400 .76rem var(--mono);color:var(--muted)}
+.closeup{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.25);aspect-ratio:16/9;background:#c9a58a}
+.closeup img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.closeup{aspect-ratio:4/3;border-radius:16px}.closeup img{object-position:12% 50%}}
+/* ===== v6: catalogo completo + esperienza smartphone ===== */
+html.locked,html.locked body{overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,a,.chip,.cb{-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px}
+.card .img{aspect-ratio:4/5;border:0;padding:0;margin:0;width:100%;cursor:pointer;display:block;background:#efe8da}
+.card .badges{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
+.card .badges .badge,.mlin .badge{position:static}
+.badge{font:500 .62rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:3px 7px;border-radius:999px;display:inline-block}
+.card .soldout{position:absolute;inset:auto 0 0 0;background:rgba(29,39,82,.86);color:#f7f2e8;font:600 .8rem var(--body);text-align:center;padding:7px}
+.card.is-out .ph{filter:grayscale(.6) opacity(.7)}
+.tbtn{all:unset;cursor:pointer;font:inherit;line-height:1.25}
+.tbtn:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.add:disabled{opacity:.55;cursor:default}
+.add.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+.optl{display:flex;flex-direction:column;gap:3px;font:500 .7rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.optl select{padding:8px 10px;border-radius:10px;font:500 .9rem var(--body);text-transform:none;letter-spacing:0;color:var(--fg)}
+.chip small{font:400 .7rem var(--mono);opacity:.6;margin-left:2px}
+.shoptop{display:flex;flex-direction:column;gap:14px;margin-bottom:6px}
+.searchrow{display:flex;gap:10px;align-items:center}
+.search{flex:1;position:relative}
+.search input{width:100%;padding-left:40px;border-radius:999px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+#fOpen{display:none}
+#fOpen b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--blue);color:var(--on-blue);font-size:.72rem;margin-left:4px}
+.catbar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catbar::-webkit-scrollbar{display:none}
+.cb{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--fg);font:600 .8rem var(--body);cursor:pointer;width:76px;padding:0}
+.cbi{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#283c80;border:2.5px solid transparent;display:block}
+.cbi img{width:100%;height:100%;object-fit:cover;display:block}
+.cb[data-cat=""] .cbi img{object-fit:contain;padding:8px;box-sizing:border-box}
+.cb[aria-pressed="true"] .cbi{border-color:var(--ochre);box-shadow:0 0 0 2px var(--bg) inset}
+.cb[aria-pressed="true"]{color:var(--ochre-ink)}
+.availrow{display:flex;gap:8px;align-items:center;font:600 .88rem var(--body);cursor:pointer}
+.availrow input{width:20px;height:20px;accent-color:var(--blue)}
+.fsheet-h,.fsheet-f{display:none}
+/* linee */
+.linee{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.linea{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:var(--fg);font:inherit}
+.linea img{width:58px;height:58px;object-fit:contain;flex:none}
+.linea .lb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.linea b{font:600 1rem var(--display)}
+.linea span{font-size:.86rem;color:var(--muted);line-height:1.35}
+.linea .ldot{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:600 1.2rem var(--display)}
+@media (max-width:860px){.linee{grid-template-columns:1fr}}
+/* galleria scheda */
+.mgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%;background:#efe8da}
+.mgal::-webkit-scrollbar{display:none}
+.gs{flex:0 0 100%;scroll-snap-align:center}
+.mdots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.mdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.mdots i.on{background:#fff}
+.mlin{display:flex;flex-wrap:wrap;gap:4px}
+.modal .frame{position:relative}
+/* carrello */
+.drawer li{align-items:center;display:grid;grid-template-columns:1fr auto auto;gap:10px}
+.qty{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:2px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);font:600 1.1rem var(--body);cursor:pointer}
+.cl-p{font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:95;background:#1d2752;color:#f7f2e8;padding:10px 16px;border-radius:999px;font:600 .88rem var(--body);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
+.mcart{display:none}
+/* archivio */
+.archivio{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.archivio figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.archivio .frame{aspect-ratio:1}
+.archivio figcaption{font-size:.85rem;color:var(--muted)}
+@media (max-width:860px){.archivio{grid-template-columns:1fr 1fr}}
+
+@media (max-width:1060px){
+  nav.main{max-height:calc(100dvh - 70px);overflow:auto}
+  nav.main.open{display:flex}
+  nav.main a{font-size:1.15rem;padding:14px 12px;border-radius:12px}
+  .menu-t{min-height:40px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  section.band{padding-block:44px}
+  .hbar{min-height:60px;gap:10px}
+  .grid-p{grid-template-columns:1fr 1fr;gap:12px}
+  .card{border-radius:14px}
+  .card .body{padding:10px 11px 12px;gap:5px}
+  .card h3{font-size:.93rem}
+  .card .meta{font-size:.64rem}
+  .card .row{flex-direction:column;align-items:stretch;gap:8px;padding-top:6px}
+  .card .price{font-size:1rem}
+  .card .add{padding:10px 8px;min-height:40px;width:100%}
+  .card .badges .badge:nth-child(n+2){display:none}
+  .optl.sm span{display:none}
+  .optl.sm select{padding:6px 8px;font-size:16px;width:100%}
+  .chip{padding:9px 14px;min-height:40px}
+  .shop{gap:0}
+  #fOpen{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px}
+  .search input{min-height:46px}
+  .filters{position:fixed!important;left:0;right:0;bottom:0;top:auto;z-index:85;background:var(--surface);border-radius:22px 22px 0 0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 16px);max-height:82dvh;overflow:auto;transform:translateY(105%);transition:transform .28s ease;box-shadow:0 -20px 60px rgba(0,0,0,.3);gap:18px}
+  .fsheet.open .filters{transform:none}
+  .fsheet::before{content:"";position:fixed;inset:0;background:rgba(17,22,51,.5);z-index:84;opacity:0;pointer-events:none;transition:opacity .28s}
+  .fsheet.open::before{opacity:1;pointer-events:auto}
+  .fsheet-h{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);padding:16px 0 8px;z-index:1}
+  .fsheet-h::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line)}
+  .fsheet-f{display:flex;gap:10px;position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom,0px));background:var(--surface);padding:12px 0 calc(env(safe-area-inset-bottom,0px) + 4px)}
+  .fsheet-f .btn{flex:1;justify-content:center}
+  #fReset{display:none}
+  .modal{padding:0;place-items:end stretch}
+  .modal .box{border-radius:22px 22px 0 0;max-height:92dvh;grid-template-columns:1fr;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .modal .box .frame{aspect-ratio:1/1!important;max-height:46dvh}
+  .modal .txt{padding:18px 16px 0}
+  .modal .txt .row{position:sticky;bottom:0;background:var(--surface);padding:12px 0 16px;margin-top:4px;border-top:1px solid var(--line)}
+  .modal .add{padding:12px 20px;min-height:46px}
+  .drawer{width:100%;border-left:0}
+  .mcart{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:70;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:999px;background:#1d2752;color:#f7f2e8;padding:12px 18px;font:600 .95rem var(--body);box-shadow:0 12px 30px rgba(0,0,0,.3);cursor:pointer}
+  .mcart[hidden]{display:none}
+  .mcart .go{background:#e39a3b;color:#1d2752;border-radius:999px;padding:6px 12px}
+  body.has-mcart{padding-bottom:84px}
+  body.has-mcart .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+  .htools #langBtn{padding:6px 8px}
+  .vhero h1{font-size:clamp(1.9rem,8.4vw,2.6rem)}
+  .btns .btn{flex:1 1 auto;justify-content:center}
+}
+@media (max-width:760px){.linee{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.linee::-webkit-scrollbar{display:none}.linea{flex:0 0 78%;scroll-snap-align:start;padding:12px;gap:10px}.linea img{width:44px;height:44px}.linea span{font-size:.8rem}}
+@media (max-width:380px){.grid-p{gap:10px}.card .body{padding:9px}.htools #langBtn{display:none}}
 </style>
 </head>
 <body>
 
-
-<div class="mock" id="mockbar"><b>MOCKUP v2</b> · foto e testi dal catalogo La Maggiore · prezzi, date e interviste da confermare</div>
+<div class="mock" id="mockbar"><b>MOCKUP v3</b> · 42 prodotti e foto dal negozio attuale · date e interviste da confermare</div>
 
 <header class="site">
   <div class="wrap hbar">
@@ -372,15 +505,15 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
 <!-- ================= HOME ================= -->
 <div data-view="home">
   <section class="vhero" aria-label="Video dal forno">
-    <img class="poster" src="img/lievitazione.jpg" alt="">
-    <video id="heroVideo" muted loop playsinline preload="none" poster="img/lievitazione.jpg" aria-hidden="true"></video>
+    <img class="poster" src="img/hero-poster.jpg" alt="">
+    <video id="heroVideo" muted loop playsinline preload="none" poster="img/hero-poster.jpg" aria-hidden="true"></video>
     <div class="shade"></div>
     <button class="vctrl" id="vctrl" hidden>Pausa video</button>
     <div class="wrap">
       <img class="vlogo" src="img/logo.png" alt="La Maggiore, impresa storica dal 1880">
       <h1>Qui è nato il Pane di Altamura DOP. <em>Ogni giorno, dal 1880.</em></h1>
       <div class="btns"><a class="btn primary" href="#negozio" style="background:#e39a3b;border-color:#e39a3b;color:#1d2752">Ordina il pane</a><a class="btn" href="#scuola">Il pane al microscopio</a></div>
-      <span class="vnote" id="vnote">Qui andrà il video della home attuale, in versione leggera (720p, muto, in loop). Su telefono e con il risparmio dati si vede solo la foto.</span>
+
     </div>
   </section>
 
@@ -402,15 +535,17 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
 
   <section class="band teaser">
     <div class="wrap two">
-      <a class="tlens" href="#scuola" aria-label="Apri la scuola del pane">
-        <img class="ph" src="img/mollica.jpg" alt="">
-        <span class="lens"><img src="img/mollica.jpg" alt=""></span>
-        <span class="tchips"><span>5 mm</span><span>100 µm</span><span>10 µm</span><span>0,3 nm</span></span>
-      </a>
+      <div class="tlens" id="tlens">
+        <img class="ph" id="lensBase" src="img/fetta-calda.jpg" alt="Fetta di pane con crosta bruna e mollica ad alveoli irregolari">
+        <div class="lens" id="lens" tabindex="0" role="img" aria-label="Lente d'ingrandimento: trascinala o usa le frecce"><canvas id="lensCv"></canvas></div>
+        <span class="lhint">Trascina la lente</span>
+        <div class="tbar"><span class="lcap" id="lcap" aria-live="polite"></span>
+          <div class="tchips" role="group" aria-label="Ingrandimento"><button data-lz="photo">5 mm</button><button data-lz="wall">100 µm</button><button data-lz="microbes">10 µm</button><button data-lz="molecules">0,3 nm</button></div></div>
+      </div>
       <div class="stack">
         <span class="spaced">La scuola del pane</span>
         <h2>Perché il nostro pane dura giorni senza conservanti?</h2>
-        <p class="muted" style="font-size:1.08rem">La risposta è nella crosta, negli alveoli e in due acidi prodotti dal lievito madre. Scoprilo al microscopio, in sei zoom, e impara a riconoscere un pane fatto bene.</p>
+        <p class="muted" style="font-size:1.08rem">Avvicina la lente alla mollica e scegli l'ingrandimento: fino agli acidi che il lievito madre produce. La risposta è nella crosta, negli alveoli e in due acidi prodotti dal lievito madre. Scoprilo al microscopio, in sei zoom, e impara a riconoscere un pane fatto bene.</p>
         <div class="btns"><a class="btn primary" href="#scuola">Scoprilo al microscopio</a></div>
       </div>
     </div>
@@ -491,6 +626,7 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
   </section>
   <section class="hero lesson-sec" id="lez1">
     <div class="wrap stack" style="gap:26px">
+      <figure class="closeup"><img src="img/dettaglio-crosta.jpg" alt="Macro di una fetta di pane: crosta sottile e porosa, alveoli irregolari nella mollica. Scritta: Più ti avvicini più ti innamori. La bellezza è nei dettagli." loading="lazy"></figure>
       <div class="zhead">
         <div class="stack" style="gap:14px">
           <span class="spaced" data-i="h_eyebrow">Lezione 1 · Viaggio al microscopio</span>
@@ -641,6 +777,12 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
       </div>
     </div>
   </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap stack" style="gap:20px">
+      <div class="stack" style="gap:8px"><span class="spaced">Dall'archivio</span><h2>Le foto del sito attuale</h2><p class="muted">Le immagini della pagina "Chi siamo" di oggi. Le didascalie sono provvisorie: nomi, luoghi e anni vanno confermati dalla famiglia.</p></div>
+      <div class="archivio"><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/07/Foto-Storia-La-Maggiore-Restaurata-uai-258x258.jpg" data-fb="img/furgone-1970.jpg" onerror="__imgFb(this)" alt="Il forno La Maggiore, foto restaurata" loading="lazy"></div><figcaption>Il forno La Maggiore, foto restaurata</figcaption></figure><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/FotoStorica_Nonno-Nonna_Colori-uai-258x258.png" data-fb="img/famiglia.jpg" onerror="__imgFb(this)" alt="I nonni, foto d'epoca colorata" loading="lazy"></div><figcaption>I nonni, foto d'epoca colorata</figcaption></figure><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/Barile-e-Niccolo-uai-258x172.jpeg" data-fb="img/contadini.jpg" onerror="__imgFb(this)" alt="Barile e Niccolò" loading="lazy"></div><figcaption>Barile e Niccolò</figcaption></figure><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/07/La-maggiore-storia-3-uai-258x258.jpeg" data-fb="img/cattedrale.jpg" onerror="__imgFb(this)" alt="Dall'archivio di famiglia" loading="lazy"></div><figcaption>Dall'archivio di famiglia</figcaption></figure><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/07/La-maggiore-Storia-uai-193x258.jpeg" data-fb="img/donna-pane.jpg" onerror="__imgFb(this)" alt="La Maggiore, ieri" loading="lazy"></div><figcaption>La Maggiore, ieri</figcaption></figure><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/Napolitano_Edit_blu-uai-258x258.png" data-fb="img/mani-briciole.jpg" onerror="__imgFb(this)" alt="Ritratto dall'archivio" loading="lazy"></div><figcaption>Ritratto dall'archivio</figcaption></figure><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/Pane_Stortytelling-uai-258x258.png" data-fb="img/pane.jpg" onerror="__imgFb(this)" alt="Il pane che racconta" loading="lazy"></div><figcaption>Il pane che racconta</figcaption></figure><figure><div class="frame"><img class="ph" src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/Data-decision-makeing-uai-258x258.jpg" data-fb="img/lievito.jpg" onerror="__imgFb(this)" alt="Ricerca e innovazione" loading="lazy"></div><figcaption>Ricerca e innovazione</figcaption></figure></div>
+    </div>
+  </section>
   <section class="band band-blue">
     <div class="wrap stack" style="gap:26px">
       <div class="stack"><span class="spaced">Siamo quello che mangiamo</span><h2>Tre regole semplici</h2></div>
@@ -658,24 +800,41 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
   <section class="band" style="padding-bottom:28px">
     <div class="wrap stack">
       <span class="spaced">Negozio online</span>
-      <h1 data-i="s_title">Scegli per cereale</h1>
-      <p data-i="s_lead">Ogni prodotto è fatto con un grano preciso. Filtra per categoria, cereale o linea, e apri la scheda per ingredienti e valori nutrizionali.</p>
+      <h1 data-i="s_title">Il nostro forno, a casa tua</h1>
+      <p data-i="s_lead">Tutti i 42 prodotti del panificio. Scegli una categoria, cerca per nome o filtra per cereale e linea; tocca la foto per ingredienti e valori.</p>
     </div>
   </section>
   <section class="band" style="padding-top:0">
-    <div class="wrap shop">
-      <aside class="filters" aria-label="Filtri">
+    <div class="wrap stack" style="gap:22px">
+      <div class="linee" aria-label="Le tre linee">
+        <button class="linea" data-linea="tr"><img src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/Sapore-e-tadizione_badge-uai-516x516.png" data-fb="img/logo.png" onerror="__imgFb(this)" alt=""><span class="lb"><b>Sapore &amp; Tradizione</b><span>Le ricette di Altamura come si fanno da generazioni: pane DOP, focacce, dolci di mandorla.</span></span></button>
+        <button class="linea" data-linea="bs"><img src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/Salute_badge-uai-516x516.png" data-fb="img/logo.png" onerror="__imgFb(this)" alt=""><span class="lb"><b>Benessere &amp; Salute</b><span>Grani antichi e farine integrali: Senatore Cappelli, farro dicocco, grano saraceno.</span></span></button>
+        <button class="linea" data-linea="vg"><img src="https://panificiolamaggiore.it/wp-content/uploads/2025/01/Vegan_bedge-uai-516x516.png" data-fb="img/logo.png" onerror="__imgFb(this)" alt=""><span class="lb"><b>Vegan</b><span>Senza ingredienti di origine animale: solo farina, acqua, lievito madre, sale e olio.</span></span></button>
+      </div>
+      <div class="shoptop">
+        <div class="catbar" id="catbar" aria-label="Categorie"></div>
+        <div class="searchrow">
+          <label class="search"><span class="sr">Cerca un prodotto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" placeholder="Cerca: frise, farro, mandorle…" autocomplete="off" enterkeyhint="search"></label>
+          <button class="chip" id="fOpen" aria-controls="filters">Filtri</button>
+        </div>
+      </div>
+    <div class="shop fsheet" id="fsheet">
+      <aside class="filters" id="filters" aria-label="Filtri">
+        <div class="fsheet-h"><h3 style="font-size:1.3rem">Filtri</h3><button class="closeb" id="fClose">Chiudi</button></div>
         <div class="fgroup"><h4>Categoria</h4><div class="chips" id="fCat"></div></div>
         <div class="fgroup"><h4>Cereale</h4><div class="chips" id="fCer"></div></div>
         <div class="fgroup"><h4>Linea</h4><div class="chips" id="fLin"></div></div>
+        <label class="availrow"><input type="checkbox" id="fAvail"> Solo disponibili</label>
         <button class="chip" id="fReset" style="align-self:flex-start">Azzera filtri</button>
+        <div class="fsheet-f"><button class="btn" onclick="document.getElementById('fReset').click()">Azzera</button><button class="btn primary" id="fApply">Mostra</button></div>
       </aside>
       <div>
         <div class="shiprow"><span id="shipTxt"></span><div class="bar"><i id="shipBar"></i></div></div>
-        <p class="note" id="count" style="margin-bottom:12px"></p>
+        <p class="note" id="count" style="margin-bottom:12px;scroll-margin-top:90px"></p>
         <div class="grid-p" id="shopGrid"></div>
-        <p class="note" style="margin-top:20px">Ingredienti e valori nutrizionali dal catalogo. Prezzi indicativi, linee da verificare.</p>
+        <p class="note" style="margin-top:20px">I 42 prodotti, i prezzi, le foto e le linee vengono dal negozio online attuale. Valori nutrizionali dal catalogo, dove disponibili.</p>
       </div>
+    </div>
     </div>
   </section>
 </div>
@@ -783,17 +942,19 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
-    <div class="frame" style="border-radius:0"><img class="ph" id="mImg" alt=""></div>
+    <div class="frame" style="border-radius:0"><div class="mgal" id="mGal"></div><div class="mdots" id="mDots"></div></div>
     <div class="txt">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><span class="note" id="mMeta"></span><button class="closeb" id="mClose">Chiudi</button></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div class="stack" style="gap:6px"><span class="note" id="mMeta"></span><div class="mlin" id="mLin"></div></div><button class="closeb" id="mClose">Chiudi</button></div>
       <h3 id="mTitle" style="font-size:1.5rem"></h3>
       <p id="mIng" style="font-size:.95rem"></p>
-      <div><span class="spaced" style="font-size:.68rem">Valori nutrizionali per 100 g</span><table class="nut" id="mNut"></table></div>
+      <div id="mNutW"><span class="spaced" style="font-size:.68rem">Valori nutrizionali per 100 g</span><table class="nut" id="mNut"></table></div><p class="note" id="mNoNut" hidden>Valori nutrizionali da inserire: non sono nel catalogo né nella scheda attuale.</p><div id="mOpt"></div>
       <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="price" id="mPrice" style="font:600 1.3rem var(--display)"></span><button class="add" id="mAdd">Aggiungi</button></div>
     </div>
   </div>
 </div>
 
+<button class="mcart" id="mcart" hidden><span><span id="mcN"></span> · <b id="mcT"></b></span><span class="go">Carrello →</span></button>
+<div class="toast" id="toast" hidden role="status"></div>
 <aside class="drawer" id="drawer" hidden aria-label="Carrello">
   <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:1.4rem">Carrello</h3><button class="closeb" id="closeCart">Chiudi</button></div>
   <ul id="cartList"></ul>
@@ -810,17 +971,17 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
 (function(){
   const v=document.getElementById("heroVideo"),b=document.getElementById("vctrl");
   const save=navigator.connection&&navigator.connection.saveData;
-  const small=matchMedia("(max-width:700px)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  if(save||small||still)return;
-  v.src="video/hero-720.mp4";
-  v.addEventListener("canplay",()=>{v.play().catch(()=>{});b.hidden=false;document.getElementById("vnote").hidden=true},{once:true});
+  const small=matchMedia("(max-width:760px)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(save||still)return;
+  v.src=small?"video/hero-480.mp4":"video/hero-720.mp4";
+  v.addEventListener("canplay",()=>{v.play().catch(()=>{});b.hidden=false},{once:true});
   v.addEventListener("error",()=>{v.remove()},{once:true});
   b.onclick=()=>{if(v.paused){v.play();b.textContent="Pausa video"}else{v.pause();b.textContent="Riproduci video"}};
 })();
 
 /* ---------- pagnotta didattica: esploratore a zoom ---------- */
 (function(){
-const cv=document.getElementById("zcan"),ctx=cv.getContext("2d");
+const cv=document.getElementById("zcan");let ctx=cv.getContext("2d");
 const W=800,H=600;
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -834,39 +995,116 @@ function qf(){return clamp(2+0.3*(S.T-20)+3*(S.hyd-50)/50,1.5,9)}
 function phAt(h){const tau=5*(28/S.T);return 3.85+(6.1-3.85)*Math.exp(-h/tau)}
 const undiss=(pH,pKa)=>1/(1+Math.pow(10,pH-pKa));
 
-/* ---------- livello 1: pagnotta ---------- */
+/* ---------- texture realistiche di mollica e crosta (generate una volta, poi riusate) ---------- */
+function mkC(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function gauss(R){let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function blob(g,x,y,r,e,a,R,irr,nb){const ph=[R()*6.3,R()*6.3,R()*6.3,R()*6.3],am=[.16,.1,.06,.035].map(v=>v*irr*(.6+R()*.8));
+  if(!nb)g.beginPath();for(let i=0;i<=56;i++){const t=i/56*Math.PI*2;let k=1;for(let j=0;j<4;j++)k+=am[j]*Math.sin(t*(j+2)+ph[j]);
+    const px=Math.cos(t)*r*k,py=Math.sin(t)*r*k*e;const X=x+px*Math.cos(a)-py*Math.sin(a),Y=y+px*Math.sin(a)+py*Math.cos(a);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.closePath()}
+function grain(g,w,h,amt,R){const d=g.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const n=(R()-.5)*amt;p[i]+=n;p[i+1]+=n;p[i+2]+=n*.8}g.putImageData(d,0,0)}
+/* mollica: alveoli irregolari a distribuzione log-normale, pareti lucide, ombre interne, membrane */
+function makeCrumb(w,h,seed,o){
+  o=Object.assign({scale:1,mu:2.6,pack:.6,count:260,crust:false,blur:true,base:["#f4e2b4","#ead09a"]},o);
+  const c=mkC(w,h),g=c.getContext("2d"),R=rng(seed),s=w/800*o.scale;
+  const bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,o.base[0]);bg.addColorStop(1,o.base[1]);g.fillStyle=bg;g.fillRect(0,0,w,h);
+  for(let i=0;i<26;i++){const x=R()*w,y=R()*h,r=(60+R()*220)*s,m=g.createRadialGradient(x,y,0,x,y,r);const d=R()<.5;m.addColorStop(0,d?"rgba(196,150,80,.10)":"rgba(255,248,225,.16)");m.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=m;g.fillRect(0,0,w,h)}
+  // micro-pori nelle pareti
+  for(let i=0;i<w*h/260;i++){const x=R()*w,y=R()*h,r=(.6+R()*R()*2.6)*s;g.fillStyle=`rgba(150,105,50,${.10+R()*.22})`;g.beginPath();g.ellipse(x,y,r,r*(.6+R()*.4),R()*3,0,7);g.fill();g.fillStyle="rgba(255,250,232,.35)";g.beginPath();g.arc(x+r*.5,y+r*.6,r*.5,0,7);g.fill()}
+  const dir=-.5+gauss(R)*.15,holes=[];
+  for(let n=0;n<o.count*30&&holes.length<o.count;n++){
+    const r=Math.min(150,Math.max(2.5,Math.exp(o.mu+.78*gauss(R))))*s,x=R()*w,y=R()*h;
+    if(o.crust&&o.crust.inside(x,y,r))continue;
+    if(holes.every(q=>Math.hypot(q.x-x,q.y-y)>(q.r+r)*o.pack+2*s))holes.push({x,y,r,e:.55+R()*.4,a:dir+gauss(R)*.35});
+  }
+  holes.sort((a,b)=>b.r-a.r);
+  holes.forEach(q=>{
+    const {x,y,r,e,a}=q,irr=r>20*s?1.25:.8;
+    const rs=rng(Math.floor(x*13+y*7));
+    // bordo lucido della parete
+    g.save();g.shadowColor="rgba(255,250,235,.8)";g.shadowBlur=Math.max(2,r*.12);blob(g,x,y,r*1.06,e,a,rng(Math.floor(x+y*3)),irr);g.fillStyle="rgba(255,246,222,.55)";g.fill();g.restore();
+    // cavità: fondo più chiaro, ombra sotto il bordo superiore
+    blob(g,x,y,r,e,a,rng(Math.floor(x+y*3)),irr);
+    const ig=g.createRadialGradient(x+r*.25,y+r*.3,r*.05,x,y,r*1.05);ig.addColorStop(0,"#f1dfb2");ig.addColorStop(.55,"#e0c18a");ig.addColorStop(1,"#bf9256");
+    g.fillStyle=ig;g.fill();
+    g.save();g.clip();
+    const FAR=20000;g.shadowColor="rgba(105,62,20,.62)";g.shadowBlur=r*.5;g.shadowOffsetX=FAR+r*.16;g.shadowOffsetY=r*.24;
+    g.beginPath();g.rect(x-FAR-r*3,y-r*3,r*6,r*6);blob(g,x-FAR,y,r,e,a,rng(Math.floor(x+y*3)),irr,1);g.fillStyle="#000";g.fill("evenodd");g.shadowColor="transparent";
+    // alveoli più profondi visti attraverso
+    if(r>14*s){for(let k=0;k<Math.min(9,r/(5*s));k++){const rr=r*(.12+rs()*.28),xx=x+(rs()-.5)*r*1.1,yy=y+(rs()-.3)*r*e*1.1;
+      blob(g,xx,yy,rr,.6+rs()*.3,a,rs,1);const dg=g.createRadialGradient(xx+rr*.2,yy+rr*.3,0,xx,yy,rr);dg.addColorStop(0,"rgba(226,196,140,.6)");dg.addColorStop(1,"rgba(170,125,70,.5)");g.fillStyle=dg;g.fill();
+      g.strokeStyle="rgba(255,245,220,.45)";g.lineWidth=Math.max(.6,rr*.08);g.stroke()}}
+    // membrane di glutine tese attraverso i buchi grandi
+    if(r>26*s){const m=1+Math.floor(rs()*3);for(let k=0;k<m;k++){const t0=rs()*6.3,t1=t0+2+rs()*1.6;
+      g.beginPath();g.moveTo(x+Math.cos(t0)*r,y+Math.sin(t0)*r*e);g.quadraticCurveTo(x+(rs()-.5)*r*.6,y+(rs()-.5)*r*.6,x+Math.cos(t1)*r,y+Math.sin(t1)*r*e);
+      g.strokeStyle=`rgba(255,246,224,${.1+rs()*.18})`;g.lineWidth=(.6+rs()*1.6)*s;g.stroke()}
+      for(let k=0;k<6;k++){const t0=rs()*6.3;g.beginPath();g.moveTo(x+Math.cos(t0)*r*.98,y+Math.sin(t0)*r*e*.98);g.lineTo(x+Math.cos(t0)*r*(.75+rs()*.2)+(rs()-.5)*6*s,y+Math.sin(t0)*r*e*(.75+rs()*.2));g.strokeStyle="rgba(255,240,210,.4)";g.lineWidth=.6*s;g.stroke()}}
+    g.restore();
+    // riflesso lucido sul labbro inferiore
+    g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(0,0,r*.98,r*e*.98,0,.35,1.9);g.strokeStyle="rgba(255,250,236,.55)";g.lineWidth=Math.max(.8,r*.05);g.stroke();g.restore();
+  });
+  if(o.crust)o.crust.draw(g,w,h,R,s);
+  grain(g,w,h,14,R);
+  if(o.blur&&"filter" in g){const b=mkC(w,h),bg2=b.getContext("2d");bg2.filter=`blur(${3*s}px)`;bg2.drawImage(c,0,0);
+    const m=mkC(w,h),mg=m.getContext("2d");const lg=mg.createLinearGradient(0,h,w*.55,h*.2);lg.addColorStop(0,"rgba(0,0,0,1)");lg.addColorStop(.45,"rgba(0,0,0,0)");mg.fillStyle=lg;mg.fillRect(0,0,w,h);
+    mg.globalCompositeOperation="source-in";mg.drawImage(b,0,0);g.drawImage(m,0,0)}
+  return c;
+}
+/* crosta porosa lungo una diagonale, come nella foto */
+function diagCrust(x0,y0,x1,y1,th){
+  const L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,nx=-uy,ny=ux;
+  const side=(x,y)=>(x-x0)*nx+(y-y0)*ny;
+  return{inside:(x,y,r)=>side(x,y)<th+r*.6,
+  draw(g,w,h,R,s){const ph=[R()*6,R()*6,R()*6];const off=t=>th*(1+.22*Math.sin(t*.011+ph[0])+.12*Math.sin(t*.037+ph[1])+.07*Math.sin(t*.093+ph[2])+.04*Math.sin(t*.27+ph[0]*2));const jit=t=>th*(.08*Math.sin(t*.023+ph[1])+.05*Math.sin(t*.061+ph[0])+.03*Math.sin(t*.19+ph[2]));
+    const P=[];for(let t=-200;t<=L+200;t+=6)P.push([x0+ux*t+nx*off(t),y0+uy*t+ny*off(t)]);
+    const far=[[x0-ux*200-nx*2000,y0-uy*200-ny*2000],[x1+ux*200-nx*2000,y1+uy*200-ny*2000]];
+    const bk=g.createLinearGradient(x0-nx*600,y0-ny*600,x1,y1);bk.addColorStop(0,"#b98f7c");bk.addColorStop(.45,"#dcc3ae");bk.addColorStop(.7,"#c98a4a");bk.addColorStop(1,"#e9d8c8");
+    g.save();g.beginPath();g.moveTo(far[0][0],far[0][1]);for(let t=-200;t<=L+200;t+=8){const j=jit(t);g.lineTo(x0+ux*t+nx*j,y0+uy*t+ny*j)}g.lineTo(far[1][0],far[1][1]);g.closePath();g.fillStyle=bk;g.fill();
+    for(let i=0;i<7;i++){const t=R()*L,d=-(80+R()*400),x=x0+ux*t+nx*d,y=y0+uy*t+ny*d,r=(60+R()*140)*s,m=g.createRadialGradient(x,y,0,x,y,r);m.addColorStop(0,R()<.5?"rgba(230,140,50,.35)":"rgba(250,240,230,.35)");m.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=m;g.fill()}
+    g.restore();
+    g.save();g.beginPath();for(let t=-200;t<=L+200;t+=8){const j=jit(t);t===-200?g.moveTo(x0+ux*t+nx*j,y0+uy*t+ny*j):g.lineTo(x0+ux*t+nx*j,y0+uy*t+ny*j)}for(let i=P.length-1;i>=0;i--)g.lineTo(P[i][0],P[i][1]);g.closePath();
+    g.save();g.shadowColor="rgba(150,80,20,.45)";g.shadowBlur=10*s;const cg=g.createLinearGradient(x0+nx*th,y0+ny*th,x0,y0);cg.addColorStop(0,"#d39a55");cg.addColorStop(.3,"#b06a2c");cg.addColorStop(.75,"#7c3c15");cg.addColorStop(1,"#4a200a");g.fillStyle=cg;g.fill();g.restore();
+    g.clip();
+    for(let i=0;i<L*th/22;i++){const t=R()*L,d=R()*th*1.1,x=x0+ux*t+nx*d,y=y0+uy*t+ny*d,r=(.6+R()*R()*5)*s;
+      g.fillStyle=R()<.55?`rgba(50,20,5,${.3+R()*.4})`:`rgba(240,180,110,${.15+R()*.3})`;g.beginPath();g.ellipse(x,y,r,r*.7,Math.atan2(uy,ux),0,7);g.fill()}
+    for(let i=0;i<L/30;i++){const t=R()*L,d=th*(.3+R()*.6),x=x0+ux*t+nx*d,y=y0+uy*t+ny*d,r=(3+R()*9)*s;blob(g,x,y,r,.55,Math.atan2(uy,ux),R,1.2);g.fillStyle="rgba(45,18,4,.55)";g.fill();g.strokeStyle="rgba(230,160,90,.35)";g.lineWidth=1;g.stroke()}
+    g.restore();
+    g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle="rgba(255,236,190,.35)";g.lineWidth=2*s;g.stroke();
+  }}
+}
+const TEX={};function tex(k,f){return TEX[k]||(TEX[k]=f())}
+const TS=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+
+/* ---------- livello 1: pagnotta tagliata ---------- */
 const loafP=new Path2D("M60 360 C40 270 90 200 170 180 C175 120 230 70 305 70 C390 70 440 125 450 175 C540 185 600 250 585 345 C580 385 555 400 520 402 L110 402 C80 402 64 390 60 360 Z");
-const R0=rng(7),loafHoles=[];for(let i=0;i<46;i++){loafHoles.push([lerp(90,560,R0()),lerp(110,385,R0()),lerp(4,24,R0()*R0()),R0()*Math.PI])}
+function loafTex(){return tex("loaf",()=>{const w=Math.round(640*TS),h=Math.round(440*TS);
+  const crumb=makeCrumb(w,h,11,{scale:.4,mu:2.5,pack:.62,count:900,blur:false,base:["#f6e4b0","#ecd092"]});
+  const c=mkC(w,h),g=c.getContext("2d");g.scale(TS,TS);
+  const cg=g.createLinearGradient(0,70,0,402);cg.addColorStop(0,"#5e2a0d");cg.addColorStop(.5,"#a85d24");cg.addColorStop(1,"#5a2a0c");g.fillStyle=cg;g.fill(loafP);
+  g.save();g.clip(loafP);const R=rng(5);
+  for(let i=0;i<2600;i++){const x=R()*640,y=R()*440,r=.5+R()*R()*3;g.fillStyle=R()<.5?`rgba(40,15,3,${.2+R()*.4})`:`rgba(235,170,95,${.15+R()*.3})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  for(let i=0;i<70;i++){const x=R()*640,y=60+R()*120,r=6+R()*20;g.fillStyle="rgba(250,240,220,.08)";g.beginPath();g.ellipse(x,y,r*2,r*.5,R()*.4,0,7);g.fill()}
+  g.restore();
+  const inner=new Path2D();inner.addPath(loafP,new DOMMatrix().translate(30,26).scale(.905));
+  g.save();g.shadowColor="rgba(60,25,5,.8)";g.shadowBlur=10;g.fillStyle="#efd394";g.fill(inner);g.restore();
+  g.save();g.clip(inner);g.setTransform(1,0,0,1,0,0);g.drawImage(crumb,0,0);g.setTransform(TS,0,0,TS,0,0);
+  const sh=g.createRadialGradient(320,260,60,320,250,330);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(110,60,15,.32)");g.fillStyle=sh;g.fillRect(0,0,640,440);
+  g.restore();
+  g.lineWidth=2;g.strokeStyle="rgba(255,225,170,.35)";g.stroke(inner);
+  return c})}
 function drawLoaf(t){
   const g=ctx.createRadialGradient(400,330,40,400,330,520);g.addColorStop(0,"#2a3a7a");g.addColorStop(1,"#121839");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(80,72);
   ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(322,412,300,20,0,0,7);ctx.fill();
-  const cg=ctx.createLinearGradient(0,70,0,402);cg.addColorStop(0,"#6e3412");cg.addColorStop(.55,"#b5662a");cg.addColorStop(1,"#6a3110");
-  ctx.fillStyle=cg;ctx.fill(loafP);
-  ctx.save();ctx.translate(30,26);ctx.scale(.905,.905);
-  const mg=ctx.createRadialGradient(300,260,20,300,260,330);mg.addColorStop(0,"#fbe6ae");mg.addColorStop(1,"#eac875");ctx.fillStyle=mg;ctx.fill(loafP);ctx.clip(loafP);
-  ctx.restore();
-  ctx.save();const clipP=new Path2D();clipP.addPath(loafP,new DOMMatrix().translate(30,26).scale(.905));ctx.clip(clipP);
-  loafHoles.forEach(([x,y,r,a],i)=>{const k=1+(RM?0:.03*Math.sin(t*.9+i));const hg=ctx.createRadialGradient(x,y-r*.3,1,x,y,r*k);hg.addColorStop(0,"#c48a3c");hg.addColorStop(1,"#e2b462");ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(x,y,r*k,r*.62*k,a*.3,0,7);ctx.fill()});
-  ctx.restore();
-  ctx.strokeStyle="rgba(90,40,12,.75)";ctx.lineWidth=7;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(170,182);ctx.bezierCurveTo(230,200,300,196,450,176);ctx.stroke();
-  ctx.save();ctx.translate(470,122);ctx.rotate(-.14);ctx.strokeStyle="rgba(70,30,8,.8)";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.stroke();ctx.fillStyle="rgba(70,30,8,.8)";ctx.font="700 19px Outfit, sans-serif";ctx.textAlign="center";ctx.fillText("LM",0,7);ctx.restore();
+  ctx.drawImage(loafTex(),0,0,640,440);
   ctx.restore();
 }
 
-/* ---------- livello 2: alveoli ---------- */
-const R1=rng(21),bubbles=[];
-for(let n=0;n<1400&&bubbles.length<85;n++){const r=lerp(5,62,Math.pow(R1(),2.2)),x=lerp(-20,W+20,R1()),y=lerp(-20,H+20,R1());
-  if(Math.hypot(x-400,y-300)<r+34)continue;
-  if(bubbles.every(b=>Math.hypot(b.x-x,b.y-y)>b.r+r+7))bubbles.push({x,y,r,a:R1()*Math.PI,e:lerp(.6,.95,R1())});}
+/* ---------- livello 2: alveoli (macro realistica) ---------- */
+function crumbTex(){return tex("crumb",()=>makeCrumb(Math.round(W*TS),Math.round(H*TS),21,{count:420,mu:2.75,pack:.58,crust:diagCrust(10*TS,H*TS+40,400*TS,-40,36*TS)}))}
 function drawCrumb(t){
-  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#f6dc9c");g.addColorStop(1,"#ecc677");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  bubbles.forEach((b,i)=>{const k=1+(RM?0:.02*Math.sin(t*.7+i*1.7));const r=b.r*k;
-    ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);
-    const hg=ctx.createRadialGradient(-r*.25,-r*.3,r*.1,0,0,r);hg.addColorStop(0,"#a86b2a");hg.addColorStop(.75,"#cf9a4c");hg.addColorStop(1,"#e9bf6f");
-    ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,0,r,r*b.e,0,0,7);ctx.fill();
-    ctx.strokeStyle="rgba(255,248,225,.55)";ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,r,r*b.e,0,3.6,5.6);ctx.stroke();ctx.restore()});
-  ctx.fillStyle="rgba(255,255,255,.08)";for(let i=0;i<120;i++){const R=rng(i+3);ctx.fillRect(R()*W,R()*H,2,2)}
+  const k=RM?1:1+.006*Math.sin(t*.5);
+  ctx.save();ctx.translate(W/2,H/2);ctx.scale(k,k);ctx.drawImage(crumbTex(),-W/2,-H/2,W,H);ctx.restore();
+  const v=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.85);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(60,30,8,.35)");ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
 }
 
 /* ---------- livello 3: parete (glutine + amido) ---------- */
@@ -1046,6 +1284,7 @@ function updateMol(){const o=document.getElementById("zPo");if(!o)return;const f
 function crustPhase(T){if(T<=100)return"Sotto i 100 °C l'acqua evapora e la superficie resta chiara: niente colore, niente crosta.";if(T<140)return"Tra 100 e 140 °C la superficie si asciuga e si indurisce. La reazione di Maillard è ancora lenta.";if(T<165)return"Sopra i 140 °C circa parte la reazione di Maillard: la crosta diventa dorata e nascono gli aromi di pane tostato.";if(T<205)return"Maillard piena, e sopra i 160 °C anche la caramellizzazione degli zuccheri: crosta bruna, spessa, profumata. È la zona del Pane di Altamura.";return"Oltre i 200 °C di superficie a lungo si va verso il bruciato: compaiono note amare."}
 const ZB={loaf:["altamura-dop","Crosta spessa e mollica gialla: assaggia l'originale."],crumb:["altamura-dop","Alveoli irregolari da lievitazione lunga."],wall:["cappelli","Una semola di grano duro antico, il Senatore Cappelli."],microbes:["ciambella","Il lievito sviluppato con l'Università di Bari."],molecules:["frise-gd","Lievito madre e doppia cottura: le frise durano settimane."],crust:["altamura-dop","Una crosta spessa e profumata, come vuole la DOP."]};
 window.__zRender=()=>renderPanel(cur);
+window.__zPaint=(id,c2,t,dt)=>{const o=ctx;ctx=c2;try{if(id==="microbes")stepMicro(t,dt);if(id==="molecules")stepMol(dt);LV[id].draw(t)}finally{ctx=o}};
 function renderPanel(id){const L=LV[id];
   panel.innerHTML=`<span class="k">${L.k}</span><h3>${L.t}</h3>${L.p.map(x=>`<p>${x}</p>`).join("")}<div class="secret"><b>Il piccolo segreto.</b> ${L.s}</div>${ctlHTML(L.ctl)}
   ${window.__bridge?window.__bridge(ZB[id][0],ZB[id][1]):""}<div class="go">${L.hs.map(h=>`<button data-zto="${h.to}">Zoom: ${LV[h.to].name.toLowerCase()} →</button>`).join("")}${L.parent?`<button data-zto="${L.parent}" style="background:transparent;color:#283c80;border:1.5px solid #283c80">← Torna a: ${LV[L.parent].name.toLowerCase()}</button>`:""}</div>`;
@@ -1104,6 +1343,87 @@ setChrome();requestAnimationFrame(frame);
 
 
 /* ---------- pillole ---------- */
+/* ---------- home: lente interattiva sulla fetta ---------- */
+/* campo di molecole per la lente: acqua, acido lattico, acido acetico in moto browniano */
+const MF=(function(){
+  const A={C:["#3d414d",8],O:["#d9574a",8.5],H:["#f4f1ea",5]};
+  const M={
+    water:{a:[["O",0,0],["H",-10,7],["H",10,7]],b:[[0,1],[0,2]]},
+    lactic:{a:[["C",-18,6],["C",0,-4],["C",18,6],["O",0,-22],["O",18,24],["O",34,-2],["H",-30,-2],["H",-22,20],["H",-6,8],["H",-10,-28],["H",28,32]],b:[[0,1],[1,2],[1,3],[2,4],[2,5,2],[0,6],[0,7],[1,8],[3,9],[4,10]],lab:"acido lattico"},
+    acetic:{a:[["C",-10,0],["C",8,0],["O",18,-15],["O",18,15],["H",-22,-8],["H",-22,8],["H",-10,-14],["H",30,20]],b:[[0,1],[1,2,2],[1,3],[0,4],[0,5],[0,6],[3,7]],lab:"acido acetico"}};
+  const WD=900,HD=700;let ps=[];
+  function init(){ps=[];const R=Math.random;for(let i=0;i<420;i++)ps.push({k:"water",x:R()*WD,y:R()*HD,a:R()*6.3,vx:0,vy:0,va:0});
+    for(let i=0;i<34;i++)ps.push({k:"lactic",x:R()*WD,y:R()*HD,a:R()*6.3,vx:0,vy:0,va:0});
+    for(let i=0;i<24;i++)ps.push({k:"acetic",x:R()*WD,y:R()*HD,a:R()*6.3,vx:0,vy:0,va:0})}
+  init();
+  function step(dt){ps.forEach(p=>{const s=p.k==="water"?60:28;p.vx+= (Math.random()-.5)*s*dt*10;p.vy+=(Math.random()-.5)*s*dt*10;p.va+=(Math.random()-.5)*dt*6;
+    p.vx*=.96;p.vy*=.96;p.va*=.95;p.x=(p.x+p.vx*dt+WD)%WD;p.y=(p.y+p.vy*dt+HD)%HD;p.a+=p.va*dt})}
+  function one(g,m,x,y,a,s,al){g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);g.globalAlpha=al;
+    g.lineCap="round";g.strokeStyle="#d8d2c4";g.lineWidth=4;
+    m.b.forEach(([i,j,o])=>{const P=m.a[i],Q=m.a[j];if(o===2){const dx=Q[1]-P[1],dy=Q[2]-P[2],L=Math.hypot(dx,dy),nx=-dy/L*3.2,ny=dx/L*3.2;[1,-1].forEach(k=>{g.beginPath();g.moveTo(P[1]+nx*k,P[2]+ny*k);g.lineTo(Q[1]+nx*k,Q[2]+ny*k);g.stroke()})}else{g.beginPath();g.moveTo(P[1],P[2]);g.lineTo(Q[1],Q[2]);g.stroke()}});
+    m.a.forEach(([e,ax,ay])=>{const [c,r]=A[e];const gr=g.createRadialGradient(ax-r*.35,ay-r*.4,r*.1,ax,ay,r);gr.addColorStop(0,"#fff");gr.addColorStop(.3,c);gr.addColorStop(1,c);g.fillStyle=gr;g.beginPath();g.arc(ax,ay,r,0,7);g.fill()});
+    g.restore()}
+  // disegna la porzione di mondo centrata in (cx,cy) larga span, su un canvas quadrato S
+  function draw(g,S,cx,cy,span){
+    const bg=g.createRadialGradient(S*.45,S*.4,S*.05,S/2,S/2,S*.75);bg.addColorStop(0,"#5b3a1c");bg.addColorStop(1,"#1d1209");g.fillStyle=bg;g.fillRect(0,0,S,S);
+    const k=S/span,x0=cx-span/2,y0=cy-span/2;let best=null,bd=1e9;
+    for(let pass=0;pass<2;pass++)ps.forEach(p=>{if((pass===0)!==(p.k==="water"))return;
+      for(const ox of [-WD,0,WD])for(const oy of [-HD,0,HD]){const X=(p.x+ox-x0)*k,Y=(p.y+oy-y0)*k;if(X<-60||Y<-60||X>S+60||Y>S+60)continue;
+        const depth=p.k==="water"?.55:1;one(g,M[p.k],X,Y,p.a,k*(p.k==="water"?.9:1.05),depth);
+        if(p.k!=="water"){const d=Math.hypot(X-S/2,Y-S/2);if(d<bd){bd=d;best={X,Y,k:p.k}}}}});
+    g.globalAlpha=1;
+    if(best&&bd<S*.4){const t=M[best.k].lab;g.font=`600 ${Math.round(S*.05)}px Figtree, sans-serif`;const w=g.measureText(t).width+S*.04,h=S*.075,x=Math.min(S-w-S*.06,Math.max(S*.06,best.X-w/2)),y=Math.min(S*.86,best.Y+S*.1);
+      g.fillStyle=best.k==="lactic"?"rgba(227,154,59,.95)":"rgba(88,194,108,.95)";g.beginPath();g.roundRect?g.roundRect(x,y,w,h,h/2):g.rect(x,y,w,h);g.fill();g.fillStyle="#1d2752";g.textAlign="left";g.fillText(t,x+S*.02,y+h*.7)}
+  }
+  return{step,draw,WD,HD};
+})();
+
+(function(){
+const box=document.getElementById("tlens"),lens=document.getElementById("lens"),lc=document.getElementById("lensCv"),g=lc.getContext("2d"),cap=document.getElementById("lcap"),base=document.getElementById("lensBase");
+if(!box||!window.__zPaint)return;
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const CAP={photo:"Alveoli della mollica · 4×",wall:"Rete di glutine e granuli di amido · 100 µm",microbes:"Lieviti e batteri lattici del lievito madre · 10 µm",molecules:"Acido lattico, acido acetico, acqua · 0,3 nm"};
+let lv="molecules",px=.55,py=.55,user=false,vis=false,last=0;
+const off=document.createElement("canvas");off.width=800;off.height=600;const og=off.getContext("2d");
+function size(){const d=lens.clientWidth,k=Math.min(2,devicePixelRatio||1);lc.width=lc.height=Math.round(d*k)}
+function place(){const r=box.getBoundingClientRect(),d=lens.clientWidth;
+  const x=Math.max(d*.3,Math.min(r.width-d*.3,px*r.width)),y=Math.max(d*.3,Math.min(r.height-d*.3,py*r.height));
+  lens.style.transform=`translate(${x-d/2}px,${y-d/2}px)`}
+function draw(t,dt){
+  const S=lc.width;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S,S);
+  if(lv==="photo"){
+    if(base.complete&&base.naturalWidth){const r=box.getBoundingClientRect(),iw=base.naturalWidth,ih=base.naturalHeight;
+      const sc=Math.max(r.width/iw,r.height/ih),ox=(r.width-iw*sc)/2,oy=(r.height-ih*sc)/2;
+      const cx=(px*r.width-ox)/sc,cy=(py*r.height-oy)/sc,span=lens.clientWidth/sc/4;
+      g.drawImage(base,cx-span/2,cy-span/2,span,span,0,0,S,S)}
+  }else if(lv==="molecules"){if(dt)MF.step(dt);MF.draw(g,S,px*MF.WD,py*MF.HD,220)
+  }else{
+    og.setTransform(1,0,0,1,0,0);window.__zPaint(lv,og,t,dt);
+    const span=300,cx=200+px*400,cy=170+py*230;
+    g.drawImage(off,cx-span/2,cy-span/2,span,span,0,0,S,S)}
+  // vetro: vignetta, riflesso, bordo cromatico
+  const v=g.createRadialGradient(S/2,S/2,S*.32,S/2,S/2,S*.5);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(10,15,40,.45)");g.fillStyle=v;g.fillRect(0,0,S,S);
+  const hl=g.createRadialGradient(S*.32,S*.26,0,S*.32,S*.26,S*.42);hl.addColorStop(0,"rgba(255,255,255,.28)");hl.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=hl;g.fillRect(0,0,S,S);
+  g.lineWidth=S*.012;g.strokeStyle="rgba(255,255,255,.5)";g.beginPath();g.arc(S/2,S/2,S*.43,3.5,4.6);g.stroke();
+}
+function loop(now){if(!vis)return;const t=now/1000,dt=Math.min(.05,last?t-last:0);last=t;
+  if(!user&&!RM){px=.5+.2*Math.sin(t*.3);py=.58+.14*Math.sin(t*.47+1);place()}
+  draw(t,dt);requestAnimationFrame(loop)}
+function setLv(k){lv=k;cap.textContent=CAP[k];box.querySelectorAll("[data-lz]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lz===k));if(RM)draw(0,0)}
+function move(e){const r=box.getBoundingClientRect();px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));user=true;place();if(RM)draw(0,0)}
+box.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||drag)move(e)});
+let drag=false;
+lens.addEventListener("pointerdown",e=>{drag=true;lens.setPointerCapture(e.pointerId);move(e)});
+lens.addEventListener("pointerup",()=>{drag=false});lens.addEventListener("pointercancel",()=>{drag=false});
+box.addEventListener("click",e=>{const b=e.target.closest("[data-lz]");if(b){setLv(b.dataset.lz);return}
+  if(e.target.closest(".lens")||e.target.closest(".lgo"))return;if(e.pointerType!=="mouse"){move(e)}});
+lens.addEventListener("keydown",e=>{const s=.04,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!m)return;e.preventDefault();px=Math.max(0,Math.min(1,px+m[0]));py=Math.max(0,Math.min(1,py+m[1]));user=true;place();if(RM)draw(0,0)});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();place();last=0;if(RM)draw(0,0);else requestAnimationFrame(loop)}}).observe(box);
+addEventListener("resize",()=>{size();place();if(RM)draw(0,0)});
+base.addEventListener("load",()=>{if(lv==="photo")draw(0,0)});
+setLv("molecules");
+})();
+
 const PL=[
  {q:"Com'è nato il Consorzio del Pane di Altamura DOP?",s:"Chi c'era, perché si è sentito il bisogno di proteggere il nome, il percorso fino alla registrazione europea del 2003.",img:"furgone-1970"},
  {q:"Cos'è il lievito madre e come si tiene vivo?",s:"Il rinfresco quotidiano, la farina usata, cosa succede se lo si trascura, il ceppo studiato con l'Università di Bari.",img:"lievito"},
@@ -1119,107 +1439,120 @@ function pill(p,i){return `<article class="pillola"><div class="vid"><img class=
 document.getElementById("allPillole").innerHTML=PL.map(pill).join("");
 
 /* ---------- prodotti (dal catalogo) ---------- */
-const P=[
- {id:"altamura-dop",n:"Pane di Altamura DOP",c:"Pane",cer:"Grano duro",lin:"tr",p:5.00,img:"pane",ing:"Semola rimacinata di grano duro DOP, acqua, lievito naturale, sale marino.",v:[305,10.4,60.1,2.2,"1,9%",1.5]},
- {id:"cappelli",n:"Pane di Senatore Cappelli",c:"Pane",cer:"Senatore Cappelli",lin:"tr",p:4.50,img:"pane",ing:"Semola rimacinata di grano duro Senatore Cappelli, acqua, lievito naturale, sale marino.",v:[305,11,60.1,2.2,"2,2%",1.5]},
- {id:"cappelli-int",n:"Pane integrale di Senatore Cappelli",c:"Pane",cer:"Integrale",lin:"bs",p:4.50,img:"pane",ing:"Semola rimacinata di grano duro integrale Senatore Cappelli, acqua, lievito naturale, sale marino.",v:[305,11,60.1,2.2,"2,4%",1.5]},
- {id:"ciambella",n:"Ciambella Federiciana",c:"Pane",cer:"Farro",lin:"bs",p:5.00,img:"ciambella",ing:"Farro integrale macinato a pietra, acqua, lievito naturale, sale marino.",v:[310,10.5,61.5,2.5,"2,8%",1.5]},
- {id:"frise-gd",n:"Frise di grano duro",c:"Frise",cer:"Grano duro",lin:"vg",p:4.00,img:"frise",ing:"Semola rimacinata di grano duro, acqua, lievito naturale, sale.",v:[342,9.9,75.3,0.1,"3%",1.5]},
- {id:"frise-int",n:"Frise integrali",c:"Frise",cer:"Integrale",lin:"bs",p:4.50,img:"frise",ing:"Farina integrale di grano duro, acqua, lievito naturale, sale.",v:[347,10.9,75.2,0.3,"8,2%",1.5]},
- {id:"frise-farro",n:"Frise al farro",c:"Frise",cer:"Farro",lin:"bs",p:5.00,img:"frise",ing:"Farina di farro dicocco BIO, acqua, lievito naturale, sale.",v:[342,10,75.3,0.1,"3%",1.5]},
- {id:"frise-cap",n:"Frise Senatore Cappelli",c:"Frise",cer:"Senatore Cappelli",lin:"vg",p:5.00,img:"frise",ing:"Semola rimacinata di grano duro Senatore Cappelli, acqua, lievito naturale, sale.",v:[342,10,75.3,0.1,"3%",1.5]},
- {id:"foc-pom",n:"Focaccia al pomodoro",c:"Focacce",cer:"Grano duro",lin:"tr",p:7.00,img:"focaccia",ing:"Semola rimacinata di grano duro, acqua, olio extravergine d'oliva, pomodoro fresco, lievito naturale, sale, sorbato di potassio E202.",v:[380,9.1,65.3,19.3,"3,4%",1.5]},
- {id:"foc-cip",n:"Focaccia alla cipolla",c:"Focacce",cer:"Grano duro",lin:"tr",p:7.00,img:"focaccia",ing:"Semola rimacinata di grano duro, acqua, olio extravergine d'oliva, cipolla fresca, lievito naturale, sale, sorbato di potassio E202.",v:[380,9.1,65.3,19.3,"3,4%",1.5]},
- {id:"crost-gd",n:"Crostini di grano duro",c:"Crostini",cer:"Grano duro",lin:"vg",p:4.00,img:"crostini",ing:"Semola rimacinata di grano duro, acqua, lievito naturale, sale.",v:[342,9.9,75.3,0.1,"3%",1.5]},
- {id:"crost-cond",n:"Crostini conditi",c:"Crostini",cer:"Grano duro",lin:"tr",p:4.50,img:"crostini",ing:"Semola rimacinata di grano duro, olio extravergine d'oliva, acqua, lievito naturale, origano essiccato, sale.",v:[342,9.9,75.3,0.1,"3%",1.5]},
- {id:"crost-farro",n:"Crostini al farro integrale",c:"Crostini",cer:"Farro",lin:"bs",p:5.00,img:"crostini",ing:"Farina integrale di farro dicocco BIO, acqua, lievito naturale, sale, olio extravergine d'oliva.",v:[342,10,75.3,0.1,"3%",1.5]},
- {id:"crost-cap",n:"Crostini Senatore Cappelli",c:"Crostini",cer:"Senatore Cappelli",lin:"vg",p:5.00,img:"crostini",ing:"Semola rimacinata di grano duro Senatore Cappelli, acqua, lievito naturale, sale, olio extravergine d'oliva.",v:[342,10,75.3,0.1,"3%",1.5]},
- {id:"brusch",n:"Bruschette condite",c:"Crostini",cer:"Grano duro",lin:"tr",p:4.00,img:"bruschetta-dop",ing:"Semola rimacinata di grano duro, acqua, lievito naturale, sale marino.",v:[368,10.9,76.5,6.2,"3%",1.5]},
- {id:"scald",n:"Scaldatelle olio e sale",c:"Scaldatelle",cer:"Grano tenero tipo 1",lin:"tr",p:4.50,img:"scaldatelle",ing:"Farina di grano tenero tipo 1, olio extravergine d'oliva, acqua, lievito naturale, sale. Anche al finocchio, peperoncino, pepe, cipolla, pizzaiola, sesamo.",v:[452,8.9,67.3,16.3,"2,8%",1.5]},
- {id:"scald-farro",n:"Scaldatelle al farro",c:"Scaldatelle",cer:"Farro",lin:"bs",p:5.00,img:"scaldatelle",ing:"Farina di farro dicocco BIO, acqua, olio extravergine d'oliva, lievito naturale, sale.",v:[495,13.8,65.1,13.5,"6,5%",0.1]},
- {id:"scald-cap",n:"Scaldatelle Senatore Cappelli",c:"Scaldatelle",cer:"Senatore Cappelli",lin:"vg",p:5.00,img:"scaldatelle",ing:"Semola rimacinata di grano duro Senatore Cappelli BIO, olio extravergine d'oliva, acqua, lievito naturale, sale.",v:[452,8.9,67.3,16.3,"2,8%",1.5]},
- {id:"bisc-farro",n:"Biscotti al farro",c:"Biscotti",cer:"Farro",lin:"bs",p:4.50,img:"biscotti",ing:"Farina di farro BIO, olio extravergine d'oliva, uova, zucchero di canna integrale BIO, agenti lievitanti.",v:[410,9.1,67.5,15.4,"1,9%",0]},
- {id:"bisc-sar",n:"Biscotti di grano saraceno",c:"Biscotti",cer:"Grano saraceno",lin:"bs",p:5.00,img:"biscotti",ing:"Farina di grano saraceno BIO, olio extravergine d'oliva, uova, zucchero di canna integrale BIO, agenti lievitanti.",v:[395,7.9,62.5,14.2,"2,2%",0]},
- {id:"bisc-latte",n:"Biscotti al latte con cioccolato",c:"Biscotti",cer:"Grano tenero tipo 1",lin:"tr",p:4.50,img:"biscotti",ing:"Farina di grano tenero tipo 1, latte fresco, cioccolato fondente, uova fresche, olio extravergine d'oliva, zucchero, scorza di limone, agenti lievitanti.",v:[465,8,69.5,16.6,"1,4%",0]},
- {id:"frollini",n:"Frollini",c:"Biscotti",cer:"Grano tenero tipo 1",lin:"vg",p:4.50,img:"biscotti",ing:"Farina di grano tenero tipo 1, margarina vegetale, cioccolato fondente, zucchero, scorza di limone.",v:[483,7.9,76.4,17.1,"0,4%",0]},
- {id:"nuvole",n:"Nuvole di mandorla",c:"Dolci",cer:"Senza cereali",lin:"tr",p:8.50,img:"dolci",ing:"Mandorle pelate, zucchero, albume d'uovo, miele, zucchero a velo, scorza di limone. Anche con amarena, pistacchio o copertura al cioccolato fondente.",v:[460,8,69.5,16.4,"1,4%",0]},
- {id:"strazzate",n:"Strazzate",c:"Dolci",cer:"Grano duro",lin:"tr",p:9.00,img:"dolci",ing:"Mandorle sgusciate, uova, zucchero, semola rimacinata di grano duro, aromi naturali.",v:[510,8,65.5,19.4,"1,4%",0]},
- {id:"mandorlato",n:"Mandorlato classico",c:"Dolci",cer:"Senza cereali",lin:"tr",p:12.00,img:"dolci",ing:"Mandorle pelate, uova, zucchero, miele, burro, cioccolato bianco, mandorle filettate, aromi naturali.",v:[460,8,69.5,16.4,"1,4%",0]},
- {id:"marzapane",n:"Marzapane di Senatore Cappelli",c:"Dolci",cer:"Senatore Cappelli",lin:"tr",p:9.00,img:"dolci",ing:"Semola integrale di grano duro Senatore Cappelli, farina di grano duro tipo 1, uova, zucchero, latte fresco, mandorle, olio extravergine d'oliva, agenti lievitanti.",v:[453,7.2,74.4,14.1,"0,4%",0]}
-];
+const P=[{"id":"marzapane-di-senatore-cappelli-con-mandorle","n":"Marzapane di Senatore Cappelli con mandorle","c":"I dolci","cer":"Senatore Cappelli","lin":["tr"],"p":19.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/mandorlato-al-pistacchio.jpg"],"fb":"dolci","ing":"Semola integrale di grano duro Senatore Cappelli, farina di grano duro tipo 1, uova, zucchero, latte fresco, mandorle, olio extravergine d'oliva, agenti lievitanti.","v":[453,7.2,74.4,14.1,"0,4%",0],"chk":"Sul sito attuale foto e ingredienti di questa scheda sono quelli del mandorlato al pistacchio: qui uso gli ingredienti del catalogo."},{"id":"mandorlato-al-pistacchio","n":"Mandorlato al pistacchio","c":"I dolci","cer":"Senza cereali","lin":["tr"],"p":19.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/mandorlato-al-pistacchio.jpg"],"fb":"dolci","ing":"Mandorle pelate, uova, zucchero, miele, burro, cioccolato bianco, pistacchio a granella, aromi naturali."},{"id":"mandorlato-classico","n":"Mandorlato classico","c":"I dolci","cer":"Senza cereali","lin":["tr"],"p":19.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/mandorlato.jpg"],"fb":"dolci","ing":"Mandorle pelate, uova, zucchero, miele, burro, cioccolato bianco, mandorle filettate, aromi naturali.","v":[460,8,69.5,16.4,"1,4%",0]},{"id":"strazzate","n":"Strazzate","c":"I dolci","cer":"Grano duro","lin":["tr"],"p":5.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/strazzate.jpg"],"fb":"dolci","ing":"Mandorle sgusciate, uova, zucchero, semola rimacinata di grano duro, aromi naturali.","v":[510,8,65.5,19.4,"1,4%",0]},{"id":"mandorletti","n":"Mandorletti","c":"I dolci","cer":"Senza cereali","lin":["tr"],"p":5.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/mandorletti.jpg"],"fb":"dolci","ing":"Mandorle pelate, albume d'uovo, zucchero a velo, scorza di limone, agenti lievitanti."},{"id":"marzapane-al-cioccolato","n":"Marzapane al cioccolato","c":"I dolci","cer":"Grano duro","lin":["tr"],"p":5.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/marzapane-al-cioccolato.jpg"],"fb":"dolci","ing":"Semola rimacinata di grano duro, farina di grano tenero tipo 1, uova, zucchero, latte fresco, cioccolato, olio extravergine d'oliva, marmellata di frutta, agenti lievitanti."},{"id":"marzapane","n":"Marzapane","c":"I dolci","cer":"Grano duro","lin":["tr"],"p":5.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/marzapane.jpg"],"fb":"dolci","ing":"Semola rimacinata di grano duro, farina di grano tenero tipo 1, uova, zucchero, latte fresco, mandorle, olio extravergine d'oliva, agenti lievitanti."},{"id":"nuvole-di-mandorle","n":"Nuvole di mandorle","c":"I dolci","cer":"Senza cereali","lin":["tr"],"p":8.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/nuvole-di-mandorle.jpg"],"fb":"dolci","ing":"Mandorle pelate, zucchero, albume d'uovo, miele, zucchero a velo, scorza di limone.","v":[460,8,69.5,16.4,"1,4%",0],"opt":["Formato",[["250 g",8.5],["500 g",14]]]},{"id":"biscotti-al-grano-saraceno","n":"Biscotti al grano saraceno","c":"I biscotti","cer":"Grano saraceno","lin":["bs"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/biscotti-al-grano-saraceno.jpg"],"fb":"biscotti","ing":"Farina di grano saraceno BIO, olio extravergine d'oliva, uova, zucchero di canna integrale BIO, agenti lievitanti.","v":[395,7.9,62.5,14.2,"2,2%",0]},{"id":"biscotti-integrali-senatore-cappelli","n":"Biscotti integrali Senatore Cappelli","c":"I biscotti","cer":"Senatore Cappelli","lin":["bs"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Biscotti-integrali-senatore-cappelli.jpg"],"fb":"biscotti","ing":"Semola integrale di grano duro Senatore Cappelli, latte, olio extravergine d'oliva, uova, zucchero di canna integrale BIO, agenti lievitanti."},{"id":"biscotti-senatore-cappelli","n":"Biscotti Senatore Cappelli","c":"I biscotti","cer":"Senatore Cappelli","lin":["bs"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/biscotti-s-enatore-cappelli.jpg"],"fb":"biscotti","ing":"Semola rimacinata di grano duro Senatore Cappelli, latte, olio extravergine d'oliva, uova, zucchero di canna integrale BIO, agenti lievitanti."},{"id":"biscotti-integrali-al-farro","n":"Biscotti integrali al farro","c":"I biscotti","cer":"Farro","lin":["bs"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/biscotti-integrali-al-farro.jpg"],"fb":"biscotti","ing":"Farina di farro integrale, olio extravergine d'oliva, uova, zucchero di canna integrale BIO, agenti lievitanti."},{"id":"biscotti-al-farro","n":"Biscotti al farro","c":"I biscotti","cer":"Farro","lin":["bs"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/BISCOTTI-AL-FARRO.jpg"],"fb":"biscotti","ing":"Farina di farro BIO, olio extravergine d'oliva, uova, zucchero di canna integrale BIO, agenti lievitanti.","v":[410,9.1,67.5,15.4,"1,9%",0]},{"id":"biscotti-integrali-al-latte-con-cioccolato","n":"Biscotti integrali al latte con cioccolato","c":"I biscotti","cer":"Integrale","lin":["tr"],"p":4.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/biscotti-integrali.jpg"],"fb":"biscotti","ing":"Farina integrale di grano tenero tipo 1, latte fresco, cioccolato, uova fresche, olio extravergine d'oliva, zucchero, scorza di limone, agenti lievitanti."},{"id":"biscotti-tradizionali","n":"Biscotti tradizionali","c":"I biscotti","cer":"Grano tenero tipo 1","lin":["tr"],"p":4.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Biscotti-tradizionali.jpg"],"fb":"biscotti","ing":"Farina di grano tenero tipo 1, latte fresco, uova fresche, olio extravergine d'oliva, zucchero, scorza di limone, agenti lievitanti."},{"id":"biscotti-al-latte-con-cioccolato","n":"Biscotti al latte con cioccolato","c":"I biscotti","cer":"Grano tenero tipo 1","lin":["tr"],"p":4.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/biscotti-al-latte-con-cioccolato.jpg"],"fb":"biscotti","ing":"Farina di grano tenero tipo 1, latte fresco, cioccolato fondente, uova fresche, olio extravergine d'oliva, zucchero, scorza di limone, agenti lievitanti.","v":[465,8,69.5,16.6,"1,4%",0]},{"id":"scaldatelle-integrali-senatore-cappelli","n":"Scaldatelle integrali Senatore Cappelli","c":"Le scaldatelle","cer":"Senatore Cappelli","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/scaldatelle-integrali-senatore-cappelli.jpg"],"fb":"scaldatelle","ing":"Semola integrale rimacinata di grano duro Senatore Cappelli BIO, olio extravergine d'oliva, acqua, lievito naturale, sale."},{"id":"scaldatelle-senatore-cappelli","n":"Scaldatelle Senatore Cappelli","c":"Le scaldatelle","cer":"Senatore Cappelli","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/scaldatelle-senatore-cappelli.jpg"],"fb":"scaldatelle","ing":"Semola rimacinata di grano duro Senatore Cappelli BIO, olio extravergine d'oliva, acqua, lievito naturale, sale.","v":[452,8.9,67.3,16.3,"2,8%",1.5]},{"id":"scaldatelle-al-farro-integrali","n":"Scaldatelle al farro integrali","c":"Le scaldatelle","cer":"Farro","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/scaldatelle-integrali-di-farro.jpg"],"fb":"scaldatelle","ing":"Farina integrale di farro dicocco BIO, acqua, olio extravergine d'oliva, lievito naturale, sale."},{"id":"scaldatelle-al-farro","n":"Scaldatelle al farro","c":"Le scaldatelle","cer":"Farro","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Scaldatelle-al-farro.jpg"],"fb":"scaldatelle","ing":"Farina di farro dicocco BIO, acqua, olio extravergine d'oliva, lievito naturale, sale.","v":[495,13.8,65.1,13.5,"6,5%",0.1]},{"id":"scaldatelle","n":"Scaldatelle","c":"Le scaldatelle","cer":"Grano tenero tipo 1","lin":["tr"],"p":4.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/scaldatelle.jpg"],"fb":"scaldatelle","ing":"Farina di grano tenero tipo 1, olio extravergine d'oliva, acqua, lievito naturale, sale.","v":[452,8.9,67.3,16.3,"2,8%",1.5],"opt":["Gusto",[["Olio e sale",4.5],["Finocchio",4.5],["Peperoncino",4.5],["Pepe",4.5],["Cipolla",4.5],["Pizzaiola",4.5],["Sesamo",4.5]]]},{"id":"bruschette-condite","n":"Bruschette condite","c":"Le bruschette","cer":"Grano duro","lin":["tr","vg"],"p":4.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/bruschette-condite.jpg"],"fb":"bruschetta-dop","ing":"Semola rimacinata di grano duro, acqua, lievito naturale, sale marino.","v":[368,10.9,76.5,6.2,"3%",1.5]},{"id":"crostino-integrale-senatore-cappelli","n":"Crostino integrale Senatore Cappelli","c":"I crostini","cer":"Senatore Cappelli","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Crostino-integrale-senatore-cappelli.jpg"],"fb":"crostini","ing":"Semola integrale di grano duro Senatore Cappelli, acqua, lievito naturale, sale, olio extravergine d'oliva."},{"id":"crostino-senatore-cappelli","n":"Crostino Senatore Cappelli","c":"I crostini","cer":"Senatore Cappelli","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Crostino-senatore-cappelli.jpg"],"fb":"crostini","ing":"Semola rimacinata di grano duro Senatore Cappelli, acqua, lievito naturale, sale, olio extravergine d'oliva.","v":[342,10,75.3,0.1,"3%",1.5]},{"id":"crostino-al-farro-integrale","n":"Crostino al farro integrale","c":"I crostini","cer":"Farro","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Crostini-al-farro-integrale.jpg"],"fb":"crostini","ing":"Farina integrale di farro dicocco BIO, acqua, lievito naturale, sale, olio extravergine d'oliva.","v":[342,10,75.3,0.1,"3%",1.5]},{"id":"crostino-al-farro","n":"Crostino al farro","c":"I crostini","cer":"Farro","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Crostini-al-farro.jpg"],"fb":"crostini","ing":"Farina di farro dicocco BIO, acqua, lievito naturale, sale, olio extravergine d'oliva."},{"id":"crostino-condito","n":"Crostino condito","c":"I crostini","cer":"Grano duro","lin":["tr","vg"],"p":4.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Crostini-conditi.jpg"],"fb":"crostini","ing":"Semola rimacinata di grano duro, olio extravergine d'oliva, acqua, lievito naturale.","v":[342,9.9,75.3,0.1,"3%",1.5]},{"id":"crostino-integrale","n":"Crostino integrale","c":"I crostini","cer":"Integrale","lin":["tr","vg"],"p":4.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Crostini-Integrali.jpg"],"fb":"crostini","ing":"Farina integrale di grano duro, acqua, lievito naturale, sale."},{"id":"crostino-di-grano-duro","n":"Crostino di grano duro","c":"I crostini","cer":"Grano duro","lin":["tr","vg"],"p":4.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Crostini-di-grano-duro.jpg"],"fb":"crostini","ing":"Semola rimacinata di grano duro, acqua, lievito naturale, sale.","v":[342,9.9,75.3,0.1,"3%",1.5]},{"id":"focaccia-ai-pelati","n":"Focaccia ai pelati","c":"Le focacce","cer":"Grano duro","lin":["tr","vg"],"p":7.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/focaccia-ai-pelati.jpg"],"fb":"focaccia","ing":"Semola rimacinata di grano duro, acqua, olio extravergine d'oliva, pomodoro pelato, lievito naturale, sale, sorbato di potassio E202.","out":1},{"id":"focaccia-al-peperone","n":"Focaccia al peperone","c":"Le focacce","cer":"Grano duro","lin":["tr","vg"],"p":7.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Focaccia-al-peperone.jpg"],"fb":"focaccia","ing":"Semola rimacinata di grano duro, acqua, olio extravergine d'oliva, peperone fresco, lievito naturale, sale, sorbato di potassio E202.","out":1},{"id":"focaccia-alla-cipolla","n":"Focaccia alla cipolla","c":"Le focacce","cer":"Grano duro","lin":["tr","vg"],"p":7.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/focaccia-alla-cipolla.jpg"],"fb":"focaccia","ing":"Semola rimacinata di grano duro, acqua, olio extravergine d'oliva, cipolla fresca, lievito naturale, sale, sorbato di potassio E202.","out":1,"v":[380,9.1,65.3,19.3,"3,4%",1.5]},{"id":"focaccia-al-pomodoro","n":"Focaccia al pomodoro","c":"Le focacce","cer":"Grano duro","lin":["tr","vg"],"p":7.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/focaccia-al-pomodoro.jpg"],"fb":"focaccia","ing":"Semola rimacinata di grano duro, acqua, olio extravergine d'oliva, pomodoro fresco, lievito naturale, sale, sorbato di potassio E202.","out":1,"v":[380,9.1,65.3,19.3,"3,4%",1.5]},{"id":"frise-integrali-senatore-cappelli","n":"Frise integrali Senatore Cappelli","c":"Le frise","cer":"Senatore Cappelli","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/frise-integrali-senatore-cappelli.jpg"],"fb":"frise","ing":"Semola integrale di grano duro Senatore Cappelli, acqua, lievito naturale, sale."},{"id":"frise-senatore-cappelli","n":"Frise Senatore Cappelli","c":"Le frise","cer":"Senatore Cappelli","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/frise-senatore-cappelli.jpg"],"fb":"frise","ing":"Semola rimacinata di grano duro Senatore Cappelli, acqua, lievito naturale, sale.","v":[342,10,75.3,0.1,"3%",1.5]},{"id":"frise-al-farro-integrali","n":"Frise al farro integrali","c":"Le frise","cer":"Farro","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/frise-di-farro-integrali.jpg"],"fb":"frise","ing":"Farina integrale di farro dicocco BIO, acqua, lievito naturale, sale."},{"id":"frise-integrali","n":"Frise integrali","c":"Le frise","cer":"Integrale","lin":["tr","vg"],"p":4.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Frise-Integrali.jpg"],"fb":"frise","ing":"Farina integrale di grano duro, acqua, lievito naturale, sale.","v":[347,10.9,75.2,0.3,"8,2%",1.5]},{"id":"frise-di-grano-duro","n":"Frise di grano duro","c":"Le frise","cer":"Grano duro","lin":["tr","vg"],"p":4.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Frise-di-grano-duro.jpg"],"fb":"frise","ing":"Semola rimacinata di grano duro, acqua, lievito naturale, sale.","v":[342,9.9,75.3,0.1,"3%",1.5]},{"id":"pane-integrale-di-senatore-cappelli","n":"Pane integrale di Senatore Cappelli","c":"Il pane","cer":"Senatore Cappelli","lin":["tr","vg"],"p":4.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Pane-integrale-di-senatore-cappelli.jpg"],"fb":"pane","ing":"Semola rimacinata di grano duro integrale Senatore Cappelli, acqua, lievito naturale, sale marino.","v":[305,11,60.1,2.2,"2,4%",1.5]},{"id":"pane-di-senatore-cappelli","n":"Pane di Senatore Cappelli","c":"Il pane","cer":"Senatore Cappelli","lin":["tr","vg"],"p":4.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Pane-di-Senatore-Cappelli.jpg"],"fb":"pane","ing":"Semola rimacinata di grano duro Senatore Cappelli, acqua, lievito naturale, sale marino.","v":[305,11,60.1,2.2,"2,2%",1.5]},{"id":"pane-di-altamura-dop","n":"Pane di Altamura DOP","c":"Il pane","cer":"Grano duro","lin":["tr","vg"],"p":3.5,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/08/Pane-di-Altamura-DOP.jpg"],"fb":"pane","ing":"Semola rimacinata di grano duro DOP, acqua, lievito naturale, sale marino.","v":[305,10.4,60.1,2.2,"1,9%",1.5]},{"id":"la-ciambella-federiciana","n":"La Ciambella Federiciana","c":"Il pane","cer":"Farro","lin":["bs","vg"],"p":5.0,"imgs":["https://panificiolamaggiore.it/wp-content/uploads/2025/01/ciambella-federiciana.jpg","https://panificiolamaggiore.it/wp-content/uploads/2025/01/ciambella_dettaglio.jpg"],"fb":"pane","ing":"Farro integrale macinato a pietra, acqua, lievito naturale, sale marino.","v":[310,10.5,61.5,2.5,"2,8%",1.5]}];
+const ALIAS={"altamura-dop":"pane-di-altamura-dop","cappelli":"pane-di-senatore-cappelli","ciambella":"la-ciambella-federiciana","frise-gd":"frise-di-grano-duro","frise-farro":"frise-al-farro-integrali","nuvole":"nuvole-di-mandorle"};
 const LIN={tr:["Sapore & Tradizione","b-tr"],bs:["Benessere & Salute","b-bs"],vg:["Vegan","b-vg"]};
 const EXTRA={"box-murgia":{n:"Box Murgia",p:29},"box-feste":{n:"Box Feste",p:39},"abbonamento":{n:"La dispensa del mese",p:25}};
 const fmt=v=>v.toFixed(2).replace(".",",")+" €";
-const byId=id=>P.find(x=>x.id===id)||EXTRA[id];
+const base=id=>{id=String(id).split("~")[0];id=ALIAS[id]||id;return P.find(x=>x.id===id)||EXTRA[id]};
+const byId=id=>{const x=base(id);if(!x)return x;const k=String(id).split("~")[1];if(k!=null&&x.opt){const o=x.opt[1][+k];return Object.assign({},x,{n:x.n+" · "+o[0],p:o[1]})}return x};
 const num=v=>String(v).replace(".",",");
+const pimg=(x,i=0)=>`<img class="ph" src="${x.imgs?x.imgs[i]:"img/"+x.img+".jpg"}" data-fb="img/${x.fb||x.img}.jpg" onerror="__imgFb(this)" alt="${x.n}" loading="lazy" decoding="async">`;
+const pmin=x=>x.opt?Math.min(...x.opt[1].map(o=>o[1])):x.p;
 
 let cart={};
-try{cart=JSON.parse(localStorage.getItem("lm_cart2")||"{}")||{}}catch(e){cart={}}
-function save(){try{localStorage.setItem("lm_cart2",JSON.stringify(cart))}catch(e){}}
+try{cart=JSON.parse(localStorage.getItem("lm_cart3")||"{}")||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem("lm_cart3",JSON.stringify(cart))}catch(e){}}
 function total(){return Object.entries(cart).reduce((s,[id,q])=>{const x=byId(id);return s+(x?x.p*q:0)},0)}
 function renderCart(){
-  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  const n=Object.values(cart).reduce((a,b)=>a+b,0),t=total();
   document.getElementById("cartN").textContent=n;
-  const t=total(),left=Math.max(0,50-t),pct=Math.min(100,t/50*100)+"%";
+  const left=Math.max(0,50-t),pct=Math.min(100,t/50*100)+"%";
   const msg=left>0?`Ti mancano ${fmt(left)} per la spedizione gratuita in Italia`:"Spedizione gratuita in Italia inclusa";
   ["shipTxt","shipTxt2"].forEach(i=>document.getElementById(i).textContent=msg);
   ["shipBar","shipBar2"].forEach(i=>document.getElementById(i).style.width=pct);
   const ul=document.getElementById("cartList");ul.innerHTML=n?"":'<li class="muted">Il carrello è vuoto. Aggiungi il pane o una box dal negozio.</li>';
-  Object.entries(cart).forEach(([id,q])=>{const x=byId(id);if(!x)return;const li=document.createElement("li");li.innerHTML=`<span>${q} × ${x.n}</span><span style="font-variant-numeric:tabular-nums">${fmt(x.p*q)}</span>`;ul.appendChild(li)});
+  Object.entries(cart).forEach(([id,q])=>{const x=byId(id);if(!x)return;const li=document.createElement("li");
+    li.innerHTML=`<span class="cl-n">${x.n}</span><span class="qty"><button data-dec="${id}" aria-label="Togli uno">−</button><b>${q}</b><button data-inc="${id}" aria-label="Aggiungi uno">+</button></span><span class="cl-p">${fmt(x.p*q)}</span>`;ul.appendChild(li)});
   document.getElementById("cartTot").textContent=fmt(t);
+  const mb=document.getElementById("mcart");mb.hidden=!n;document.getElementById("mcN").textContent=n===1?"1 prodotto":n+" prodotti";document.getElementById("mcT").textContent=fmt(t);
+  document.body.classList.toggle("has-mcart",!!n);
 }
-function add(id){cart[id]=(cart[id]||0)+1;save();renderCart();const b=document.getElementById("cartBtn");b.animate&&b.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:300})}
+function add(id){const x=base(id);if(!x||x.out)return;cart[id]=(cart[id]||0)+1;save();renderCart();
+  const b=document.getElementById(innerWidth<760&&!document.getElementById("mcart").hidden?"mcart":"cartBtn");b.animate&&b.animate([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:300});
+  toast(`${byId(id).n} nel carrello`)}
+let tT;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,1800)}
 const drawer=document.getElementById("drawer"),modal=document.getElementById("modal");
-document.getElementById("cartBtn").onclick=()=>{drawer.hidden=false};
-document.getElementById("closeCart").onclick=()=>{drawer.hidden=true};
+function lock(on){document.documentElement.classList.toggle("locked",on)}
+document.getElementById("cartBtn").onclick=()=>{drawer.hidden=false;lock(true)};
+document.getElementById("mcart").onclick=()=>{drawer.hidden=false;lock(true)};
+document.getElementById("closeCart").onclick=()=>{drawer.hidden=true;lock(false)};
 document.getElementById("checkout").onclick=()=>{document.getElementById("coNote").hidden=false};
+function optSel(x,cls){return x.opt?`<label class="optl ${cls||""}"><span>${x.opt[0]}</span><select data-opt="${x.id}">${x.opt[1].map((o,i)=>`<option value="${i}">${o[0]}${x.opt[1].some(p=>p[1]!==o[1])?" · "+fmt(o[1]):""}</option>`).join("")}</select></label>`:""}
 function openInfo(id){
-  const x=byId(id);if(!x||!x.v)return;
-  document.getElementById("mImg").src=`img/${x.img}.jpg`;document.getElementById("mImg").alt=x.n;
-  document.getElementById("mMeta").textContent=`${x.c} · ${x.cer} · ${LIN[x.lin][0]}`;
+  const x=base(id);if(!x||!x.ing)return;
+  const g=document.getElementById("mGal");
+  g.innerHTML=(x.imgs||["img/"+x.img+".jpg"]).map((u,i)=>`<div class="gs">${pimg(x,i)}</div>`).join("");
+  document.getElementById("mDots").innerHTML=(x.imgs||[]).length>1?x.imgs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join(""):"";
+  document.getElementById("mMeta").textContent=`${x.c} · ${x.cer}`;
+  document.getElementById("mLin").innerHTML=x.lin.map(l=>`<span class="badge ${LIN[l][1]}">${LIN[l][0]}</span>`).join("");
   document.getElementById("mTitle").textContent=x.n;
-  document.getElementById("mIng").innerHTML=`<b>Ingredienti.</b> ${x.ing}`;
+  document.getElementById("mIng").innerHTML=`<b>Ingredienti.</b> ${x.ing}`+(x.chk?`<span class="todo" style="display:block;margin-top:8px">${x.chk}</span>`:"");
   const lab=["Energia","Proteine","Carboidrati","Grassi","Fibra","Sale"],u=[" kcal"," g"," g"," g",""," g"];
-  document.getElementById("mNut").innerHTML=x.v.map((v,i)=>`<tr><td>${lab[i]}</td><td>${num(v)}${u[i]}</td></tr>`).join("");
-  document.getElementById("mPrice").textContent=fmt(x.p);
-  document.getElementById("mAdd").dataset.add=id;
-  modal.hidden=false;document.getElementById("mClose").focus();
+  document.getElementById("mNutW").hidden=!x.v;
+  if(x.v)document.getElementById("mNut").innerHTML=x.v.map((v,i)=>`<tr><td>${lab[i]}</td><td>${num(v)}${u[i]}</td></tr>`).join("");
+  document.getElementById("mNoNut").hidden=!!x.v;
+  document.getElementById("mOpt").innerHTML=optSel(x);
+  const upd=()=>{const s=document.querySelector("#mOpt select");const k=s?"~"+s.value:"";document.getElementById("mPrice").textContent=fmt(byId(x.id+k).p);document.getElementById("mAdd").dataset.add=x.id+k};
+  upd();const s=document.querySelector("#mOpt select");if(s)s.onchange=upd;
+  const a=document.getElementById("mAdd");a.disabled=!!x.out;a.textContent=x.out?"Esaurito":"Aggiungi al carrello";
+  modal.hidden=false;lock(true);modal.querySelector(".box").scrollTop=0;document.getElementById("mClose").focus({preventScroll:true});
 }
-document.getElementById("mClose").onclick=()=>{modal.hidden=true};
-modal.addEventListener("click",e=>{if(e.target===modal)modal.hidden=true});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){modal.hidden=true;drawer.hidden=true}});
+document.getElementById("mGal").addEventListener("scroll",e=>{const g=e.target,i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll("#mDots i").forEach((d,j)=>d.classList.toggle("on",i===j))},{passive:true});
+function closeAll(){modal.hidden=true;drawer.hidden=true;document.getElementById("fsheet").classList.remove("open");lock(false)}
+document.getElementById("mClose").onclick=closeAll;
+modal.addEventListener("click",e=>{if(e.target===modal)closeAll()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 document.addEventListener("click",e=>{
-  const a=e.target.closest("[data-add]");if(a){add(a.dataset.add);return}
+  const a=e.target.closest("[data-add]");if(a){let id=a.dataset.add;const card=a.closest(".card");const s=card&&card.querySelector("select[data-opt]");if(s&&!id.includes("~"))id+="~"+s.value;add(id);return}
+  const inc=e.target.closest("[data-inc]");if(inc){cart[inc.dataset.inc]++;save();renderCart();return}
+  const dec=e.target.closest("[data-dec]");if(dec){const k=dec.dataset.dec;if(--cart[k]<=0)delete cart[k];save();renderCart();return}
   const i=e.target.closest("[data-info]");if(i)openInfo(i.dataset.info);
 });
 
-window.__bridge=(id,txt)=>{const x=byId(id);if(!x)return"";return `<div class="bridge"><img src="img/${x.img}.jpg" alt=""><div class="bt"><small>Assaggia la differenza</small><b>${x.n}</b><span>${txt}</span></div><div class="bb"><span class="price">${fmt(x.p)}</span><button data-add="${x.id}">Aggiungi</button><button class="ghost" data-info="${x.id}">Ingredienti</button></div></div>`};
+window.__bridge=(id,txt)=>{const x=base(id);if(!x)return"";return `<div class="bridge"><img src="${x.imgs?x.imgs[0]:"img/"+x.img+".jpg"}" data-fb="img/${x.fb}.jpg" onerror="__imgFb(this)" alt=""><div class="bt"><small>Assaggia la differenza</small><b>${x.n}</b><span>${txt}</span></div><div class="bb"><span class="price">${fmt(pmin(x))}</span><button data-add="${x.id}">Aggiungi</button><button class="ghost" data-info="${x.id}">Ingredienti</button></div></div>`};
 document.querySelectorAll(".bridge[data-bridge]").forEach(b=>{b.outerHTML=window.__bridge(b.dataset.bridge,b.dataset.btext)});
 if(window.__zRender)window.__zRender();
 function card(x){
-  const l=LIN[x.lin];
-  return `<article class="card"><div class="img"><img class="ph" src="img/${x.img}.jpg" alt="" loading="lazy"><span class="badge ${l[1]}">${l[0]}</span></div>
-  <div class="body"><span class="meta">${x.c} · ${x.cer}</span><h3>${x.n}</h3><button class="linkbtn" data-info="${x.id}">Ingredienti e valori</button>
-  <div class="row"><span class="price">${fmt(x.p)}</span><button class="add" data-add="${x.id}">Aggiungi</button></div></div></article>`;
+  const l=x.lin.map(k=>`<span class="badge ${LIN[k][1]}">${LIN[k][0]}</span>`).join("");
+  return `<article class="card${x.out?" is-out":""}"><button class="img" data-info="${x.id}" aria-label="Scheda di ${x.n}">${pimg(x)}<span class="badges">${l}</span>${x.out?'<span class="soldout">Esaurito</span>':""}</button>
+  <div class="body"><span class="meta">${x.c.replace(/^(Il|Le|I|La) /,"")} · ${x.cer}</span><h3><button class="tbtn" data-info="${x.id}">${x.n}</button></h3>${optSel(x,"sm")}
+  <div class="row"><span class="price">${x.opt&&x.opt[1].some(o=>o[1]!==x.p)?"da ":""}${fmt(pmin(x))}</span>${x.out?'<button class="add ghost" disabled>Esaurito</button>':`<button class="add" data-add="${x.id}" aria-label="Aggiungi ${x.n}">Aggiungi</button>`}</div></div></article>`;
 }
-document.getElementById("homeGrid").innerHTML=["altamura-dop","ciambella","frise-farro","nuvole"].map(id=>card(byId(id))).join("");
+document.getElementById("homeGrid").innerHTML=["pane-di-altamura-dop","la-ciambella-federiciana","frise-senatore-cappelli","nuvole-di-mandorle"].map(id=>card(base(id))).join("");
 
-const F={c:new Set(),cer:new Set(),lin:new Set()};
-const uniq=k=>[...new Set(P.map(x=>x[k]))];
-function chips(el,k,vals,lab){document.getElementById(el).innerHTML=vals.map(v=>`<button class="chip" aria-pressed="false" data-k="${k}" data-v="${v}">${lab?lab(v):v}</button>`).join("")}
-chips("fCat","c",uniq("c"));
-chips("fCer","cer",["Grano duro","Senatore Cappelli","Farro","Integrale","Grano saraceno","Grano tenero tipo 1","Senza cereali"]);
-chips("fLin","lin",["tr","bs","vg"],v=>LIN[v][0]);
+const F={c:new Set(),cer:new Set(),lin:new Set(),q:"",avail:false};
+const CATS=["Il pane","Le frise","I crostini","Le bruschette","Le scaldatelle","Le focacce","I biscotti","I dolci"];
+const CERS=["Grano duro","Senatore Cappelli","Farro","Integrale","Grano saraceno","Grano tenero tipo 1","Senza cereali"];
+const cnt=(k,v)=>P.filter(x=>k==="lin"?x.lin.includes(v):x[k]===v).length;
+function chips(el,k,vals,lab){document.getElementById(el).innerHTML=vals.map(v=>`<button class="chip" aria-pressed="false" data-k="${k}" data-v="${v}">${lab?lab(v):v} <small>${cnt(k,v)}</small></button>`).join("")}
+chips("fCat","c",CATS);chips("fCer","cer",CERS);chips("fLin","lin",["tr","bs","vg"],v=>LIN[v][0]);
+document.getElementById("catbar").innerHTML=`<button class="cb" data-cat="" aria-pressed="true"><span class="cbi"><img src="img/logo.png" alt=""></span>Tutti</button>`+CATS.map(c=>{const x=P.find(p=>p.c===c);return `<button class="cb" data-cat="${c}" aria-pressed="false"><span class="cbi"><img src="${x.imgs[0]}" data-fb="img/${x.fb}.jpg" onerror="__imgFb(this)" alt="" loading="lazy"></span>${c.replace(/^(Il|Le|I) /,"")}</button>`}).join("");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 function renderShop(){
-  const list=P.filter(x=>(!F.c.size||F.c.has(x.c))&&(!F.cer.size||F.cer.has(x.cer))&&(!F.lin.size||F.lin.has(x.lin)));
-  document.getElementById("shopGrid").innerHTML=list.length?list.map(card).join(""):'<p class="muted">Nessun prodotto con questi filtri. Prova a togliere un cereale.</p>';
-  document.getElementById("count").textContent=`${list.length} prodotti`;
+  const q=norm(F.q.trim());
+  const list=P.filter(x=>(!F.c.size||F.c.has(x.c))&&(!F.cer.size||F.cer.has(x.cer))&&(!F.lin.size||x.lin.some(l=>F.lin.has(l)))&&(!F.avail||!x.out)&&(!q||norm(x.n+" "+x.ing+" "+x.c).includes(q)));
+  list.sort((a,b)=>(a.out||0)-(b.out||0));
+  document.getElementById("shopGrid").innerHTML=list.length?list.map(card).join(""):'<p class="muted">Nessun prodotto con questi filtri. Prova a togliere un filtro.</p>';
+  const nf=F.c.size+F.cer.size+F.lin.size+(F.avail?1:0);
+  document.getElementById("count").textContent=`${list.length} di ${P.length} prodotti`;
+  document.getElementById("fOpen").innerHTML=`Filtri${nf?` <b>${nf}</b>`:""}`;
+  document.getElementById("fApply").textContent=`Mostra ${list.length} prodotti`;
+  document.querySelectorAll(".filters .chip[data-k]").forEach(c=>c.setAttribute("aria-pressed",F[c.dataset.k].has(c.dataset.v)));
+  document.querySelectorAll("#catbar .cb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat?F.c.size===1&&F.c.has(b.dataset.cat):!F.c.size));
 }
 document.querySelector(".filters").addEventListener("click",e=>{
   const b=e.target.closest(".chip");if(!b)return;
-  if(b.id==="fReset"){Object.values(F).forEach(s=>s.clear());document.querySelectorAll(".filters [aria-pressed]").forEach(c=>c.setAttribute("aria-pressed","false"));renderShop();return}
-  const s=F[b.dataset.k],v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);b.setAttribute("aria-pressed",s.has(v));renderShop();
+  if(b.id==="fReset"){F.c.clear();F.cer.clear();F.lin.clear();F.avail=false;document.getElementById("fAvail").checked=false;renderShop();return}
+  const s=F[b.dataset.k],v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);renderShop();
 });
+document.getElementById("fAvail").onchange=e=>{F.avail=e.target.checked;renderShop()};
+document.getElementById("catbar").addEventListener("click",e=>{const b=e.target.closest(".cb");if(!b)return;F.c.clear();if(b.dataset.cat)F.c.add(b.dataset.cat);renderShop();
+  b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});const g=document.getElementById("count");if(g.getBoundingClientRect().top<0||g.getBoundingClientRect().top>innerHeight*.6)g.scrollIntoView({block:"start",behavior:"smooth"})});
+document.getElementById("fq").addEventListener("input",e=>{F.q=e.target.value;renderShop()});
+document.getElementById("fOpen").onclick=()=>{document.getElementById("fsheet").classList.add("open");lock(true)};
+["fApply","fClose"].forEach(i=>document.getElementById(i).onclick=()=>{document.getElementById("fsheet").classList.remove("open");lock(false)});
+document.querySelectorAll("[data-linea]").forEach(b=>b.onclick=()=>{F.lin.clear();F.lin.add(b.dataset.linea);renderShop();document.getElementById("count").scrollIntoView({behavior:"smooth",block:"start"})});
 renderShop();
 
 /* ---------- form ---------- */
@@ -1245,7 +1578,7 @@ h_eyebrow:"The teaching loaf · a journey under the microscope",h_t1:"Touch the 
 h_lead:"Six zoom levels, from 30 centimetres to less than a nanometre: the crumb holes, the gluten network, the yeasts and bacteria of the sourdough, the acids that protect the bread, the crust browning in the oven.",
 pp_title:"One minute with Giuseppe",pp_lead:"Short videos where Giuseppe, one of the founders of the Pane di Altamura PDO Consortium, answers one question at a time.",pp_cta:"All the bites",
 b_title:"From our oven to your table",b_lead:"Fresh bread shipped the day it is baked, and dry baked goods in three lines: Flavour & Tradition, Wellbeing & Health, Vegan.",b_cta:"Visit the shop",
-s_title:"Choose by grain",s_lead:"Every product is made with a specific grain. Filter by category, grain or line, and open the card for ingredients and nutrition."};
+s_title:"Our bakery, at your home",s_lead:"Every product is made with a specific grain. Filter by category, grain or line, and open the card for ingredients and nutrition."};
 const IT={};document.querySelectorAll("[data-i]").forEach(el=>IT[el.dataset.i]=el.textContent);
 let lang="it";
 document.getElementById("langBtn").onclick=function(){
