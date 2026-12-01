@@ -475,6 +475,47 @@ input,select,textarea{font-size:16px}
 }
 @media (max-width:760px){.linee{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.linee::-webkit-scrollbar{display:none}.linea{flex:0 0 78%;scroll-snap-align:start;padding:12px;gap:10px}.linea img{width:44px;height:44px}.linea span{font-size:.8rem}}
 @media (max-width:380px){.grid-p{gap:10px}.card .body{padding:9px}.htools #langBtn{display:none}}
+
+/* ===== menu hamburger mobile ===== */
+.burger{display:none;position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(247,242,232,.35);background:transparent;color:#f7f2e8;cursor:pointer;margin-left:auto;flex:none}
+.burger .bl{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:currentColor;transition:transform .32s cubic-bezier(.7,0,.2,1),opacity .2s,top .32s cubic-bezier(.7,0,.2,1)}
+.burger .bl:nth-child(1){top:16px}.burger .bl:nth-child(2){top:22px;right:19px}.burger .bl:nth-child(3){top:28px}
+.burger[aria-expanded="true"]{background:#e39a3b;border-color:#e39a3b;color:#1d2752}
+.burger[aria-expanded="true"] .bl:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] .bl:nth-child(2){opacity:0;transform:translateX(8px)}
+.burger[aria-expanded="true"] .bl:nth-child(3){top:22px;transform:rotate(-45deg)}
+.burger:focus-visible{outline:3px solid #e39a3b;outline-offset:3px}
+.mnav{position:fixed;left:0;right:0;bottom:0;top:var(--mtop,70px);z-index:49;visibility:hidden;pointer-events:none}
+.mnav::before{content:"";position:absolute;inset:0;background:rgba(17,22,51,.5);opacity:0;transition:opacity .3s}
+.mnav-in{position:absolute;inset:0;background:#283c80;color:#f7f2e8;overflow:auto;overscroll-behavior:contain;clip-path:circle(0 at calc(100% - 40px) 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:8px max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 22px) max(20px,env(safe-area-inset-left,0px))}
+.mnav-in::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,rgba(247,242,232,.07) 0 1.5px,transparent 1.5px 22px)}
+.mnav.open{visibility:visible;pointer-events:auto}
+.mnav.open::before{opacity:1}
+.mnav.open .mnav-in{clip-path:circle(150% at calc(100% - 40px) 0)}
+.mlinks{display:flex;flex-direction:column;position:relative;z-index:1}
+.mlinks a{display:grid;grid-template-columns:34px 1fr 24px;align-items:center;gap:10px;padding:15px 2px;border-bottom:1px solid rgba(247,242,232,.14);text-decoration:none;color:inherit;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mnav.open .mlinks a{opacity:1;transform:none}
+.mlinks a .n{font:500 .72rem var(--mono);color:rgba(247,242,232,.5);letter-spacing:.08em}
+.mlinks a .t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mlinks a b{font:600 1.55rem/1.15 var(--display);letter-spacing:-.01em}
+.mlinks a small{font-size:.86rem;color:rgba(247,242,232,.68);line-height:1.3}
+.mlinks a .ar{font-size:1.2rem;opacity:.5;transition:transform .2s,opacity .2s}
+.mlinks a:active .ar,.mlinks a:hover .ar{transform:translateX(4px);opacity:1}
+.mlinks a[aria-current="page"] b{color:#e39a3b}
+.mlinks a[aria-current="page"] .n{color:#e39a3b}
+.mlinks a[aria-current="page"] .ar{opacity:1;color:#e39a3b}
+.mquick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;position:relative;z-index:1;opacity:0;transform:translateY(14px);transition:opacity .35s .3s,transform .45s .3s}
+.mnav.open .mquick{opacity:1;transform:none}
+.mquick .qa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border-radius:16px;background:rgba(247,242,232,.1);border:0;color:#f7f2e8;text-decoration:none;font:600 .85rem var(--body);cursor:pointer}
+.mquick .qa svg{width:22px;height:22px}
+.mquick .qa.hl{background:#e39a3b;color:#1d2752}
+.mquick .qa b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#1d2752;color:#f7f2e8;font-size:.7rem;margin-left:4px}
+.mfoot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;font:400 .74rem var(--mono);color:rgba(247,242,232,.6)}
+.mlang{font:500 .8rem var(--mono);border:1.5px solid rgba(247,242,232,.35);background:transparent;color:#f7f2e8;border-radius:999px;padding:8px 14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.mnav-in,.mlinks a,.mquick,.burger .bl{transition:none!important}}
+@media (max-width:1060px){nav.main,nav.main.open{display:none!important}.menu-t.pill-btn{display:none!important}.burger{display:inline-block}}
+@media (max-width:760px){.htools #langBtn{display:none}.burger{width:44px;height:44px}.burger .bl{left:12px;right:12px}.burger .bl:nth-child(1){top:15px}.burger .bl:nth-child(2){top:21px;right:18px}.burger .bl:nth-child(3){top:27px}.burger[aria-expanded="true"] .bl:nth-child(1),.burger[aria-expanded="true"] .bl:nth-child(3){top:21px}}
+@media (min-width:1061px){.mnav{display:none}}
 </style>
 </head>
 <body>
@@ -492,13 +533,25 @@ input,select,textarea{font-size:16px}
       <a href="#professionisti" data-i="nav_pro">Professionisti</a>
       <a href="#contatti" data-i="nav_contact">Contatti</a>
     </nav>
-    <button class="pill-btn menu-t" id="menuT" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="burger" id="menuT" aria-expanded="false" aria-controls="mnav" aria-label="Apri il menu"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>
     <div class="htools">
       <button class="pill-btn" id="langBtn" aria-label="Cambia lingua">IT · <b>EN</b></button>
       <button class="cartbtn" id="cartBtn" aria-label="Apri carrello"><span data-i="cart">Carrello</span> <span id="cartN">0</span></button>
     </div>
   </div>
 </header>
+<div class="mnav" id="mnav" aria-hidden="true" inert>
+  <div class="mnav-in" role="dialog" aria-modal="true" aria-label="Menu">
+    <nav class="mlinks" aria-label="Menu principale"><a href="#home" style="transition-delay:0.06s"><span class="n">01</span><span class="t"><b data-i="nav_home">Home</b><small>Il forno, il video, i più scelti</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#scuola" style="transition-delay:0.10s"><span class="n">02</span><span class="t"><b data-i="nav_scuola">La scuola del pane</b><small>Il pane al microscopio, in quattro lezioni</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#storia" style="transition-delay:0.15s"><span class="n">03</span><span class="t"><b data-i="nav_storia">La nostra storia</b><small>Dal 1880 ad Altamura</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#negozio" style="transition-delay:0.20s"><span class="n">04</span><span class="t"><b data-i="nav_shop">Negozio</b><small>42 prodotti · spedizione gratuita da 50 €</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#professionisti" style="transition-delay:0.24s"><span class="n">05</span><span class="t"><b data-i="nav_pro">Professionisti</b><small>Listino per ristoranti e negozi</small></span><span class="ar" aria-hidden="true">→</span></a><a href="#contatti" style="transition-delay:0.28s"><span class="n">06</span><span class="t"><b data-i="nav_contact">Contatti</b><small>WhatsApp, telefono e punto vendita</small></span><span class="ar" aria-hidden="true">→</span></a></nav>
+    <div class="mquick">
+      <a class="qa" href="https://wa.me/393520147756" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.2-1.2 2 .9c-.2 1.3-1.3 2-2.6 1.8-3.4-.5-6.2-3.3-6.7-6.6-.2-1.3.6-2.4 1.8-2.6l.9 2z"/></svg>WhatsApp</a>
+      <a class="qa" href="tel:+390803112357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Chiama</a>
+      <button class="qa hl" id="mnCartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span>Carrello<b id="mnCart">0</b></span></button>
+    </div>
+    <div class="mfoot"><button class="mlang" id="mLang">IT · <b>EN</b></button><span>Via Matera 184 · Altamura · dal 1880</span></div>
+  </div>
+</div>
+
 
 <main id="app">
 
@@ -1011,7 +1064,7 @@ function makeCrumb(w,h,seed,o){
   for(let i=0;i<w*h/260;i++){const x=R()*w,y=R()*h,r=(.6+R()*R()*2.6)*s;g.fillStyle=`rgba(150,105,50,${.10+R()*.22})`;g.beginPath();g.ellipse(x,y,r,r*(.6+R()*.4),R()*3,0,7);g.fill();g.fillStyle="rgba(255,250,232,.35)";g.beginPath();g.arc(x+r*.5,y+r*.6,r*.5,0,7);g.fill()}
   const dir=-.5+gauss(R)*.15,holes=[];
   for(let n=0;n<o.count*30&&holes.length<o.count;n++){
-    const r=Math.min(150,Math.max(2.5,Math.exp(o.mu+.78*gauss(R))))*s,x=R()*w,y=R()*h;
+    const r=Math.min(95,Math.max(2.5,Math.exp(o.mu+.78*gauss(R))))*s,x=R()*w,y=R()*h;
     if(o.crust&&o.crust.inside(x,y,r))continue;
     if(holes.every(q=>Math.hypot(q.x-x,q.y-y)>(q.r+r)*o.pack+2*s))holes.push({x,y,r,e:.55+R()*.4,a:dir+gauss(R)*.35});
   }
@@ -1033,7 +1086,7 @@ function makeCrumb(w,h,seed,o){
       blob(g,xx,yy,rr,.6+rs()*.3,a,rs,1);const dg=g.createRadialGradient(xx+rr*.2,yy+rr*.3,0,xx,yy,rr);dg.addColorStop(0,"rgba(226,196,140,.6)");dg.addColorStop(1,"rgba(170,125,70,.5)");g.fillStyle=dg;g.fill();
       g.strokeStyle="rgba(255,245,220,.45)";g.lineWidth=Math.max(.6,rr*.08);g.stroke()}}
     // membrane di glutine tese attraverso i buchi grandi
-    if(r>26*s){const m=1+Math.floor(rs()*3);for(let k=0;k<m;k++){const t0=rs()*6.3,t1=t0+2+rs()*1.6;
+    if(r>26*s&&r<70*s){const m=1+Math.floor(rs()*2);for(let k=0;k<m;k++){const t0=rs()*6.3,t1=t0+2+rs()*1.6;
       g.beginPath();g.moveTo(x+Math.cos(t0)*r,y+Math.sin(t0)*r*e);g.quadraticCurveTo(x+(rs()-.5)*r*.6,y+(rs()-.5)*r*.6,x+Math.cos(t1)*r,y+Math.sin(t1)*r*e);
       g.strokeStyle=`rgba(255,246,224,${.1+rs()*.18})`;g.lineWidth=(.6+rs()*1.6)*s;g.stroke()}
       for(let k=0;k<6;k++){const t0=rs()*6.3;g.beginPath();g.moveTo(x+Math.cos(t0)*r*.98,y+Math.sin(t0)*r*e*.98);g.lineTo(x+Math.cos(t0)*r*(.75+rs()*.2)+(rs()-.5)*6*s,y+Math.sin(t0)*r*e*(.75+rs()*.2));g.strokeStyle="rgba(255,240,210,.4)";g.lineWidth=.6*s;g.stroke()}}
@@ -1100,6 +1153,7 @@ function drawLoaf(t){
 
 /* ---------- livello 2: alveoli (macro realistica) ---------- */
 function crumbTex(){return tex("crumb",()=>makeCrumb(Math.round(W*TS),Math.round(H*TS),21,{count:420,mu:2.75,pack:.58,crust:diagCrust(10*TS,H*TS+40,400*TS,-40,36*TS)}))}
+(window.requestIdleCallback||setTimeout)(()=>{try{loafTex();crumbTex()}catch(e){}});
 function drawCrumb(t){
   const k=RM?1:1+.006*Math.sin(t*.5);
   ctx.save();ctx.translate(W/2,H/2);ctx.scale(k,k);ctx.drawImage(crumbTex(),-W/2,-H/2,W,H);ctx.restore();
@@ -1303,7 +1357,8 @@ function setChrome(){const L=LV[cur];document.getElementById("zlevel").textConte
 function go(to){if(to===cur||tr)return;
   const isChild=LV[to].parent===cur, isParent=LV[cur].parent===to;
   if(to==="microbes"){S.h=0;S.running=true;parts=[];co2=[]}
-  if(RM||(!isChild&&!isParent)){cur=to;setChrome();return}
+  if(RM){cur=to;setChrome();return}
+  if(!isChild&&!isParent){tr={from:cur,to,dir:LV[to].n>LV[cur].n?1:-1,fx:W/2,fy:H/2,t0:performance.now()};cur=to;setChrome();return}
   const hsrc=isChild?LV[cur].hs.find(h=>h.to===to):LV[to].hs.find(h=>h.to===cur);
   tr={from:cur,to,dir:isChild?1:-1,fx:hsrc.x,fy:hsrc.y,t0:performance.now()};cur=to;setChrome();}
 document.getElementById("zback").onclick=()=>{const p=LV[cur].parent;if(p)go(p)};
@@ -1327,11 +1382,18 @@ function frame(now){
   if(visible&&!document.hidden){
     stepMicro(t,dt);stepMol(dt);stepCrust(dt);
     const k=cv.width/W;ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,W,H);
-    if(tr){const p=clamp((now-tr.t0)/950,0,1),e=ease(p);
-      if(tr.dir>0){ctx.save();ctx.translate(tr.fx,tr.fy);ctx.scale(1+e*7,1+e*7);ctx.translate(-tr.fx,-tr.fy);scene(tr.from,t,false);ctx.restore();
-        ctx.save();ctx.globalAlpha=clamp((e-.35)/.65,0,1);ctx.translate(W/2,H/2);const s=lerp(.3,1,e);ctx.scale(s,s);ctx.translate(-W/2,-H/2);scene(tr.to,t,false);ctx.restore()}
-      else{ctx.save();ctx.translate(tr.fx,tr.fy);const s=lerp(8,1,e);ctx.scale(s,s);ctx.translate(-tr.fx,-tr.fy);scene(tr.to,t,false);ctx.restore();
-        ctx.save();ctx.globalAlpha=1-clamp(e/.6,0,1);ctx.translate(W/2,H/2);const s2=lerp(1,.3,e);ctx.scale(s2,s2);ctx.translate(-W/2,-H/2);scene(tr.from,t,false);ctx.restore()}
+    if(tr){const p=clamp((now-tr.t0)/1100,0,1),e=ease(p);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+      const deep=tr.dir>0?tr.to:tr.from,shallow=tr.dir>0?tr.from:tr.to,k=tr.dir>0?e:1-e; // k: 0 = livello sopra, 1 = livello sotto
+      const R=Math.hypot(W,H)*.62,rad=lerp(0,R,ease(clamp(k*1.15,0,1))),cx=lerp(tr.fx,W/2,k),cy=lerp(tr.fy,H/2,k);
+      // livello sopra: entra nella lente, si ingrandisce poco e si sfoca (niente pixel giganti)
+      ctx.save();ctx.translate(tr.fx,tr.fy);const s=1+k*1.8;ctx.scale(s,s);ctx.translate(-tr.fx,-tr.fy);
+      if("filter" in ctx)ctx.filter=`blur(${(k*6).toFixed(1)}px)`;scene(shallow,t,false);ctx.restore();if("filter" in ctx)ctx.filter="none";
+      ctx.fillStyle=`rgba(14,20,48,${(k*.35).toFixed(3)})`;ctx.fillRect(0,0,W,H);
+      // livello sotto: compare dentro un cerchio che si allarga dal punto toccato
+      if(rad>1){ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.clip();
+        ctx.translate(cx,cy);const s2=lerp(1.25,1,k);ctx.scale(s2,s2);ctx.translate(-W/2,-H/2);scene(deep,t,false);ctx.restore();
+        if(k<.98){ctx.save();ctx.globalAlpha=1-k;ctx.lineWidth=lerp(10,2,k);ctx.strokeStyle="#e39a3b";ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.stroke();
+          const gl=ctx.createRadialGradient(cx,cy,rad*.85,cx,cy,rad*1.12);gl.addColorStop(0,"rgba(255,255,255,0)");gl.addColorStop(.5,"rgba(255,240,210,.25)");gl.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy,rad*1.12,0,7);ctx.fill();ctx.restore()}}
       ctx.globalAlpha=1;if(p>=1)tr=null}
     else scene(cur,t,true);
   }
@@ -1455,7 +1517,7 @@ function save(){try{localStorage.setItem("lm_cart3",JSON.stringify(cart))}catch(
 function total(){return Object.entries(cart).reduce((s,[id,q])=>{const x=byId(id);return s+(x?x.p*q:0)},0)}
 function renderCart(){
   const n=Object.values(cart).reduce((a,b)=>a+b,0),t=total();
-  document.getElementById("cartN").textContent=n;
+  document.getElementById("cartN").textContent=n;const mc=document.getElementById("mnCart");if(mc)mc.textContent=n;
   const left=Math.max(0,50-t),pct=Math.min(100,t/50*100)+"%";
   const msg=left>0?`Ti mancano ${fmt(left)} per la spedizione gratuita in Italia`:"Spedizione gratuita in Italia inclusa";
   ["shipTxt","shipTxt2"].forEach(i=>document.getElementById(i).textContent=msg);
@@ -1593,14 +1655,24 @@ function route(){
   let h=location.hash.slice(1),jump=null;if(alias[h]){jump=alias[h][1];h=alias[h][0]}
   const v=views.includes(h)?h:"home";
   document.querySelectorAll("[data-view]").forEach(d=>d.hidden=d.dataset.view!==v);
-  document.querySelectorAll("nav.main a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  document.getElementById("nav").classList.remove("open");document.getElementById("menuT").setAttribute("aria-expanded","false");
+  document.querySelectorAll("nav.main a, .mlinks a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  setMenu(false);
   modal.hidden=true;drawer.hidden=true;window.scrollTo(0,0);window.dispatchEvent(new Event("resize"));
   if(jump)setTimeout(()=>document.getElementById(jump).scrollIntoView(),50);
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-scroll]");if(b)document.getElementById(b.dataset.scroll).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 window.addEventListener("hashchange",route);route();
-document.getElementById("menuT").onclick=function(){const o=document.getElementById("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+function setMenu(o){const m=document.getElementById("mnav"),b=document.getElementById("menuT");if(!m)return;
+  if(o)m.style.setProperty("--mtop",Math.max(0,document.querySelector("header.site").getBoundingClientRect().bottom)+"px");
+  m.classList.toggle("open",o);m.setAttribute("aria-hidden",String(!o));m.inert=!o;b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Chiudi il menu":"Apri il menu");
+  if(o||document.documentElement.classList.contains("locked"))lock(o);
+  if(o)setTimeout(()=>{const a=m.querySelector('[aria-current="page"]')||m.querySelector(".mlinks a");a&&a.focus({preventScroll:true})},120)}
+document.getElementById("menuT").onclick=function(){setMenu(this.getAttribute("aria-expanded")!=="true")};
+document.getElementById("mnav").addEventListener("click",e=>{if(e.target.id==="mnav")setMenu(false);const a=e.target.closest(".mlinks a");if(a&&a.getAttribute("href")==="#"+(location.hash.slice(1)||"home"))setMenu(false)});
+document.getElementById("mnCartBtn").onclick=()=>{setMenu(false);drawer.hidden=false;lock(true)};
+document.getElementById("mLang").onclick=function(){document.getElementById("langBtn").click();this.innerHTML=document.getElementById("langBtn").innerHTML};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+addEventListener("resize",()=>{if(innerWidth>1060)setMenu(false)});
 renderCart();
 })();
 </script>
