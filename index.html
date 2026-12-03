@@ -873,7 +873,7 @@ input,select,textarea{font-size:16px}
         </div>
         <p class="lead" data-i="h_lead">Sei livelli di zoom, da 30 centimetri a meno di un nanometro: gli alveoli, la rete di glutine, i lieviti e i batteri del lievito madre, gli acidi che proteggono il pane, la crosta che si colora nel forno.</p>
       </div>
-      <div class="zf-try"><b>Il viaggio nella fetta</b><span>Dal Pane di Altamura DOP alle molecole, in un minuto.</span><a class="btn primary" href="#zoomfoto">Guarda il viaggio</a></div>
+      <div class="zf-try"><b>Viaggio nella fetta</b><span>del pane di Altamura DOP La Maggiore</span><a class="btn primary" href="#zoomfoto">Guarda il viaggio</a></div>
       <nav class="zcrumbs" id="zcrumbs" aria-label="Livelli di zoom"></nav>
       <div class="zgrid">
         <div class="zstage">
@@ -1128,10 +1128,10 @@ input,select,textarea{font-size:16px}
 </div>
 
 <div data-view="zoomfoto" hidden>
-  <section class="zf" id="zf" tabindex="-1" aria-label="Il viaggio nella fetta: dal Pane di Altamura DOP alle molecole, in un minuto">
+  <section class="zf" id="zf" tabindex="-1" aria-label="Viaggio nella fetta del pane di Altamura DOP La Maggiore">
     <canvas id="zfc" aria-hidden="true"></canvas>
     <div class="zf-top"><a href="#scuola">← Scuola del pane</a></div>
-    <div class="zf-intro" id="zfIntro"><span class="k">Pane di Altamura DOP</span><h1>Il viaggio <em>nella fetta</em></h1><p>Dalla mollica alle molecole, in un minuto.</p></div>
+    <div class="zf-intro" id="zfIntro"><h1>Viaggio <em>nella fetta</em></h1><span class="k">del pane di Altamura DOP La Maggiore</span></div>
     <div class="zf-scale" id="zfScale"><b class="zf-mag" id="zfMag"></b><i></i><span></span></div>
     <div class="zf-cap" id="zfCap" aria-live="polite"><div class="k"></div><h2></h2><p></p><div class="lg"></div></div>
     <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:16.00%"></b><b style="left:32.67%"></b><b style="left:47.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 1:00</span></div>
@@ -2085,7 +2085,7 @@ sec.addEventListener("keydown",e=>{if(e.key===" "&&e.target===sec){e.preventDefa
 function loop(now){if(!vis)return;const s=now/1000,dt=Math.min(.05,last?s-last:0);last=s;
   if(playing){t+=dt/2;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);requestAnimationFrame(loop)}
 function check(){const on=!sec.closest("[data-view]").hidden;
-  if(on&&!imgs){imgs=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src="img/fz"+i+".jpg";return im})}
+  if(on&&!imgs){imgs=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src="img/fz"+i+".jpg?v=4";return im})}
   if(on&&!vis){setTimeout(()=>{scrollTo(0,sec.getBoundingClientRect().top+scrollY-hh);size()},80);vis=true;size();last=0;t=0;cur=-1;BUB=[];DOTS=[];HP=[];setPlay(true);requestAnimationFrame(loop)}else if(!on){vis=false;playing=false}}
 addEventListener("resize",()=>{if(vis)size()});addEventListener("hashchange",()=>setTimeout(check,0));setTimeout(check,0);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlay(false)});
