@@ -367,7 +367,8 @@ button,a,.chip,.cb{-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-size:16px}
 .card .img{aspect-ratio:4/5;border:0;padding:0;margin:0;width:100%;cursor:pointer;display:block;background:#efe8da}
 .card .badges{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
-.card .badges .badge,.mlin .badge{position:static}
+.card .badges .badge,.mlin .badge,.card .lins .badge{position:static}
+.card .lins{display:flex;flex-wrap:wrap;gap:4px}.card .lins:empty{display:none}
 .badge{font:500 .62rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:3px 7px;border-radius:999px;display:inline-block}
 .card .soldout{position:absolute;inset:auto 0 0 0;background:rgba(29,39,82,.86);color:#f7f2e8;font:600 .8rem var(--body);text-align:center;padding:7px}
 .card.is-out .ph{filter:grayscale(.6) opacity(.7)}
@@ -1985,8 +1986,8 @@ document.querySelectorAll(".bridge[data-bridge]").forEach(b=>{b.outerHTML=window
 if(window.__zRender)window.__zRender();
 function card(x){
   const l=x.lin.map(k=>`<span class="badge ${LIN[k][1]}">${LIN[k][0]}</span>`).join("");
-  return `<article class="card${x.out?" is-out":""}"><button class="img" data-info="${x.id}" aria-label="Scheda di ${x.n}">${pimg(x)}<span class="badges">${l}</span>${x.out?'<span class="soldout">Esaurito</span>':""}</button>
-  <div class="body"><span class="meta">${x.c.replace(/^(Il|Le|I|La) /,"")} · ${x.cer}</span><h3><button class="tbtn" data-info="${x.id}">${x.n}</button></h3>${optSel(x,"sm")}
+  return `<article class="card${x.out?" is-out":""}"><button class="img" data-info="${x.id}" aria-label="Scheda di ${x.n}">${pimg(x)}${x.out?'<span class="soldout">Esaurito</span>':""}</button>
+  <div class="body"><div class="lins">${l}</div><span class="meta">${x.c.replace(/^(Il|Le|I|La) /,"")} · ${x.cer}</span><h3><button class="tbtn" data-info="${x.id}">${x.n}</button></h3>${optSel(x,"sm")}
   <div class="row"><span class="price">${x.opt&&x.opt[1].some(o=>o[1]!==x.p)?"da ":""}${fmt(pmin(x))}</span>${x.out?'<button class="add ghost" disabled>Esaurito</button>':`<button class="add" data-add="${x.id}" aria-label="Aggiungi ${x.n}">Aggiungi</button>`}</div></div></article>`;
 }
 document.getElementById("homeGrid").innerHTML=["pane-di-altamura-dop","la-ciambella-federiciana","frise-senatore-cappelli","nuvole-di-mandorle"].map(id=>card(base(id))).join("");
