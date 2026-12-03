@@ -599,42 +599,51 @@ input,select,textarea{font-size:16px}
 .bxa .tag{align-self:flex-start;font:500 .72rem var(--mono);letter-spacing:.08em;border:1.5px solid #1d2752;border-radius:999px;padding:4px 10px}
 @media (max-width:760px){.bxa{grid-template-columns:1fr}}
 
-/* zoom con foto vere (prova) */
-.zf{position:relative;height:900vh;background:#120d0a}
-.zf-sticky{position:sticky;top:var(--hh,64px);height:calc(100dvh - var(--hh,64px));overflow:hidden}
+
+/* il viaggio nella fetta */
+.zf{position:relative;height:calc(100dvh - var(--hh,64px));min-height:540px;overflow:hidden;background:#1c1009;color:#f7f2e8;outline:none}
 #zfc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.zf-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px clamp(16px,3vw,28px);color:#f7f2e8;font:500 .8rem var(--body);background:linear-gradient(rgba(10,8,6,.55),rgba(10,8,6,0));z-index:2}
-.zf-top a{color:#f7f2e8;text-decoration:none;font-weight:600}
-.zf-top span{font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(247,242,232,.45);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.zf-cap{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(16px,4vh,36px);max-width:min(460px,calc(100% - 32px));background:rgba(247,242,232,.94);color:#1d2752;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.3);transition:opacity .35s,transform .35s;z-index:2}
-.zf-cap.out{opacity:0;transform:translateY(8px)}
-.zf-cap .k{font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9a5a12}
-.zf-cap h2{font-size:clamp(1.3rem,3.6vw,1.9rem);margin:.15em 0 .3em}
-.zf-cap p{margin:0;font-size:.95rem;line-height:1.45}
-.zf-rail{position:absolute;right:clamp(12px,2vw,24px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:2}
-.zf-rail i{width:10px;height:10px;border-radius:50%;border:2px solid rgba(247,242,232,.8);display:block;transition:background .3s,transform .3s}
-.zf-rail i.on{background:#e39a3b;border-color:#e39a3b;transform:scale(1.25)}
-.zf-hint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);color:#f7f2e8;font:600 .95rem var(--body);background:rgba(20,15,10,.55);padding:10px 16px;border-radius:999px;transition:opacity .4s;z-index:2;white-space:nowrap}
-.zf-hint.out{opacity:0}
-.zf-intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:24px;color:#f7f2e8;z-index:3;background:radial-gradient(ellipse at center,rgba(20,12,6,.15),rgba(20,12,6,.7));transform-origin:50% 45%}
-.zf-intro .k{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f3bd70}
-.zf-intro h1{font-size:clamp(2.4rem,8vw,5.2rem);line-height:1;margin:0;max-width:12ch;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.zf-top{position:absolute;left:0;right:0;top:0;padding:14px clamp(16px,3vw,28px);z-index:3;background:linear-gradient(rgba(10,6,3,.5),rgba(10,6,3,0))}
+.zf-top a{color:#f7f2e8;text-decoration:none;font:600 .82rem var(--body)}
+.zf-intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:24px;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,rgba(20,12,6,.05),rgba(20,12,6,.55));transition:opacity .2s}
+.zf-intro .k{font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#f3bd70}
+.zf-intro h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1;margin:0;text-shadow:0 6px 30px rgba(0,0,0,.55)}
 .zf-intro h1 em{font-family:var(--serif);font-weight:400;color:#e39a3b;display:block}
-.zf-intro p{margin:0;max-width:34ch;font-size:1.02rem;color:rgba(247,242,232,.85)}
-.zf-go{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
-.zf-go .btn{font-size:1.05rem;padding:14px 26px;box-shadow:0 10px 30px rgba(227,154,59,.35)}
-.zf-go span{font:500 .8rem var(--body);opacity:.75;animation:zfb 1.8s ease-in-out infinite}
-@keyframes zfb{50%{transform:translateY(5px)}}
-.zf-play{position:absolute;left:50%;transform:translateX(-50%);top:58px;z-index:3;border:1px solid rgba(247,242,232,.5);background:rgba(20,12,6,.55);color:#f7f2e8;font:600 .8rem var(--body);border-radius:999px;padding:7px 14px;cursor:pointer;backdrop-filter:blur(6px)}
-.zf-mag{display:block;font:600 clamp(1.3rem,3.4vw,2rem) var(--display);letter-spacing:-.01em;margin-bottom:6px;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.zf-cap{backdrop-filter:blur(8px)}
-.zf-scale{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(16px,4vh,36px);color:#f7f2e8;font:500 .78rem var(--mono);text-align:right;z-index:2}
+.zf-intro p{margin:0;font-size:1.02rem;color:rgba(247,242,232,.88)}
+.zf-cap{position:absolute;left:clamp(16px,3vw,32px);bottom:78px;width:min(470px,calc(100% - 32px));background:rgba(250,245,234,.95);color:#1d2752;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:3;opacity:0}
+.zf-cap>*{transition:opacity .25s,transform .25s}
+.zf-cap.out>*{opacity:0;transform:translateY(6px)}
+.zf-cap .k{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9a5a12}
+.zf-cap h2{font-size:clamp(1.25rem,3.4vw,1.75rem);margin:.15em 0 .3em}
+.zf-cap p{margin:0;font-size:.93rem;line-height:1.5}
+.zf-cap .lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px}
+.zf-cap .lg:empty{display:none}
+.zf-cap .lg span{display:inline-flex;align-items:center;gap:6px;font:500 .74rem var(--body);color:#3b4266}
+.zf-cap .lg i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(29,39,82,.25)}
+.zf-cap .lg i.rg{background:#fff;box-shadow:inset 0 0 0 2px #6080ba}
+.zf-cap .lg i.hp{width:auto;height:auto;border-radius:999px;background:#ffe7a8;color:#5a3418;font:700 .66rem var(--body);font-style:normal;padding:1px 5px;box-shadow:none}
+.zf-scale{position:absolute;right:clamp(16px,3vw,32px);bottom:86px;text-align:right;z-index:3;opacity:0;color:#f7f2e8;font:500 .76rem var(--mono);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .zf-scale i{display:block;height:3px;width:72px;background:#f7f2e8;border-radius:2px;margin:0 0 6px auto}
-@media (max-width:640px){.zf-scale{bottom:auto;top:58px}.zf-rail{top:44%}}
-.zf-ai{position:absolute;left:50%;top:58px;transform:translate(-50%,-6px);opacity:0;transition:opacity .4s,transform .4s;z-index:2;background:rgba(227,154,59,.95);color:#1d2752;font:600 .74rem var(--body);padding:5px 12px;border-radius:999px;white-space:nowrap}
-.zf-ai.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:640px){.zf-ai{top:auto;bottom:calc(clamp(16px,4vh,36px) + 190px)}.zf-play{top:auto;bottom:calc(clamp(16px,4vh,36px) + 222px)}}
-.zf-try{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px dashed #e39a3b;border-radius:16px;padding:14px 18px}
+.zf-mag{display:block;font:600 clamp(1.2rem,3vw,1.8rem) var(--display);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.zf-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,3vw,32px) calc(14px + env(safe-area-inset-bottom,0px));z-index:3;background:linear-gradient(rgba(10,6,3,0),rgba(10,6,3,.6))}
+.zf-ctl button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#f7f2e8;color:#1d2752;display:grid;place-items:center;cursor:pointer}
+.zf-ctl button svg{width:18px;height:18px;fill:currentColor}
+.zf-bar{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+.zf-bar::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:rgba(247,242,232,.28)}
+.zf-bar .fill{position:absolute;left:0;top:9px;height:4px;border-radius:2px;background:#e39a3b;width:0}
+.zf-bar b{position:absolute;top:6px;width:2px;height:10px;background:rgba(247,242,232,.7);border-radius:1px}
+.zf-ctl .tm{font:500 .74rem var(--mono);color:rgba(247,242,232,.85);white-space:nowrap}
+@media (max-width:640px){.zf-scale{bottom:auto;top:46px}.zf-cap{bottom:70px;padding:14px 15px}.zf-cap p{font-size:.88rem}}
+.zf-how{background:#f7f2e8}
+.zf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.zf-cards article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.zf-cards h3{margin:0;font-size:1.12rem;display:flex;align-items:center;gap:10px}
+.zf-cards h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.zf-cards p{margin:0;font-size:.94rem;line-height:1.55;color:var(--muted)}
+.zf-cards .f{font:500 .72rem var(--mono);color:#9a5a12}
+@media (max-width:900px){.zf-cards{grid-template-columns:1fr 1fr}}@media (max-width:600px){.zf-cards{grid-template-columns:1fr}}
+.zf-try{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#1d2752;color:#f7f2e8;border-radius:16px;padding:14px 18px}
+.zf-try b{font-family:var(--display)}
 </style>
 </head>
 <body>
@@ -864,7 +873,7 @@ input,select,textarea{font-size:16px}
         </div>
         <p class="lead" data-i="h_lead">Sei livelli di zoom, da 30 centimetri a meno di un nanometro: gli alveoli, la rete di glutine, i lieviti e i batteri del lievito madre, gli acidi che proteggono il pane, la crosta che si colora nel forno.</p>
       </div>
-      <div class="zf-try"><b>Novità in prova:</b><span>lo stesso viaggio, partendo da una vera fetta di pane.</span><a class="btn primary" href="#zoomfoto">Prova lo zoom con le foto</a></div>
+      <div class="zf-try"><b>Il viaggio nella fetta</b><span>Dal Pane di Altamura DOP alle molecole, in 30 secondi.</span><a class="btn primary" href="#zoomfoto">Guarda il viaggio</a></div>
       <nav class="zcrumbs" id="zcrumbs" aria-label="Livelli di zoom"></nav>
       <div class="zgrid">
         <div class="zstage">
@@ -1119,23 +1128,25 @@ input,select,textarea{font-size:16px}
 </div>
 
 <div data-view="zoomfoto" hidden>
-  <section class="zf" id="zf" aria-label="Zoom nel pane con foto vere">
-    <div class="zf-sticky">
-      <canvas id="zfc" aria-hidden="true"></canvas>
-      <div class="zf-top"><a href="#scuola">← Scuola del pane</a><span>Prova · foto vere</span></div>
-      <div class="zf-intro" id="zfIntro"><span class="k">Scuola del pane · viaggio al microscopio</span><h1>Entra in una <em>fetta di pane</em></h1><p>Da 22 centimetri a 0,3 nanometri: alveoli, glutine, lieviti, molecole.</p><div class="zf-go"><button class="btn primary" id="zfGo" type="button">▶ Avvia il viaggio</button><span>oppure scorri ↓</span></div></div>
-      <button class="zf-play" id="zfPlay" type="button" hidden>❚❚ Pausa</button>
-      <div class="zf-rail" id="zfRail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="zf-ai" id="zfAi">✦ dettaglio ricostruito con AI</div>
-      <div class="zf-scale" id="zfScale"><b class="zf-mag" id="zfMag">× 1</b><i></i><span></span></div>
-      <div class="zf-cap" id="zfCap" aria-live="polite"><div class="k"></div><h2></h2><p></p></div>
-    </div>
+  <section class="zf" id="zf" tabindex="-1" aria-label="Il viaggio nella fetta: dal Pane di Altamura DOP alle molecole, in 30 secondi">
+    <canvas id="zfc" aria-hidden="true"></canvas>
+    <div class="zf-top"><a href="#scuola">← Scuola del pane</a></div>
+    <div class="zf-intro" id="zfIntro"><span class="k">Pane di Altamura DOP</span><h1>Il viaggio <em>nella fetta</em></h1><p>Dalla mollica alle molecole, in trenta secondi.</p></div>
+    <div class="zf-scale" id="zfScale"><b class="zf-mag" id="zfMag"></b><i></i><span></span></div>
+    <div class="zf-cap" id="zfCap" aria-live="polite"><div class="k"></div><h2></h2><p></p><div class="lg"></div></div>
+    <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:16.00%"></b><b style="left:32.67%"></b><b style="left:47.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 0:30</span></div>
   </section>
-  <section class="band">
-    <div class="wrap stack" style="gap:16px;align-items:flex-start">
-      <span class="spaced">Fine del viaggio</span>
-      <h2>Ora sai cosa c'è dentro una fetta</h2>
-      <p class="muted" style="max-width:52ch">Dalla pagnotta alle molecole: è il lievito madre a fare la differenza, a ogni livello.</p>
+  <section class="band zf-how">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack" style="gap:8px;max-width:62ch"><span class="spaced">Come funziona</span><h2>Chi lavora dentro il pane</h2><p class="muted">Il Pane di Altamura DOP lievita con il lievito madre: un impasto di semola e acqua in cui vivono insieme lieviti e batteri lattici. Ecco cosa fa ciascuno.</p></div>
+      <div class="zf-cards">
+        <article><h3><i style="background:#d9a35c"></i>I lieviti</h3><p>Si nutrono degli zuccheri della semola e li trasformano in anidride carbonica (CO₂) e un po' di alcol, che evapora in cottura. È la CO₂ a far crescere l'impasto.</p></article>
+        <article><h3><i style="background:#b07a3a"></i>Il glutine</h3><p>Con l'acqua, le proteine della semola (gliadine e glutenine) formano una rete elastica che trattiene le bolle di gas. In forno la rete si fissa insieme all'amido e nascono gli alveoli.</p></article>
+        <article><h3><i style="background:#c46a5a"></i>I batteri lattici</h3><p>Nel lievito madre sono molto più numerosi dei lieviti. Trasformano gli zuccheri in acido lattico; alcuni, detti eterofermentanti, producono anche acido acetico e altra CO₂.</p></article>
+        <article><h3><i style="background:#e8873a"></i>L'acido lattico</h3><span class="f">C₃H₆O₃</span><p>Dà un'acidità morbida e rotonda e arricchisce l'aroma della mollica. Abbassando il pH aiuta il pane a restare morbido più a lungo.</p></article>
+        <article><h3><i style="background:#3f9a5a"></i>L'acido acetico</h3><span class="f">C₂H₄O₂</span><p>È l'acido dell'aceto: più pungente, in piccole quantità. È il più efficace contro le muffe, perché riesce a entrare nelle loro cellule e a bloccarne la crescita.</p></article>
+        <article><h3><i style="background:#ffe7a8;box-shadow:inset 0 0 0 1px #c9a24a"></i>Il risultato: pH 4</h3><p>Gli acidi liberano ioni idrogeno (H⁺) e la mollica arriva intorno a pH 4, più acida di un pane fatto con il lievito di birra. Per questo il Pane di Altamura DOP si conserva per giorni senza conservanti.</p></article>
+      </div>
       <div class="btns"><a class="btn primary" href="#negozio">Ordina il Pane di Altamura DOP</a><a class="btn" href="#scuola">Torna alla Scuola del pane</a></div>
     </div>
   </section>
@@ -1892,100 +1903,148 @@ document.getElementById("langBtn").onclick=function(){
   document.documentElement.lang=lang;
 };
 
-/* ---------- zoom con foto vere (prova) ---------- */
+/* ---------- il viaggio nella fetta (film di 30 secondi) ---------- */
 (function(){
-const sec=document.getElementById("zf");if(!sec||!window.__zPaint)return;
+const sec=document.getElementById("zf");if(!sec)return;
 const $=id=>document.getElementById(id);
-const cv=$("zfc"),g=cv.getContext("2d"),cap=$("zfCap"),intro=$("zfIntro"),rail=[...document.querySelectorAll("#zfRail i")],sc=$("zfScale"),ai=$("zfAi"),mag=$("zfMag"),go=$("zfGo"),play=$("zfPlay");
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const FW=5472,FH=3072,F=[3680,1800],SLICE_MM=220,PXMM=.2646;
-const PY=[[0,0,5472,3072],[1970,840,3420,1920],[2825,1320,1710,960],[3252,1560,856,480],[3466,1680,428,240],[3573,1740,214,120]];
-let imgs=null;
-const off=document.createElement("canvas");off.width=800;off.height=600;const og=off.getContext("2d");
-const mc=document.createElement("canvas"),mg=mc.getContext("2d");
-const PE=.56,ZMAX=Math.pow(2,5.2),D=.07;
-const A=[{a:.54,b:.74,lv:"wall",z:[1.3,2.1],mm:.1/72},{a:.70,b:.88,lv:"microbes",z:[1.3,2],mm:.01/72},{a:.85,b:1,lv:"molecules",z:[1.25,1.6],mm:3e-7/72}];
+const cv=$("zfc"),g=cv.getContext("2d"),cap=$("zfCap"),intro=$("zfIntro"),sc=$("zfScale"),mag=$("zfMag"),btn=$("zfPlay"),bar=$("zfBar"),fill=bar.querySelector(".fill"),tm=$("zfTime");
+const FW=5472,FH=3072,F=[3680,1800],SLICE_MM=220,PXMM=.2646,T=30;
+const PY=[[0,0,5472,3072],[1970,840,3420,1920],[2825,1320,1710,960],[3252,1560,856,480],[3466,1680,428,240]];
+const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let W=0,H=0,dpr=1,hh=64,imgs=null,t=0,playing=false,vis=false,last=0,cur=-1,ended=false;
+/* tappe: [inizio, fine] in secondi */
+const SEG={photo:[0,14.8],glu:[13.6,20.6],mic:[19.4,26],mol:[24.8,30]},XF=1.2,RATE=Math.log(1.5)/6;
 const C=[
- {k:"Foto reale",t:"La fetta",p:"Un Pane di Altamura DOP appena tagliato: crosta spessa e scura, mollica gialla. Avvicinati."},
- {k:"Foto reale",t:"Gli alveoli",p:"Ogni buco è una bolla di anidride carbonica prodotta dal lievito madre e trattenuta dal glutine. Irregolari e di tante misure: segno di una lievitazione lunga."},
- {k:"Dettaglio ricostruito con AI",t:"Dentro la mollica",p:"Le pareti degli alveoli sono sottilissime. Oltre questo ingrandimento la fotocamera non arriva: il dettaglio è ricostruito da un modello di intelligenza artificiale partendo dalla foto."},
- {k:"Animazione · 100 µm",t:"La parete di un alveolo",p:"Una rete di glutine che tiene insieme i granuli di amido. È questa struttura a trattenere il gas e a dare morbidezza."},
- {k:"Animazione · 10 µm",t:"Lieviti e batteri lattici",p:"Il lievito madre è una comunità viva: i lieviti producono il gas, i batteri lattici producono acidi e profumi."},
- {k:"Animazione · 0,3 nm",t:"Le molecole",p:"Acido lattico, acido acetico e acqua. Gli acidi tengono lontane le muffe: per questo il pane dura giorni senza conservanti."}];
-const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),eo=x=>1-Math.pow(1-x,3);
-let W=0,H=0,dpr=1,cur=-1,vis=false,last=0,hh=64,ps=-1,lm=null,auto=false;
+ {k:"A occhio nudo",t:"Pane di Altamura DOP",p:"Semola rimacinata di grano duro, acqua, sale e lievito madre. Basta tagliarlo: la sua storia è scritta nella mollica."},
+ {k:"1 centimetro",t:"Gli alveoli",p:"Ogni cavità è una bolla di anidride carbonica rimasta intrappolata durante la lievitazione. Alveoli irregolari e di tante misure sono il segno di una fermentazione lenta, con lievito madre."},
+ {k:"1 millimetro · ricostruzione digitale",t:"La parete di un alveolo",p:"Le pareti degli alveoli sono sottili come un foglio di carta. A questo ingrandimento l'immagine è ricostruita al computer partendo dalla fotografia."},
+ {k:"Un decimo di millimetro",t:"Glutine e amido",p:"Quando la semola incontra l'acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#b07a3a","rete di glutine"],["#f3e4c0","granulo di amido"],["ring","bolla di CO₂"]]},
+ {k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. I lieviti si nutrono degli zuccheri della farina e liberano anidride carbonica, che fa crescere l'impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#d9a35c","lievito"],["#c46a5a","batterio lattico"],["ring","CO₂"],["#e8873a","acido lattico"],["#3f9a5a","acido acetico"]]},
+ {k:"Un milionesimo di millimetro",t:"Gli acidi che proteggono il pane",p:"Gli acidi liberano ioni idrogeno (H⁺) e portano la mollica intorno a pH 4. L'acido lattico dà un'acidità morbida e aroma; l'acido acetico, quello dell'aceto, frena le muffe. Così il pane dura giorni, senza conservanti.",lg:[["#e0483c","ossigeno"],["#3a3f4b","carbonio"],["#f4f1ea","idrogeno"],["h","H⁺ ione idrogeno"]]}];
+const CT=[0,4.8,9.8,14.2,20,25.4];
 function size(){hh=document.querySelector("header.site")?.offsetHeight||64;document.documentElement.style.setProperty("--hh",hh+"px");
   dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
-const span=()=>sec.offsetHeight-(innerHeight-hh),secTop=()=>sec.getBoundingClientRect().top+scrollY-hh;
-function prog(){return cl((hh-sec.getBoundingClientRect().top)/span())}
-function zoomAt(p){const sC=Math.max(W/FW,H/FH),sF=Math.min(W/FW,H/FH)*1.08,r=Math.max(1,sC/sF);return sF*Math.pow(ZMAX*r,p/PE)}
-function drawPhoto(z){
-  const s=z,zc=s/Math.max(W/FW,H/FH);z=zc;const k=ss(cl(Math.log2(Math.max(1,zc))/1.6));
+/* ---- foto a strati ---- */
+function photoScale(tt){const sC=Math.max(W/FW,H/FH),sF=Math.min(W/FW,H/FH)*1.06;return sF*Math.exp(tt/14*Math.log(sC*17/sF))}
+function drawPhoto(s){
+  const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
   const cx=FW/2+(F[0]-FW/2)*k,cy=FH/2+(F[1]-FH/2)*k;
-  const al=PY.map((r,i)=>i===0?1:cl((z-.75*Math.pow(2,i))/(.25*Math.pow(2,i))));
   if(zc<1.2){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
+  const al=PY.map((r,i)=>i===0?1:cl((zc-.8*Math.pow(2,i))/(.2*Math.pow(2,i))));
   let st=0;if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
-  for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;
-    const [x,y,w,h]=PY[i];g.globalAlpha=al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
-  g.globalAlpha=1;
-  if(zc<1.2){const y0=H/2+(0-cy)*s,y1=H/2+(FH-cy)*s,e=Math.min(90,(y1-y0)*.25),fa=cl((1.2-zc)/.15);
-    if(y0>0&&imgs[0].complete&&imgs[0].naturalWidth){const x0=W/2+(0-cx)*s,iw=imgs[0].naturalWidth;g.drawImage(imgs[0],0,0,iw,6,x0,0,FW*s,y0+1);const t=g.createLinearGradient(0,0,0,y0);t.addColorStop(0,"rgba(28,16,9,"+fa*.9+")");t.addColorStop(1,"rgba(28,16,9,0)");g.fillStyle=t;g.fillRect(0,0,W,y0)}
-    if(y1<H){const t=g.createLinearGradient(0,y1-e,0,y1);t.addColorStop(0,"rgba(28,16,9,0)");t.addColorStop(1,"rgba(28,16,9,"+fa+")");g.fillStyle=t;g.fillRect(0,y1-e,W,e+1)}}
-  return s}
-function drawMol(z,dt){const S=Math.min(1600,Math.round(Math.max(W,H)*dpr));if(mc.width!==S)mc.width=mc.height=S;if(dt)MF.step(dt);MF.draw(mg,S,MF.WD/2,MF.HD/2,(W>H?600:380)/z,true);const Dm=Math.max(W,H);g.drawImage(mc,(W-Dm)/2,(H-Dm)/2,Dm,Dm)}
-function drawLv(id,z,t,dt){if(id==="molecules")return drawMol(z,dt);og.setTransform(1,0,0,1,0,0);window.__zPaint(id,og,t,dt);
-  const s=Math.max(W/800,H/600)*z;g.drawImage(off,W/2-400*s,H/2-300*s,800*s,600*s)}
-function fmt(mm){return mm>=10?(mm/10).toFixed(mm>=100?0:1).replace(".",",")+" cm":mm>=1?mm.toFixed(1).replace(".",",")+" mm":mm>=.001?Math.round(mm*1000)+" µm":(mm*1e6).toFixed(1).replace(".",",")+" nm"}
-function fmtM(m){if(m<1)return "× "+m.toFixed(1).replace(".",",");if(m<1e6)return "× "+Math.round(m).toLocaleString("it-IT");if(m<1e9)return "× "+(m/1e6).toFixed(1).replace(".",",")+" milioni";return "× "+(m/1e9).toFixed(1).replace(".",",")+" miliardi"}
-/* polvere di farina in primo piano: dà profondità e velocità allo zoom */
-const sprite=document.createElement("canvas");sprite.width=sprite.height=64;{const s=sprite.getContext("2d"),gr=s.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,244,222,1)");gr.addColorStop(.35,"rgba(255,236,200,.55)");gr.addColorStop(1,"rgba(255,230,190,0)");s.fillStyle=gr;s.fillRect(0,0,64,64)}
-const DUST=RM?[]:Array.from({length:70},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()*.95+.05,r:.4+Math.random()*1.2}));
-function dust(dl,dt,a){const R=Math.min(W,H)*.55,v=Math.max(0,dl)*1.1+.012*dt;
-  DUST.forEach(d=>{d.z*=Math.exp(-v);if(d.z<.035){d.z=1;d.x=Math.random()*2-1;d.y=Math.random()*2-1}
-    const X=W/2+d.x/d.z*R,Y=H/2+d.y/d.z*R;if(X<-80||Y<-80||X>W+80||Y>H+80){if(d.z<.5){d.z=1}return}
-    const sz=d.r*6/d.z,al=a*cl((1-d.z)*1.4)*cl((d.z-.035)/.05)*.55;if(al<=.01)return;g.globalAlpha=al;g.drawImage(sprite,X-sz,Y-sz,sz*2,sz*2)});g.globalAlpha=1}
-/* grana da pellicola */
-const noise=document.createElement("canvas");noise.width=noise.height=160;{const n=noise.getContext("2d"),d=n.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}n.putImageData(d,0,0)}
-let pat=null;
-function grain(){if(RM)return;pat=pat||g.createPattern(noise,"repeat");g.save();g.globalAlpha=.05;g.globalCompositeOperation="overlay";g.translate(Math.random()*160,Math.random()*160);g.fillStyle=pat;g.fillRect(-160,-160,W+320,H+320);g.restore()}
-function glow(a){if(a<=.01)return;const r=Math.max(W,H)*.7,gr=g.createRadialGradient(W/2,H/2,0,W/2,H/2,r);gr.addColorStop(0,"rgba(255,238,205,"+a+")");gr.addColorStop(1,"rgba(255,238,205,0)");g.fillStyle=gr;g.fillRect(0,0,W,H)}
-function frame(t,dt){
-  const tp=prog();if(ps<0||RM)ps=tp;else ps+=(tp-ps)*(1-Math.exp(-dt*7));const p=ps;
+  const ga=g.globalAlpha;
+  for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
+  g.globalAlpha=ga;
+  if(zc<1.2&&imgs[0].complete&&imgs[0].naturalWidth){const y0=H/2+(0-cy)*s,y1=H/2+(FH-cy)*s,e=Math.min(90,(y1-y0)*.25),fa=cl((1.2-zc)/.15);
+    if(y0>0){const x0=W/2+(0-cx)*s;g.drawImage(imgs[0],0,0,imgs[0].naturalWidth,6,x0,0,FW*s,y0+1);const q=g.createLinearGradient(0,0,0,y0);q.addColorStop(0,"rgba(28,16,9,"+fa*.9+")");q.addColorStop(1,"rgba(28,16,9,0)");g.fillStyle=q;g.fillRect(0,0,W,y0)}
+    if(y1<H){const q=g.createLinearGradient(0,y1-e,0,y1);q.addColorStop(0,"rgba(28,16,9,0)");q.addColorStop(1,"rgba(28,16,9,"+fa+")");g.fillStyle=q;g.fillRect(0,y1-e,W,e+1)}}
+  return SLICE_MM/(FW*s)}
+/* ---- glutine e amido ---- */
+const RG=rng(11),STR=[],GRA=[];
+for(let i=0;i<58;i++){const a=RG()*Math.PI,d=i%3;STR.push({x:lerp(-650,650,RG()),y:lerp(-650,650,RG()),a,d,A:lerp(14,46,RG()),f:lerp(.006,.014,RG()),p:RG()*7,w:[9,4.4,2.4][d]})}
+for(let i=0;i<70;i++){let x,y;do{x=lerp(-700,700,RG());y=lerp(-700,700,RG())}while(Math.hypot(x-40,y+110)<175);GRA.push({x,y,r:lerp(16,34,RG()),a:RG()*3,d:RG()<.3?0:1,ph:RG()*6})}
+function drawGluten(tt,z){
+  const u=Math.max(W,H)/1000*z,X=x=>W/2+x*u,Y=y=>H/2+y*u,q=cl((tt-SEG.glu[0])/6.5);
+  const bg=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);bg.addColorStop(0,"#f7e9c9");bg.addColorStop(1,"#d6b075");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const bx=40,by=-110,R=95+55*ss(q);
+  function strand(s,lw,col){g.strokeStyle=col;g.lineWidth=lw;g.lineCap="round";g.beginPath();const c=Math.cos(s.a),n=Math.sin(s.a);
+    for(let k=-1;k<=1.0001;k+=.025){const L=k*950,w=s.A*Math.sin(L*s.f+s.p+tt*.35)+s.A*.3*Math.sin(L*s.f*2.6-tt*.25);
+      let px=s.x+c*L-n*w,py=s.y+n*L+c*w;const dx=px-bx,dy=py-by,dd=Math.hypot(dx,dy),RR=R*1.35;
+      if(dd<RR){const nd=R*1.06+dd/RR*R*.29;px=bx+dx/dd*nd;py=by+dy/dd*nd}
+      k===-1?g.moveTo(X(px),Y(py)):g.lineTo(X(px),Y(py))}g.stroke()}
+  STR.filter(s=>s.d===0).forEach(s=>strand(s,s.w*u,"rgba(170,118,56,.16)"));
+  GRA.filter(o=>o.d===0).forEach(o=>gran(o,X(o.x),Y(o.y),o.r*u*.85,.45,tt));
+  // bolla di CO2
+  const BX=X(bx),BY=Y(by),BR=R*u;
+  const bb=g.createRadialGradient(BX,BY,BR*.2,BX,BY,BR);bb.addColorStop(0,"rgba(255,252,244,.10)");bb.addColorStop(.8,"rgba(255,248,232,.28)");bb.addColorStop(1,"rgba(255,255,255,.55)");
+  g.fillStyle=bb;g.beginPath();g.arc(BX,BY,BR,0,7);g.fill();
+  g.strokeStyle="rgba(150,104,48,.35)";g.lineWidth=3*u;g.beginPath();g.arc(BX,BY,BR*.97,0,7);g.stroke();
+  g.strokeStyle="rgba(255,255,255,.8)";g.lineWidth=1.6*u;g.beginPath();g.arc(BX,BY,BR,0,7);g.stroke();
+  g.fillStyle="rgba(255,255,255,.55)";g.beginPath();g.ellipse(BX-BR*.38,BY-BR*.42,BR*.22,BR*.1,-.6,0,7);g.fill();
+  STR.filter(s=>s.d===1).forEach(s=>{strand(s,s.w*u,"rgba(168,112,48,.45)")});
+  GRA.filter(o=>o.d===1).forEach(o=>gran(o,X(o.x),Y(o.y),o.r*u,1,tt));
+  STR.filter(s=>s.d===2).forEach(s=>{strand(s,s.w*u,"rgba(140,88,34,.75)");strand(s,s.w*u*.35,"rgba(255,236,200,.45)")});
+  return .25/(1000*u)}
+function gran(o,x,y,r,al,tt){g.save();g.globalAlpha*=al;g.translate(x,y);g.rotate(o.a+.05*Math.sin(tt*.4+o.ph));
+  const gg=g.createRadialGradient(-r*.3,-r*.25,r*.1,0,0,r);gg.addColorStop(0,"#fffdf5");gg.addColorStop(1,"#ecd8ab");
+  g.fillStyle=gg;g.strokeStyle="rgba(140,98,48,.55)";g.lineWidth=Math.max(.8,r*.06);g.beginPath();g.ellipse(0,0,r,r*.66,0,0,7);g.fill();g.stroke();
+  g.strokeStyle="rgba(140,98,48,.28)";g.beginPath();g.moveTo(-r*.8,0);g.quadraticCurveTo(0,r*.08,r*.8,0);g.stroke();g.restore()}
+/* ---- lieviti e batteri ---- */
+function sprite(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);return c}
+const YS=sprite(256,256,(s,w,h)=>{s.translate(128,128);const gr=s.createRadialGradient(-30,-30,6,0,0,112);gr.addColorStop(0,"#fff3d6");gr.addColorStop(.75,"#e2b36d");gr.addColorStop(1,"#c98f45");
+  s.fillStyle=gr;s.beginPath();s.ellipse(0,0,112,92,0,0,7);s.fill();s.lineWidth=6;s.strokeStyle="rgba(120,78,30,.75)";s.stroke();
+  s.fillStyle="rgba(150,100,45,.28)";s.beginPath();s.ellipse(18,-6,40,34,0,0,7);s.fill();s.strokeStyle="rgba(120,78,30,.35)";s.lineWidth=3;s.stroke();
+  s.fillStyle="rgba(120,78,30,.35)";[[-50,30,7],[-30,-40,5],[50,40,6],[-60,-5,4],[20,55,5]].forEach(([x,y,r])=>{s.beginPath();s.arc(x,y,r,0,7);s.fill()});
+  s.fillStyle="rgba(255,255,255,.45)";s.beginPath();s.ellipse(-40,-50,30,12,-.5,0,7);s.fill()});
+const RS=sprite(256,72,(s,w,h)=>{const r=30,x0=6,x1=250;const gr=s.createLinearGradient(0,6,0,66);gr.addColorStop(0,"#e9a596");gr.addColorStop(.5,"#c46a5a");gr.addColorStop(1,"#94473b");
+  s.fillStyle=gr;s.beginPath();s.moveTo(x0+r,6);s.lineTo(x1-r,6);s.arc(x1-r,36,r,-Math.PI/2,Math.PI/2);s.lineTo(x0+r,66);s.arc(x0+r,36,r,Math.PI/2,Math.PI*1.5);s.fill();
+  s.strokeStyle="rgba(110,48,38,.7)";s.lineWidth=3;s.stroke();s.fillStyle="rgba(255,255,255,.35)";s.beginPath();s.ellipse(128,20,96,6,0,0,7);s.fill();
+  s.fillStyle="rgba(110,48,38,.25)";[60,128,196].forEach(x=>{s.beginPath();s.arc(x,40,6,0,7);s.fill()})});
+const RM2=rng(23),YE=[],BA=[];let DOTS=[],BUB=[];
+[[-150,-190],[150,-260],[180,170],[-140,240],[20,0],[-330,30],[360,-10],[-60,420]].forEach(([x,y],i)=>YE.push({x,y,s:lerp(.9,1.15,RM2()),a:RM2()*3,ph:RM2()*6,d:i>5?0:1}));
+for(let i=0;i<110;i++){let x,y;do{x=lerp(-520,520,RM2());y=lerp(-560,560,RM2())}while(YE.some(q=>Math.hypot(q.x-x,q.y-y)<95));BA.push({x,y,l:lerp(30,48,RM2()),a:RM2()*Math.PI,het:RM2()<.45,ch:RM2()<.3,d:RM2()<.25?0:1,vx:0,vy:0})}
+function stepMic(dt){if(!dt)return;
+  YE.forEach(q=>{if(Math.random()<dt*1.4)BUB.push({x:q.x+lerp(-40,40,Math.random()),y:q.y-45*q.s,r:3,vx:lerp(-6,6,Math.random()),vy:-lerp(18,34,Math.random()),l:0})});
+  BA.forEach(b=>{b.vx+=lerp(-14,14,Math.random())*dt;b.vy+=lerp(-14,14,Math.random())*dt;b.vx*=.97;b.vy*=.97;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=lerp(-.25,.25,Math.random())*dt;
+    if(b.d&&Math.random()<dt*.8){const ac=b.het&&Math.random()<.5;const an=Math.random()*7;DOTS.push({x:b.x,y:b.y,vx:Math.cos(an)*lerp(6,16,Math.random()),vy:Math.sin(an)*lerp(6,16,Math.random()),c:ac?"#3f9a5a":"#e8873a",l:0})}});
+  DOTS.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l+=dt});DOTS=DOTS.filter(p=>p.l<4).slice(-500);
+  BUB.forEach(c=>{c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=dt*2.4;c.l+=dt});BUB=BUB.filter(c=>c.l<4.5).slice(-120)}
+function drawMicro(tt,z){
+  const u=Math.max(W,H)/1000*z,X=x=>W/2+x*u,Y=y=>H/2+y*u;
+  const bg=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);bg.addColorStop(0,"#fcf7ea");bg.addColorStop(1,"#e4cf9f");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const ga=g.globalAlpha;
+  function rod(b,al){const L=b.l*u,Wd=L*72/256;g.save();g.globalAlpha=ga*al;g.translate(X(b.x),Y(b.y));g.rotate(b.a);g.drawImage(RS,-L/2,-Wd/2,L,Wd);if(b.ch){g.translate(L*1.02,0);g.drawImage(RS,-L/2,-Wd/2,L,Wd)}g.restore()}
+  function yeast(q,al){const R=46*q.s*u;g.save();g.globalAlpha=ga*al;g.translate(X(q.x),Y(q.y));g.rotate(q.a);g.drawImage(YS,-R*1.14,-R*1.14,R*2.28,R*2.28);
+    const b=((tt*.18+q.ph)%1),br=R*lerp(.15,.62,b);g.drawImage(YS,R*.86+br*.55-br*1.14,-br*1.14,br*2.28,br*2.28);g.restore()}
+  BA.filter(b=>!b.d).forEach(b=>rod(b,.35));YE.filter(q=>!q.d).forEach(q=>yeast(q,.45));
+  DOTS.forEach(p=>{g.globalAlpha=ga*cl(1-p.l/4)*.9;g.fillStyle=p.c;g.beginPath();g.arc(X(p.x),Y(p.y),2.4*u,0,7);g.fill()});g.globalAlpha=ga;
+  BA.filter(b=>b.d).forEach(b=>rod(b,1));YE.filter(q=>q.d).forEach(q=>yeast(q,1));
+  BUB.forEach(c=>{g.globalAlpha=ga*cl(1-c.l/4.5);g.fillStyle="rgba(255,255,255,.6)";g.strokeStyle="rgba(96,128,186,.85)";g.lineWidth=1.3*u;g.beginPath();g.arc(X(c.x),Y(c.y),c.r*u,0,7);g.fill();g.stroke();
+    g.fillStyle="rgba(255,255,255,.9)";g.beginPath();g.arc(X(c.x)-c.r*u*.35,Y(c.y)-c.r*u*.35,c.r*u*.25,0,7);g.fill()});g.globalAlpha=ga;
+  return .06/(1000*u)}
+/* ---- molecole e ioni H+ ---- */
+const mc=document.createElement("canvas"),mg=mc.getContext("2d");let HP=[];
+function drawMolec(tt,z,dt){const D=Math.max(W,H),S=Math.min(1600,Math.round(D*dpr));if(mc.width!==S)mc.width=mc.height=S;if(dt&&typeof MF!=="undefined")MF.step(dt);const span=(W>H?620:400)/z;
+  if(typeof MF!=="undefined")MF.draw(mg,S,MF.WD/2,MF.HD/2,span,true);g.drawImage(mc,(W-D)/2,(H-D)/2,D,D);
+  if(dt&&Math.random()<dt*5)HP.push({x:lerp(.1,.9,Math.random())*W,y:lerp(.12,.8,Math.random())*H,vx:lerp(-10,10,Math.random()),vy:lerp(-14,-4,Math.random()),l:0});
+  HP.forEach(h=>{h.x+=h.vx*dt;h.y+=h.vy*dt;h.l+=dt});HP=HP.filter(h=>h.l<3.2);
+  const ga=g.globalAlpha,fs=Math.max(12,Math.min(W,H)*.032);g.font="700 "+fs+"px Outfit, system-ui, sans-serif";g.textAlign="center";g.textBaseline="middle";
+  HP.forEach(h=>{const a=Math.sin(Math.PI*h.l/3.2);g.globalAlpha=ga*a;const r=fs*1.05;const gr=g.createRadialGradient(h.x,h.y,0,h.x,h.y,r*1.8);gr.addColorStop(0,"rgba(255,214,120,.55)");gr.addColorStop(1,"rgba(255,214,120,0)");g.fillStyle=gr;g.beginPath();g.arc(h.x,h.y,r*1.8,0,7);g.fill();
+    g.fillStyle="#ffe7a8";g.beginPath();g.arc(h.x,h.y,r,0,7);g.fill();g.fillStyle="#5a3418";g.fillText("H⁺",h.x,h.y+1)});g.globalAlpha=ga;
+  return span*1.4e-8/D}
+/* ---- regia ---- */
+function fmt(mm){return mm>=10?(mm/10).toFixed(mm>=100?0:1).replace(".",",")+" cm":mm>=1?mm.toFixed(1).replace(".",",")+" mm":mm>=.001?Math.round(mm*1000)+" µm":(mm*1e6).toFixed(mm*1e6<10?1:0).replace(".",",")+" nm"}
+function fmtM(m){if(m<10)return "× "+m.toFixed(1).replace(".",",");if(m<1e6)return "× "+Math.round(m).toLocaleString("it-IT");if(m<1e9)return "× "+(m/1e6).toFixed(1).replace(".",",")+" milioni";return "× "+(m/1e9).toFixed(1).replace(".",",")+" miliardi"}
+function wgt(tt,s){const a=cl((tt-s[0])/XF),b=s[1]>=T?1:1-cl((tt-(s[1]-XF))/XF);return Math.min(a===0&&s[0]===0?1:a,b)}
+function frame(dt){
   g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle="#1c1009";g.fillRect(0,0,W,H);
-  let top=0,lmm=null,fl=0;
-  const t0=cl((p-A[0].a)/D);
-  if(t0<1){let sz=zoomAt(p)*Math.pow(4,eo(t0));g.globalAlpha=1;const s=drawPhoto(sz);g.globalAlpha=1;
-    if(t0>0){g.fillStyle="rgba(28,16,9,"+eo(t0)*.6+")";g.fillRect(0,0,W,H)}
-    lmm=Math.log(SLICE_MM/(FW*s));const zc=s/Math.max(W/FW,H/FH);top=zc<3?0:zc<9?1:2;ai.classList.toggle("on",zc>=6.5&&t0<.5)}else ai.classList.remove("on");
-  A.forEach((l,i)=>{const ti=cl((p-l.a)/D);if(ti<=0)return;const nx=A[i+1],to=nx?cl((p-nx.a)/D):0;if(to>=1)return;
-    const q=(p-l.a)/(l.b-l.a),zz=l.z[0]*Math.pow(l.z[1]/l.z[0],q)*(.8+.2*eo(ti))*Math.pow(5,eo(to));
-    g.globalAlpha=eo(ti)*(1-eo(to)*.6);drawLv(l.lv,zz,t,dt);g.globalAlpha=1;
-    if(to>0){g.fillStyle="rgba(10,8,20,"+eo(to)*.5+")";g.fillRect(0,0,W,H)}
-    const m=Math.log(l.mm/zz);lmm=lmm===null?m:lmm+(m-lmm)*eo(ti);fl=Math.max(fl,Math.sin(Math.PI*ti)*.4);if(ti>.5)top=3+i});
-  if(t0>0&&t0<1)fl=Math.max(fl,Math.sin(Math.PI*t0)*.45);
-  const dl=lm===null?0:lm-lmm;lm=lmm;
-  dust(dl,dt,p<A[0].a+D?1:.35);glow(fl);
-  const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.35)");g.fillStyle=v;g.fillRect(0,0,W,H);
-  grain();
-  const mmpx=Math.exp(lmm);sc.querySelector("span").textContent=fmt(72*mmpx);mag.textContent=fmtM(PXMM/mmpx);
-  const io=cl(1-p/.035);intro.style.opacity=io;intro.style.transform="scale("+(1+(1-io)*.08)+")";intro.style.pointerEvents=io>.5?"auto":"none";
-  cap.style.opacity=cl((p-.02)/.03);sc.style.opacity=mag.style.opacity=cl((p-.01)/.03);
-  if(top!==cur){cur=top;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=(cur+1)+"/6 · "+c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;cap.classList.remove("out")},cap.querySelector("h2").textContent?240:0);
-    rail.forEach((r,i)=>r.classList.toggle("on",i===cur))}}
-/* viaggio automatico */
-const DUR=60;
-function setAuto(o){auto=o;play.hidden=!o&&prog()<.03;play.textContent=o?"❚❚ Pausa":"▶ Riprendi";play.setAttribute("aria-pressed",String(o))}
-function stepAuto(dt){if(!auto)return;const y=scrollY+span()*dt/DUR;scrollTo(0,y);if(prog()>=.999)setAuto(false)}
-go.onclick=()=>{ps=-1;setAuto(true)};play.onclick=()=>setAuto(!auto);
-["wheel","touchstart","keydown"].forEach(e=>addEventListener(e,ev=>{if(auto&&!(ev.target.closest&&ev.target.closest("#zfPlay,#zfGo")))setAuto(false)},{passive:true}));
-function loop(now){if(!vis)return;const t=now/1000,dt=Math.min(.05,last?t-last:0);last=t;stepAuto(dt);frame(t,dt);requestAnimationFrame(loop)}
+  let lm=null;const add=(w,mm)=>{if(w<=0)return;const v=Math.log(mm);lm=lm===null?v:lerp(lm,v,w)};
+  const order=[["photo",tt=>drawPhoto(photoScale(tt))],["glu",tt=>drawGluten(tt,Math.exp((tt-SEG.glu[0])*RATE))],["mic",tt=>drawMicro(tt,Math.exp((tt-SEG.mic[0])*RATE))],["mol",tt=>drawMolec(tt,Math.exp((tt-SEG.mol[0])*RATE),dt)]];
+  if(t>=SEG.mic[0]-.5&&t<=SEG.mic[1]+.2)stepMic(playing?dt:0);
+  order.forEach(([k,fn])=>{const s=SEG[k];if(t<s[0]||t>s[1])return;const w=k==="photo"?1:cl((t-s[0])/XF);if(w<=0)return;g.globalAlpha=w;const mm=fn(t);g.globalAlpha=1;add(w,mm)});
+  const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.78);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.32)");g.fillStyle=v;g.fillRect(0,0,W,H);
+  if(lm!==null){const mm=Math.exp(lm);sc.querySelector("span").textContent=fmt(72*mm);mag.textContent=fmtM(PXMM/mm)}
+  const io=1-cl((t-1.7)/.8);intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
+  const ca=cl((t-2.7)/.6);cap.style.opacity=ca;sc.style.opacity=ca;
+  let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
+  if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
+    cap.querySelector(".lg").innerHTML=(c.lg||[]).map(([col,l])=>`<span><i class="${col==="ring"?"rg":col==="h"?"hp":""}" ${col.startsWith("#")?`style="background:${col}"`:""}>${col==="h"?"H⁺":""}</i>${l}</span>`).join("");cap.classList.remove("out")},cap.querySelector("h2").textContent?260:0)}
+  fill.style.width=(t/T*100)+"%";tm.textContent="0:"+String(Math.floor(t)).padStart(2,"0")+" / 0:30"}
+function setPlay(o){playing=o;if(o&&t>=T){t=0;cur=-1}btn.innerHTML=o?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':(t>=T?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>');btn.setAttribute("aria-label",o?"Pausa":t>=T?"Rivedi":"Riproduci")}
+btn.onclick=()=>setPlay(!playing);
+function seek(e){const r=bar.getBoundingClientRect();t=cl((e.clientX-r.left)/r.width)*T;BUB=[];DOTS=[];HP=[]}
+bar.addEventListener("pointerdown",e=>{bar.setPointerCapture(e.pointerId);seek(e);const mv=ev=>seek(ev),up=()=>{bar.removeEventListener("pointermove",mv);bar.removeEventListener("pointerup",up)};bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up)});
+bar.addEventListener("keydown",e=>{if(e.key==="ArrowRight")t=Math.min(T,t+2);if(e.key==="ArrowLeft")t=Math.max(0,t-2)});
+sec.addEventListener("keydown",e=>{if(e.key===" "&&e.target===sec){e.preventDefault();setPlay(!playing)}});
+function loop(now){if(!vis)return;const s=now/1000,dt=Math.min(.05,last?s-last:0);last=s;
+  if(playing){t+=dt;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);requestAnimationFrame(loop)}
 function check(){const on=!sec.closest("[data-view]").hidden;
   if(on&&!imgs){imgs=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src="img/fz"+i+".jpg";return im})}
-  if(on&&!vis){vis=true;size();last=0;ps=-1;lm=null;requestAnimationFrame(loop)}else if(!on){vis=false;if(auto)setAuto(false)}}
+  if(on&&!vis){setTimeout(()=>{scrollTo(0,sec.getBoundingClientRect().top+scrollY-hh);size()},80);vis=true;size();last=0;t=0;cur=-1;BUB=[];DOTS=[];HP=[];setPlay(true);requestAnimationFrame(loop)}else if(!on){vis=false;playing=false}}
 addEventListener("resize",()=>{if(vis)size()});addEventListener("hashchange",()=>setTimeout(check,0));setTimeout(check,0);
-const pz=zc=>{const sC=Math.max(W/FW,H/FH),sF=Math.min(W/FW,H/FH)*1.08,r=Math.max(1,sC/sF);return PE*Math.log(zc*sC/sF)/Math.log(ZMAX*r)};
-const STOP=()=>[.04,pz(3.3),pz(10),A[0].a+D,A[1].a+D,A[2].a+D+.02];
-rail.forEach((r,i)=>{r.style.cursor="pointer";r.onclick=()=>{setAuto(false);scrollTo({top:secTop()+span()*STOP()[i],behavior:"smooth"})}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlay(false)});
+window.__zf={seek:s=>{t=s},play:setPlay};
 })();
 
 /* ---------- routing ---------- */
