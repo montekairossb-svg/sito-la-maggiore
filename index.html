@@ -1908,13 +1908,13 @@ document.getElementById("langBtn").onclick=function(){
 const sec=document.getElementById("zf");if(!sec)return;
 const $=id=>document.getElementById(id);
 const cv=$("zfc"),g=cv.getContext("2d"),cap=$("zfCap"),intro=$("zfIntro"),sc=$("zfScale"),mag=$("zfMag"),btn=$("zfPlay"),bar=$("zfBar"),fill=bar.querySelector(".fill"),tm=$("zfTime");
-const FW=5472,FH=3072,F=[3680,1800],SLICE_MM=220,PXMM=.2646,T=30;
-const PY=[[0,0,5472,3072],[1970,840,3420,1920],[2825,1320,1710,960],[3252,1560,856,480] ];
+const FW=5472,FH=3072,F=[2520,1895],SLICE_MM=220,PXMM=.2646,T=30;
+const PY=[[0,0,5472,3072],[805,930,3420,1920],[1660,1410,1710,960],[2088,1650,854,480]];
 const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let W=0,H=0,dpr=1,hh=64,imgs=null,t=0,playing=false,vis=false,last=0,cur=-1,ended=false;
 /* tappe: [inizio, fine] in secondi */
-const SEG={photo:[0,14.8],glu:[13.6,20.6],mic:[19.4,26],mol:[24.8,30]},XF=1.2,RATE=Math.log(1.5)/6;
+const SEG={photo:[0,14.6],glu:[12.4,20.6],mic:[19.4,26],mol:[24.8,30]},XF=1.2,RATE=Math.log(1.5)/6;
 const C=[
  {k:"A occhio nudo",t:"Pane di Altamura DOP",p:"Semola rimacinata di grano duro, acqua, sale e lievito madre. Basta tagliarlo: la sua storia è scritta nella mollica."},
  {k:"1 centimetro",t:"Gli alveoli",p:"Ogni cavità è una bolla di anidride carbonica rimasta intrappolata durante la lievitazione. Alveoli irregolari e di tante misure sono il segno di una fermentazione lenta, con lievito madre."},
@@ -1926,7 +1926,13 @@ const CT=[0,4.8,9.8,14.2,20,25.4];
 function size(){hh=document.querySelector("header.site")?.offsetHeight||64;document.documentElement.style.setProperty("--hh",hh+"px");
   dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
 /* ---- foto a strati ---- */
-function photoScale(tt){const sC=Math.max(W/FW,H/FH),sF=Math.min(W/FW,H/FH)*1.06;return sF*Math.exp(tt/14*Math.log(sC*11/sF))}
+/* zoom costante che, poco prima del passaggio, rallenta fino alla stessa velocità dell'animazione: l'alveolo arriva al centro con il raggio della bolla */
+let PSc=null;
+function photoScale(tt){const key=W+"x"+H;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
+    const a=(Math.log(sEnd/sF)-RATE*.75)/(t1-.75);PSc={k:key,sF,t1,a,L1:Math.log(sF)+a*(t1-1.5)}}
+  const {sF,t1,a}=PSc;if(tt<=t1-1.5)return sF*Math.exp(a*tt);
+  if(tt<=t1){const x=(tt-(t1-1.5))/1.5,I=1.5*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2));return Math.exp(PSc.L1+I)}
+  const L1b=PSc.L1+1.5*(a+(RATE-a)*.5);return Math.exp(L1b+RATE*(tt-t1))}
 function drawPhoto(s){
   const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
   const cx=FW/2+(F[0]-FW/2)*k,cy=FH/2+(F[1]-FH/2)*k;
@@ -1942,34 +1948,73 @@ function drawPhoto(s){
   return SLICE_MM/(FW*s)}
 /* ---- glutine e amido ---- */
 const RG=rng(11),STR=[],GRA=[];
-for(let i=0;i<58;i++){const a=RG()*Math.PI,d=i%3;STR.push({x:lerp(-650,650,RG()),y:lerp(-650,650,RG()),a,d,A:lerp(14,46,RG()),f:lerp(.006,.014,RG()),p:RG()*7,w:[9,4.4,2.4][d]})}
-for(let i=0;i<70;i++){let x,y;do{x=lerp(-700,700,RG());y=lerp(-700,700,RG())}while(Math.hypot(x-40,y+110)<175);GRA.push({x,y,r:lerp(16,34,RG()),a:RG()*3,d:RG()<.3?0:1,ph:RG()*6})}
-function drawGluten(tt,z){
-  const u=Math.max(W,H)/1000*z,X=x=>W/2+x*u,Y=y=>H/2+y*u,q=cl((tt-SEG.glu[0])/6.5);
-  const bg=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);bg.addColorStop(0,"#f7e9c9");bg.addColorStop(1,"#d6b075");g.fillStyle=bg;g.fillRect(0,0,W,H);
-  const bx=40,by=-110,R=95+55*ss(q);
-  function strand(s,lw,col){g.strokeStyle=col;g.lineWidth=lw;g.lineCap="round";g.beginPath();const c=Math.cos(s.a),n=Math.sin(s.a);
-    for(let k=-1;k<=1.0001;k+=.025){const L=k*950,w=s.A*Math.sin(L*s.f+s.p+tt*.35)+s.A*.3*Math.sin(L*s.f*2.6-tt*.25);
-      let px=s.x+c*L-n*w,py=s.y+n*L+c*w;const dx=px-bx,dy=py-by,dd=Math.hypot(dx,dy),RR=R*1.35;
-      if(dd<RR){const nd=R*1.06+dd/RR*R*.29;px=bx+dx/dd*nd;py=by+dy/dd*nd}
-      k===-1?g.moveTo(X(px),Y(py)):g.lineTo(X(px),Y(py))}g.stroke()}
-  STR.filter(s=>s.d===0).forEach(s=>strand(s,s.w*u,"rgba(170,118,56,.16)"));
-  GRA.filter(o=>o.d===0).forEach(o=>gran(o,X(o.x),Y(o.y),o.r*u*.85,.45,tt));
-  // bolla di CO2
-  const BX=X(bx),BY=Y(by),BR=R*u;
-  const bb=g.createRadialGradient(BX,BY,BR*.2,BX,BY,BR);bb.addColorStop(0,"rgba(255,252,244,.10)");bb.addColorStop(.8,"rgba(255,248,232,.28)");bb.addColorStop(1,"rgba(255,255,255,.55)");
-  g.fillStyle=bb;g.beginPath();g.arc(BX,BY,BR,0,7);g.fill();
-  g.strokeStyle="rgba(150,104,48,.35)";g.lineWidth=3*u;g.beginPath();g.arc(BX,BY,BR*.97,0,7);g.stroke();
-  g.strokeStyle="rgba(255,255,255,.8)";g.lineWidth=1.6*u;g.beginPath();g.arc(BX,BY,BR,0,7);g.stroke();
-  g.fillStyle="rgba(255,255,255,.55)";g.beginPath();g.ellipse(BX-BR*.38,BY-BR*.42,BR*.22,BR*.1,-.6,0,7);g.fill();
-  STR.filter(s=>s.d===1).forEach(s=>{strand(s,s.w*u,"rgba(168,112,48,.45)")});
-  GRA.filter(o=>o.d===1).forEach(o=>gran(o,X(o.x),Y(o.y),o.r*u,1,tt));
-  STR.filter(s=>s.d===2).forEach(s=>{strand(s,s.w*u,"rgba(140,88,34,.75)");strand(s,s.w*u*.35,"rgba(255,236,200,.45)")});
+for(let i=0;i<60;i++){const a=RG()*Math.PI,d=i%3;STR.push({x:lerp(-650,650,RG()),y:lerp(-650,650,RG()),a,d,A:lerp(14,46,RG()),f:lerp(.006,.014,RG()),p:RG()*7,w:[10,5,2.8][d]})}
+for(let i=0;i<80;i++){GRA.push({x:lerp(-700,700,RG()),y:lerp(-700,700,RG()),r:lerp(16,34,RG()),a:RG()*3,d:RG()<.3?0:1,ph:RG()*6})}
+/* bolla: nasce esattamente sull'alveolo vero della foto. HC = contorno reale (raggio in pixel della foto ogni 3,75°, attorno a F) */
+const HC=[66.7,67.9,69.8,71.3,71.2,68.8,64.9,60.9,57.8,56.1,55.6,55.7,56.2,56.9,57.5,58.0,58.4,58.6,58.8,59.1,59.6,60.0,60.2,60.1,60.0,59.9,59.7,59.5,59.5,59.8,60.4,61.1,61.9,63.0,64.4,65.7,67.1,68.3,69.3,70.2,71.0,71.7,72.4,72.7,72.6,72.2,71.4,70.3,69.1,67.8,66.8,66.4,66.9,68.2,69.5,69.9,69.0,67.0,64.5,61.9,59.7,58.1,57.1,56.7,56.4,56.0,55.3,54.5,53.6,52.8,52.1,51.7,51.8,52.2,52.8,53.5,54.2,55.5,57.5,60.5,64.1,67.7,70.6,72.7,74.0,74.6,74.9,75.3,75.6,75.1,73.7,71.7,69.7,68.2,67.1,66.5];
+const HRM=Math.sqrt(HC.reduce((a,r)=>a+r*r,0)/HC.length);
+function hR(th,q){let f=((th/(2*Math.PI))%1+1)%1*HC.length;const i=Math.floor(f)%HC.length,j=(i+1)%HC.length;f-=Math.floor(f);const rc=HC[i]+(HC[j]-HC[i])*f;
+  const A=HRM*1.04,B=HRM*.93,re=A*B/Math.hypot(B*Math.cos(th),A*Math.sin(th));return rc+(re-rc)*q}
+function drawGluten(tt,z,aS,aB){
+  const u=Math.max(W,H)/1000*z,X=x=>W/2+x*u,Y=y=>H/2+y*u,t0=SEG.glu[0];
+  const q=ss(cl((tt-t0-1.8)/4.5)),grow=1-.1*q,m=ss(cl((tt-t0-.3)/1.8));
+  const k0=photoScale(t0)/(Math.max(W,H)/1000),bR=th=>hR(th,q)*grow*k0; /* raggio in unità del mondo */
+  const ga=g.globalAlpha;
+  if(aS>0){g.globalAlpha=ga*aS;
+    const bg=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);bg.addColorStop(0,"#f5e4bf");bg.addColorStop(1,"#cfa66a");g.fillStyle=bg;g.fillRect(0,0,W,H)}
+  const pts=s=>{const c=Math.cos(s.a),n=Math.sin(s.a),Q=[],P=[];let best=1e9,sd=1;
+    for(let k=-1;k<=1.0001;k+=.0125){const L=k*950,w=s.A*Math.sin(L*s.f+s.p+tt*.3)+s.A*.3*Math.sin(L*s.f*2.6-tt*.22),px=s.x+c*L-n*w,py=s.y+n*L+c*w,dd=Math.hypot(px,py);
+      Q.push([px,py,dd]);if(dd<best){best=dd;sd=(-n*px+c*py)>=0?1:-1}}
+    for(const [qx,qy,dd] of Q){let px=qx,py=qy;const Re=bR(Math.atan2(py,px)),RR=Re*1.4;
+      if(dd<RR){let dx=px,dy=py;const pn=-n*dx+c*dy;if(pn*sd<0){dx+=2*n*pn;dy-=2*c*pn}const d2=Math.max(1e-3,Math.hypot(dx,dy)),R2=bR(Math.atan2(dy,dx)),nd=R2*1.06+Math.min(dd,RR)/RR*R2*.34;px=dx/d2*nd;py=dy/d2*nd}
+      P.push([X(px),Y(py)])}return P};
+  const path=(P,ox,oy)=>{g.beginPath();const J=55*u;P.forEach(([x,y],i)=>(i&&Math.hypot(x-P[i-1][0],y-P[i-1][1])<J)?g.lineTo(x+ox,y+oy):g.moveTo(x+ox,y+oy))};
+  function tube(s,al){const P=pts(s),w=s.w*u;g.lineCap="round";g.lineJoin="round";
+    if(s.d===2){path(P,w*.7,w*1.1);g.strokeStyle="rgba(70,40,12,"+.16*al+")";g.lineWidth=w*1.5;g.stroke()}
+    path(P,0,0);g.strokeStyle="rgba(122,74,26,"+(s.d===0?.16:s.d===1?.5:.85)*al+")";g.lineWidth=w;g.stroke();
+    if(s.d>0){path(P,0,0);g.strokeStyle="rgba(196,140,72,"+.8*al+")";g.lineWidth=w*.62;g.stroke();
+      path(P,-w*.16,-w*.2);g.strokeStyle="rgba(255,238,206,"+(s.d===2?.75:.4)*al+")";g.lineWidth=w*.2;g.stroke()}}
+  const inB=(x,y,mm)=>Math.hypot(x,y)<bR(Math.atan2(y,x))*mm;
+  if(aS>0){STR.filter(s=>s.d===0).forEach(s=>tube(s,1));
+    GRA.filter(o=>o.d===0&&!inB(o.x,o.y,1.25)).forEach(o=>gran(o,X(o.x),Y(o.y),o.r*u*.85,.5,tt))}
+  g.globalAlpha=ga*aB;bubble(X(0),Y(0),th=>bR(th)*u,m,aS);
+  if(aS>0){g.globalAlpha=ga*aS;
+    STR.filter(s=>s.d===1).forEach(s=>tube(s,1));
+    GRA.filter(o=>o.d===1&&!inB(o.x,o.y,1.3)).forEach(o=>gran(o,X(o.x),Y(o.y),o.r*u,1,tt));
+    STR.filter(s=>s.d===2).forEach(s=>tube(s,1))}
+  g.globalAlpha=ga;
   return .25/(1000*u)}
+/* bolla di CO2 in 3D. m=0: stessi toni della cavità nella foto (ombra in alto, fondo più chiaro); m=1: cavità lucida con bordo di luce, riflessi e ombra portata */
+function bubble(x,y,rf,m,aS){const N=120,P=[];let R=0;
+  for(let i=0;i<N;i++){const th=i/N*2*Math.PI,r=rf(th);R+=r/N;P.push([Math.cos(th)*r,Math.sin(th)*r])}
+  const shape=(sc,ox,oy)=>{g.beginPath();P.forEach(([px,py],i)=>{const a=x+ox+px*sc,b=y+oy+py*sc;i?g.lineTo(a,b):g.moveTo(a,b)});g.closePath()};
+  const L=(a,b)=>Math.round(a+(b-a)*m),rgb=(c0,c1,al)=>"rgba("+L(c0[0],c1[0])+","+L(c0[1],c1[1])+","+L(c0[2],c1[2])+","+al+")";
+  g.save();
+  /* ombra portata morbida sulla mollica attorno (appare con la scena) */
+  if(aS>0)for(let i=4;i>=1;i--){shape(1+i*.035,R*.03*i,R*.05*i);g.fillStyle="rgba(70,40,12,"+(.045*aS*m)+")";g.fill()}
+  shape(1,0,0);g.clip();
+  const core=g.createLinearGradient(0,y-R,0,y+R);
+  core.addColorStop(0,rgb([118,80,32],[112,70,26],1));core.addColorStop(.3,rgb([124,85,34],[160,112,52],1));core.addColorStop(.7,rgb([133,95,40],[196,150,86],1));core.addColorStop(1,rgb([142,108,52],[226,188,128],1));
+  g.fillStyle=core;g.fillRect(x-R*2,y-R*2,R*4,R*4);
+  /* volume: luce che sale dal fondo, ombra del labbro superiore */
+  const fl=g.createRadialGradient(x+R*.08,y+R*.62,0,x+R*.08,y+R*.62,R*.95);fl.addColorStop(0,"rgba(255,236,196,"+.5*m+")");fl.addColorStop(1,"rgba(255,236,196,0)");g.fillStyle=fl;g.fillRect(x-R*2,y-R*2,R*4,R*4);
+  g.lineJoin="round";shape(1,0,-R*.06);g.strokeStyle="rgba(60,34,10,"+.38*m+")";g.lineWidth=R*.22;g.stroke();
+  shape(1,0,-R*.03);g.strokeStyle="rgba(60,34,10,"+.3*m+")";g.lineWidth=R*.1;g.stroke();
+  /* velo di glutine: bordo di luce interno */
+  shape(1,0,0);g.strokeStyle="rgba(255,244,220,"+.55*m+")";g.lineWidth=R*.07;g.stroke();
+  g.globalCompositeOperation="screen";
+  const sp=g.createRadialGradient(x-R*.36,y-R*.42,0,x-R*.36,y-R*.42,R*.5);sp.addColorStop(0,"rgba(255,255,255,"+.7*m+")");sp.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle=sp;g.beginPath();g.ellipse(x-R*.36,y-R*.42,R*.46,R*.26,-.55,0,7);g.fill();
+  const sp2=g.createRadialGradient(x+R*.44,y+R*.48,0,x+R*.44,y+R*.48,R*.2);sp2.addColorStop(0,"rgba(255,250,235,"+.45*m+")");sp2.addColorStop(1,"rgba(255,250,235,0)");g.fillStyle=sp2;g.beginPath();g.arc(x+R*.44,y+R*.48,R*.2,0,7);g.fill();
+  g.globalCompositeOperation="source-over";g.restore();
+  /* filo di luce sul bordo, in alto a sinistra */
+  g.save();shape(1,0,0);g.clip();g.beginPath();g.rect(x-R*2,y-R*2,R*1.75,R*1.7);g.clip();shape(.995,0,0);g.strokeStyle="rgba(255,250,236,"+.7*m+")";g.lineWidth=Math.max(1,R*.014);g.stroke();g.restore()}
 function gran(o,x,y,r,al,tt){g.save();g.globalAlpha*=al;g.translate(x,y);g.rotate(o.a+.05*Math.sin(tt*.4+o.ph));
-  const gg=g.createRadialGradient(-r*.3,-r*.25,r*.1,0,0,r);gg.addColorStop(0,"#fffdf5");gg.addColorStop(1,"#ecd8ab");
-  g.fillStyle=gg;g.strokeStyle="rgba(140,98,48,.55)";g.lineWidth=Math.max(.8,r*.06);g.beginPath();g.ellipse(0,0,r,r*.66,0,0,7);g.fill();g.stroke();
-  g.strokeStyle="rgba(140,98,48,.28)";g.beginPath();g.moveTo(-r*.8,0);g.quadraticCurveTo(0,r*.08,r*.8,0);g.stroke();g.restore()}
+  g.fillStyle="rgba(70,40,12,.16)";g.beginPath();g.ellipse(r*.18,r*.26,r*1.02,r*.7,0,0,7);g.fill();
+  const gg=g.createRadialGradient(-r*.35,-r*.3,r*.05,0,0,r);gg.addColorStop(0,"#fffef8");gg.addColorStop(.6,"#f4e5c2");gg.addColorStop(1,"#d9bd86");
+  g.fillStyle=gg;g.strokeStyle="rgba(130,90,42,.5)";g.lineWidth=Math.max(.8,r*.05);g.beginPath();g.ellipse(0,0,r,r*.66,0,0,7);g.fill();g.stroke();
+  g.strokeStyle="rgba(130,90,42,.25)";g.beginPath();g.moveTo(-r*.8,0);g.quadraticCurveTo(0,r*.08,r*.8,0);g.stroke();
+  g.fillStyle="rgba(255,255,255,.7)";g.beginPath();g.ellipse(-r*.4,-r*.28,r*.22,r*.09,-.4,0,7);g.fill();g.restore()}
 /* ---- lieviti e batteri ---- */
 function sprite(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);return c}
 const YS=sprite(256,256,(s,w,h)=>{s.translate(128,128);const gr=s.createRadialGradient(-30,-30,6,0,0,112);gr.addColorStop(0,"#fff3d6");gr.addColorStop(.75,"#e2b36d");gr.addColorStop(1,"#c98f45");
@@ -2020,9 +2065,9 @@ function wgt(tt,s){const a=cl((tt-s[0])/XF),b=s[1]>=T?1:1-cl((tt-(s[1]-XF))/XF);
 function frame(dt){
   g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle="#1c1009";g.fillRect(0,0,W,H);
   let lm=null;const add=(w,mm)=>{if(w<=0)return;const v=Math.log(mm);lm=lm===null?v:lerp(lm,v,w)};
-  const order=[["photo",tt=>drawPhoto(photoScale(tt))],["glu",tt=>drawGluten(tt,Math.exp((tt-SEG.glu[0])*RATE))],["mic",tt=>drawMicro(tt,Math.exp((tt-SEG.mic[0])*RATE))],["mol",tt=>drawMolec(tt,Math.exp((tt-SEG.mol[0])*RATE),dt)]];
+  const order=[["photo",tt=>drawPhoto(photoScale(tt))],["glu",tt=>drawGluten(tt,Math.exp((tt-SEG.glu[0])*RATE),cl((tt-SEG.glu[0]-.45)/1.3),cl((tt-SEG.glu[0])/.6))],["mic",tt=>drawMicro(tt,Math.exp((tt-SEG.mic[0])*RATE))],["mol",tt=>drawMolec(tt,Math.exp((tt-SEG.mol[0])*RATE),dt)]];
   if(t>=SEG.mic[0]-.5&&t<=SEG.mic[1]+.2)stepMic(playing?dt:0);
-  order.forEach(([k,fn])=>{const s=SEG[k];if(t<s[0]||t>s[1])return;const w=k==="photo"?1:cl((t-s[0])/XF);if(w<=0)return;g.globalAlpha=w;const mm=fn(t);g.globalAlpha=1;add(w,mm)});
+  order.forEach(([k,fn])=>{const s=SEG[k];if(t<s[0]||t>s[1])return;const w=k==="photo"?1:k==="glu"?cl((t-s[0])/.6):cl((t-s[0])/XF);if(w<=0)return;g.globalAlpha=k==="glu"?1:w;const mm=fn(t);g.globalAlpha=1;add(k==="glu"?ss(cl((t-s[0])/4)):w,mm)});
   const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.78);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.32)");g.fillStyle=v;g.fillRect(0,0,W,H);
   if(lm!==null){const mm=Math.exp(lm);sc.querySelector("span").textContent=fmt(72*mm);mag.textContent=fmtM(PXMM/mm)}
   const io=1-cl((t-1.7)/.8);intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
