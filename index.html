@@ -610,21 +610,21 @@ input,select,textarea{font-size:16px}
 .zf-intro h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1;margin:0;text-shadow:0 6px 30px rgba(0,0,0,.55)}
 .zf-intro h1 em{font-family:var(--serif);font-weight:400;color:#e39a3b;display:block}
 .zf-intro p{margin:0;font-size:1.02rem;color:rgba(247,242,232,.88)}
-.zf-cap{position:absolute;left:clamp(16px,3vw,32px);bottom:78px;width:min(470px,calc(100% - 32px));background:rgba(250,245,234,.95);color:#1d2752;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:3;opacity:0}
+.zf-cap{position:absolute;left:clamp(12px,3vw,32px);bottom:70px;width:min(380px,calc(100% - 24px));background:rgba(250,245,234,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#1d2752;border-radius:14px;padding:11px 14px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:3;opacity:0}
 .zf-cap>*{transition:opacity .25s,transform .25s}
 .zf-cap.out>*{opacity:0;transform:translateY(6px)}
-.zf-cap .k{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9a5a12}
-.zf-cap h2{font-size:clamp(1.25rem,3.4vw,1.75rem);margin:.15em 0 .3em}
-.zf-cap p{margin:0;font-size:.93rem;line-height:1.5}
-.zf-cap .lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px}
+.zf-cap .k{font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9a5a12}
+.zf-cap h2{font-size:clamp(1.02rem,2.4vw,1.3rem);margin:.1em 0 .25em}
+.zf-cap p{margin:0;font-size:.8rem;line-height:1.45}
+.zf-cap .lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:7px}
 .zf-cap .lg:empty{display:none}
-.zf-cap .lg span{display:inline-flex;align-items:center;gap:6px;font:500 .74rem var(--body);color:#3b4266}
-.zf-cap .lg i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(29,39,82,.25)}
+.zf-cap .lg span{display:inline-flex;align-items:center;gap:5px;font:500 .68rem var(--body);color:#3b4266}
+.zf-cap .lg i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(29,39,82,.25)}
 .zf-cap .lg i.rg{background:#fff;box-shadow:inset 0 0 0 2px #6080ba}
 .zf-cap .lg i.hp{width:auto;height:auto;border-radius:999px;background:#ffe7a8;color:#5a3418;font:700 .66rem var(--body);font-style:normal;padding:1px 5px;box-shadow:none}
 .zf-scale{position:absolute;right:clamp(16px,3vw,32px);bottom:86px;text-align:right;z-index:3;opacity:0;color:#f7f2e8;font:500 .76rem var(--mono);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .zf-scale i{display:block;height:3px;width:72px;background:#f7f2e8;border-radius:2px;margin:0 0 6px auto}
-.zf-mag{display:block;font:600 clamp(1.2rem,3vw,1.8rem) var(--display);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.zf-mag{display:block;font:600 clamp(1.05rem,2.4vw,1.5rem) var(--display);margin-bottom:6px;font-variant-numeric:tabular-nums}
 .zf-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,3vw,32px) calc(14px + env(safe-area-inset-bottom,0px));z-index:3;background:linear-gradient(rgba(10,6,3,0),rgba(10,6,3,.6))}
 .zf-ctl button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#f7f2e8;color:#1d2752;display:grid;place-items:center;cursor:pointer}
 .zf-ctl button svg{width:18px;height:18px;fill:currentColor}
@@ -633,7 +633,7 @@ input,select,textarea{font-size:16px}
 .zf-bar .fill{position:absolute;left:0;top:9px;height:4px;border-radius:2px;background:#e39a3b;width:0}
 .zf-bar b{position:absolute;top:6px;width:2px;height:10px;background:rgba(247,242,232,.7);border-radius:1px}
 .zf-ctl .tm{font:500 .74rem var(--mono);color:rgba(247,242,232,.85);white-space:nowrap}
-@media (max-width:640px){.zf-scale{bottom:auto;top:46px}.zf-cap{bottom:70px;padding:14px 15px}.zf-cap p{font-size:.88rem}}
+@media (max-width:640px){.zf-scale{bottom:auto;top:46px}.zf-cap{bottom:64px;padding:10px 12px}.zf-cap p{font-size:.78rem}}
 .zf-how{background:#f7f2e8}
 .zf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .zf-cards article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
@@ -873,7 +873,7 @@ input,select,textarea{font-size:16px}
         </div>
         <p class="lead" data-i="h_lead">Sei livelli di zoom, da 30 centimetri a meno di un nanometro: gli alveoli, la rete di glutine, i lieviti e i batteri del lievito madre, gli acidi che proteggono il pane, la crosta che si colora nel forno.</p>
       </div>
-      <div class="zf-try"><b>Il viaggio nella fetta</b><span>Dal Pane di Altamura DOP alle molecole, in 30 secondi.</span><a class="btn primary" href="#zoomfoto">Guarda il viaggio</a></div>
+      <div class="zf-try"><b>Il viaggio nella fetta</b><span>Dal Pane di Altamura DOP alle molecole, in un minuto.</span><a class="btn primary" href="#zoomfoto">Guarda il viaggio</a></div>
       <nav class="zcrumbs" id="zcrumbs" aria-label="Livelli di zoom"></nav>
       <div class="zgrid">
         <div class="zstage">
@@ -1128,13 +1128,13 @@ input,select,textarea{font-size:16px}
 </div>
 
 <div data-view="zoomfoto" hidden>
-  <section class="zf" id="zf" tabindex="-1" aria-label="Il viaggio nella fetta: dal Pane di Altamura DOP alle molecole, in 30 secondi">
+  <section class="zf" id="zf" tabindex="-1" aria-label="Il viaggio nella fetta: dal Pane di Altamura DOP alle molecole, in un minuto">
     <canvas id="zfc" aria-hidden="true"></canvas>
     <div class="zf-top"><a href="#scuola">← Scuola del pane</a></div>
-    <div class="zf-intro" id="zfIntro"><span class="k">Pane di Altamura DOP</span><h1>Il viaggio <em>nella fetta</em></h1><p>Dalla mollica alle molecole, in trenta secondi.</p></div>
+    <div class="zf-intro" id="zfIntro"><span class="k">Pane di Altamura DOP</span><h1>Il viaggio <em>nella fetta</em></h1><p>Dalla mollica alle molecole, in un minuto.</p></div>
     <div class="zf-scale" id="zfScale"><b class="zf-mag" id="zfMag"></b><i></i><span></span></div>
     <div class="zf-cap" id="zfCap" aria-live="polite"><div class="k"></div><h2></h2><p></p><div class="lg"></div></div>
-    <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:16.00%"></b><b style="left:32.67%"></b><b style="left:47.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 0:30</span></div>
+    <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:16.00%"></b><b style="left:32.67%"></b><b style="left:47.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 1:00</span></div>
   </section>
   <section class="band zf-how">
     <div class="wrap stack" style="gap:24px">
@@ -1903,7 +1903,7 @@ document.getElementById("langBtn").onclick=function(){
   document.documentElement.lang=lang;
 };
 
-/* ---------- il viaggio nella fetta (film di 30 secondi) ---------- */
+/* ---------- il viaggio nella fetta (film di 1 minuto) ---------- */
 (function(){
 const sec=document.getElementById("zf");if(!sec)return;
 const $=id=>document.getElementById(id);
@@ -2030,7 +2030,7 @@ function frame(dt){
   let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
   if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
     cap.querySelector(".lg").innerHTML=(c.lg||[]).map(([col,l])=>`<span><i class="${col==="ring"?"rg":col==="h"?"hp":""}" ${col.startsWith("#")?`style="background:${col}"`:""}>${col==="h"?"H⁺":""}</i>${l}</span>`).join("");cap.classList.remove("out")},cap.querySelector("h2").textContent?260:0)}
-  fill.style.width=(t/T*100)+"%";tm.textContent="0:"+String(Math.floor(t)).padStart(2,"0")+" / 0:30"}
+  fill.style.width=(t/T*100)+"%";{const r=Math.floor(t*2);tm.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0")+" / 1:00"}}
 function setPlay(o){playing=o;if(o&&t>=T){t=0;cur=-1}btn.innerHTML=o?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':(t>=T?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>');btn.setAttribute("aria-label",o?"Pausa":t>=T?"Rivedi":"Riproduci")}
 btn.onclick=()=>setPlay(!playing);
 function seek(e){const r=bar.getBoundingClientRect();t=cl((e.clientX-r.left)/r.width)*T;BUB=[];DOTS=[];HP=[]}
@@ -2038,7 +2038,7 @@ bar.addEventListener("pointerdown",e=>{bar.setPointerCapture(e.pointerId);seek(e
 bar.addEventListener("keydown",e=>{if(e.key==="ArrowRight")t=Math.min(T,t+2);if(e.key==="ArrowLeft")t=Math.max(0,t-2)});
 sec.addEventListener("keydown",e=>{if(e.key===" "&&e.target===sec){e.preventDefault();setPlay(!playing)}});
 function loop(now){if(!vis)return;const s=now/1000,dt=Math.min(.05,last?s-last:0);last=s;
-  if(playing){t+=dt;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);requestAnimationFrame(loop)}
+  if(playing){t+=dt/2;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);requestAnimationFrame(loop)}
 function check(){const on=!sec.closest("[data-view]").hidden;
   if(on&&!imgs){imgs=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src="img/fz"+i+".jpg";return im})}
   if(on&&!vis){setTimeout(()=>{scrollTo(0,sec.getBoundingClientRect().top+scrollY-hh);size()},80);vis=true;size();last=0;t=0;cur=-1;BUB=[];DOTS=[];HP=[];setPlay(true);requestAnimationFrame(loop)}else if(!on){vis=false;playing=false}}
