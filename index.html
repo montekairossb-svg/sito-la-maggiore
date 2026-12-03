@@ -636,6 +636,83 @@ input,select,textarea{font-size:16px}
 @media (max-width:640px){.zf-scale{bottom:auto;top:46px}.zf-cap{bottom:64px;padding:10px 12px}.zf-cap p{font-size:.78rem}}
 @media (min-width:900px){.zf-cap{width:min(520px,40vw);padding:18px 22px;bottom:84px;border-radius:18px}.zf-cap .k{font-size:.78rem}.zf-cap h2{font-size:1.65rem}.zf-cap p{font-size:1.06rem;line-height:1.55}.zf-cap .lg{gap:6px 14px;margin-top:10px}.zf-cap .lg span{font-size:.86rem}.zf-cap .lg i{width:12px;height:12px}.zf-scale{font-size:.9rem;bottom:96px}.zf-mag{font-size:1.9rem}.zf-ctl .tm{font-size:.86rem}.zf-top a{font-size:.95rem}.zf-intro .k{font-size:.9rem}}
 .zf-how{background:#f7f2e8}
+.lw-h{font-size:clamp(2rem,4.4vw,3.4rem)}
+.lw-lead{font-size:clamp(1.05rem,1.5vw,1.28rem);line-height:1.6;color:var(--muted);margin:0}
+.lw-tag{display:inline-block;font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.lw-net{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.6vw,28px)}
+.lw-netart{width:100%;height:auto;display:block;border-radius:18px}
+.lw-nettxt h3,.lw-ph h3{font-size:clamp(1.4rem,2.4vw,2rem);margin:0 0 10px;line-height:1.15}
+.lw-nettxt p,.lw-ph p{font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.6;margin:0;color:#3b4266}
+.lw-key{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:#3b4266}
+.lw-key li{display:flex;align-items:center;gap:8px}.lw-key i{width:13px;height:13px;border-radius:50%;flex:none}
+.lw-sub{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:0}
+.lw-head,.lw-flow>li{display:grid;grid-template-columns:minmax(0,1.35fr) 34px minmax(0,.8fr) 34px minmax(0,1.25fr);align-items:stretch}
+.lw-head span{font:600 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9a5a12;padding:0 4px}
+.lw-flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:lw}
+.lw-flow>li>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.lw-who{display:flex;gap:16px;align-items:flex-start}
+.lw-who svg{width:76px;height:76px;flex:none}
+.lw-who h4{margin:0 0 6px;font-size:clamp(1.12rem,1.6vw,1.3rem)}
+.lw-who p{margin:0;font-size:clamp(.96rem,1.15vw,1.06rem);line-height:1.55;color:#3b4266}
+.lw-what{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:#fbf4e6!important}
+.lw-what svg{width:92px;height:62px}
+.lw-what b{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#1d2752}
+.lw-what span{font-size:.86rem;color:#6b6f80}.lw-what .lw-f{font:500 .82rem var(--mono);color:#9a5a12}
+.lw-eff{display:flex;gap:14px;align-items:flex-start}
+.lw-eff svg{width:54px;height:54px;flex:none}
+.lw-eff b{display:block;font-size:clamp(1.05rem,1.4vw,1.2rem);color:#1d2752;margin-bottom:4px}
+.lw-eff span{font-size:clamp(.94rem,1.1vw,1.02rem);line-height:1.5;color:#3b4266}
+.lw-arr{position:relative;display:block}
+.lw-arr::before{content:"";position:absolute;left:6px;right:10px;top:50%;height:2px;background:#d3b585}
+.lw-arr::after{content:"";position:absolute;right:4px;top:calc(50% - 6px);border:6px solid transparent;border-left:9px solid #d3b585;border-right:0}
+.lw-ph{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;background:#1d2752;color:#f7f2e8;border-radius:24px;padding:clamp(20px,3vw,36px)}
+.lw-ph h3{color:#f7f2e8}.lw-ph p{color:rgba(247,242,232,.86)}
+.lw-scale{position:relative;height:200px;margin:0 8px}
+.lw-bar{position:absolute;left:0;right:0;top:80px;height:18px;border-radius:9px;background:linear-gradient(90deg,#d9412f 0%,#ef8a2e 18%,#f2c94c 32%,#c9d66a 44%,#5fb06a 50%,#3f9ab0 66%,#4a63b8 82%,#6a3fa0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.lw-ticks span{position:absolute;top:104px;transform:translateX(-50%);font:500 .72rem var(--mono);color:rgba(247,242,232,.6)}
+.lw-mk{position:absolute;transform:translateX(-50%);font-size:.8rem;color:rgba(247,242,232,.85);white-space:nowrap;line-height:1.2;text-align:center}
+.lw-mk i{position:absolute;left:50%;width:2px;background:rgba(247,242,232,.55)}
+.lw-mk.r1{top:6px}.lw-mk.r1 i{top:20px;height:54px}
+.lw-mk.lw-l{transform:translateX(-20%)}.lw-mk.r2{top:36px}.lw-mk.r2 i{top:20px;height:24px}
+.lw-mk.main{top:126px;font-weight:600;color:#ffe7a8}
+.lw-mk.main i{top:-30px;height:30px;width:3px;margin-left:-1px;background:#ffe7a8}
+.lw-mk.main b{display:block;font:700 1.6rem var(--display);color:#ffe7a8;line-height:1}
+.lw-ends{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(247,242,232,.5)}
+@media (max-width:900px){
+ .lw-net,.lw-ph{grid-template-columns:1fr}
+ .lw-head{display:none}
+ .lw-flow>li{grid-template-columns:1fr;gap:0}
+ .lw-arr{height:26px}.lw-arr::before{left:50%;right:auto;top:4px;bottom:8px;width:2px;height:auto}
+ .lw-arr::after{left:calc(50% - 6px);right:auto;top:auto;bottom:2px;border:6px solid transparent;border-top:9px solid #d3b585;border-bottom:0}
+ .lw-what{flex-direction:row!important;flex-wrap:wrap;gap:4px 12px!important}.lw-what svg{width:70px;height:48px}
+ .lw-who svg{width:60px;height:60px}
+}
+
+.zf-stage{display:contents}.zf-tabs,.zf-buy,.zf-cap .n{display:none}
+html[data-zv="b"] .zf-how-a,html:not([data-zv="b"]) .zf-how-b{display:none}
+@media (min-width:900px){
+ html[data-zv="b"] .zf{height:auto;min-height:0;background:radial-gradient(circle at 100% 100%,#30448c,#283c80 60%);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:22px 28px;padding:26px clamp(16px,4vw,56px) 44px;align-items:stretch}
+ html[data-zv="b"] .zf-tabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+ html[data-zv="b"] .zf-tabs button{font:600 .95rem var(--body);color:#f7f2e8;background:transparent;border:1.5px solid rgba(247,242,232,.35);border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline}
+ html[data-zv="b"] .zf-tabs button small{font:500 .78rem var(--mono);opacity:.75}
+ html[data-zv="b"] .zf-tabs button.on{background:#e39a3b;border-color:#e39a3b;color:#1d2752}
+ html[data-zv="b"] .zf-tabs button:hover:not(.on){border-color:#f7f2e8}
+ html[data-zv="b"] .zf-stage{display:block;position:relative;grid-column:1;height:min(calc(100dvh - var(--hh,64px) - 150px),740px);min-height:480px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(10,16,40,.45);background:#1c1009}
+ html[data-zv="b"] .zf-cap{position:relative;left:auto;bottom:auto;width:auto;grid-column:2;opacity:1!important;background:#f7f2e8;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:24px;padding:30px 32px;box-shadow:0 30px 60px rgba(10,16,40,.35);display:flex;flex-direction:column;gap:2px;align-self:stretch}
+ html[data-zv="b"] .zf-cap .kk{font:500 .82rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9a5a12}
+ html[data-zv="b"] .zf-cap .n{display:inline}
+ html[data-zv="b"] .zf-cap .k{font:inherit;letter-spacing:inherit;color:inherit}
+ html[data-zv="b"] .zf-cap h2{font-size:clamp(1.8rem,2.6vw,2.4rem);margin:.35em 0 .45em;line-height:1.1}
+ html[data-zv="b"] .zf-cap p{font-size:clamp(1.08rem,1.3vw,1.22rem);line-height:1.65;color:#1d2752}
+ html[data-zv="b"] .zf-cap .lg{gap:8px 16px;margin-top:18px;padding:14px 16px;background:#fbefd6;border-radius:14px}
+ html[data-zv="b"] .zf-cap .lg span{font-size:.95rem}
+ html[data-zv="b"] .zf-cap .lg i{width:14px;height:14px}
+ html[data-zv="b"] .zf-buy{display:block;margin-top:auto;padding-top:20px}
+ html[data-zv="b"] .zf-cap.out>.zf-buy{opacity:1;transform:none}
+ html[data-zv="b"] .zf-scale{bottom:80px}
+ html[data-zv="b"] .zf-intro h1{font-size:clamp(2.4rem,5vw,4.2rem)}
+}
+
 .zf-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .zf-cards article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .zf-cards h3{margin:0;font-size:1.12rem;display:flex;align-items:center;gap:10px}
@@ -874,7 +951,7 @@ input,select,textarea{font-size:16px}
         </div>
         <p class="lead" data-i="h_lead">Sei livelli di zoom, da 30 centimetri a meno di un nanometro: gli alveoli, la rete di glutine, i lieviti e i batteri del lievito madre, gli acidi che proteggono il pane, la crosta che si colora nel forno.</p>
       </div>
-      <div class="zf-try"><b>Viaggio nella fetta</b><span>del pane di Altamura DOP La Maggiore</span><a class="btn primary" href="#zoomfoto">Guarda il viaggio</a></div>
+      <div class="zf-try"><b>Viaggio nella fetta</b><span>del pane di Altamura DOP La Maggiore</span><a class="btn primary" href="#zoomfoto">Guarda il viaggio</a><a class="btn" href="#viaggio2" style="color:#f7f2e8">Prova B: testi a destra</a></div>
       <nav class="zcrumbs" id="zcrumbs" aria-label="Livelli di zoom"></nav>
       <div class="zgrid">
         <div class="zstage">
@@ -1130,14 +1207,17 @@ input,select,textarea{font-size:16px}
 
 <div data-view="zoomfoto" hidden>
   <section class="zf" id="zf" tabindex="-1" aria-label="Viaggio nella fetta del pane di Altamura DOP La Maggiore">
+    <div class="zf-tabs" id="zfTabs" role="tablist" aria-label="Capitoli del viaggio"><button type="button" data-ch="0">1 · Fetta <small>a occhio nudo</small></button><button type="button" data-ch="1">2 · Alveoli <small>1 cm</small></button><button type="button" data-ch="2">3 · Parete <small>1 mm</small></button><button type="button" data-ch="3">4 · Glutine <small>0,1 mm</small></button><button type="button" data-ch="4">5 · Microbi <small>10 µm</small></button><button type="button" data-ch="5">6 · Molecole <small>1 nm</small></button></div>
+    <div class="zf-stage">
     <canvas id="zfc" aria-hidden="true"></canvas>
     <div class="zf-top"><a href="#scuola">← Scuola del pane</a></div>
     <div class="zf-intro" id="zfIntro"><h1>Viaggio <em>nella fetta</em></h1><span class="k">del pane di Altamura DOP La Maggiore</span></div>
     <div class="zf-scale" id="zfScale"><b class="zf-mag" id="zfMag"></b><i></i><span></span></div>
-    <div class="zf-cap" id="zfCap" aria-live="polite"><div class="k"></div><h2></h2><p></p><div class="lg"></div></div>
     <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:16.00%"></b><b style="left:32.67%"></b><b style="left:47.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 1:00</span></div>
+    </div>
+    <div class="zf-cap" id="zfCap" aria-live="polite"><div class="kk"><span class="n"></span><span class="k"></span></div><h2></h2><p></p><div class="lg"></div><div class="zf-buy" id="zfBuy"></div></div>
   </section>
-  <section class="band zf-how">
+  <section class="band zf-how zf-how-a">
     <div class="wrap stack" style="gap:24px">
       <div class="stack" style="gap:8px;max-width:62ch"><span class="spaced">Come funziona</span><h2>Chi lavora dentro il pane</h2><p class="muted">Il Pane di Altamura DOP lievita con il lievito madre: un impasto di semola e acqua in cui vivono insieme lieviti e batteri lattici. Ecco cosa fa ciascuno.</p></div>
       <div class="zf-cards">
@@ -1148,6 +1228,81 @@ input,select,textarea{font-size:16px}
         <article><h3><i style="background:#3f9a5a"></i>L'acido acetico</h3><span class="f">C₂H₄O₂</span><p>È l'acido dell'aceto: più pungente, in piccole quantità. È il più efficace contro le muffe, perché riesce a entrare nelle loro cellule e a bloccarne la crescita.</p></article>
         <article><h3><i style="background:#ffe7a8;box-shadow:inset 0 0 0 1px #c9a24a"></i>Il risultato: pH 4</h3><p>Gli acidi liberano ioni idrogeno (H⁺) e la mollica arriva intorno a pH 4, più acida di un pane fatto con il lievito di birra. Per questo il Pane di Altamura DOP si conserva per giorni senza conservanti.</p></article>
       </div>
+      <div class="btns"><a class="btn primary" href="#negozio">Ordina il Pane di Altamura DOP</a><a class="btn" href="#scuola">Torna alla Scuola del pane</a></div>
+    </div>
+  </section>
+  <section class="band zf-how zf-how-b">
+    <div class="wrap stack" style="gap:clamp(28px,4vw,48px)">
+      <div class="stack" style="gap:10px;max-width:68ch"><span class="spaced">Come funziona</span><h2 class="lw-h">Chi lavora dentro il pane</h2><p class="lw-lead">Il Pane di Altamura DOP lievita con il lievito madre: un impasto di semola e acqua in cui vivono insieme lieviti e batteri lattici. Ecco cosa fa ciascuno, e cosa succede al pane.</p></div>
+
+      <div class="lw-net">
+        <svg class="lw-netart" viewBox="0 0 320 220" aria-hidden="true"><defs>
+          <radialGradient id="lwBg" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#f7e8c6"/><stop offset="1" stop-color="#dcb67c"/></radialGradient>
+          <radialGradient id="lwBub" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#e9c48a"/><stop offset=".75" stop-color="#b4823f"/><stop offset="1" stop-color="#8a5a22"/></radialGradient>
+          <radialGradient id="lwSt" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffef8"/><stop offset=".6" stop-color="#f4e5c2"/><stop offset="1" stop-color="#d9bd86"/></radialGradient></defs>
+          <rect width="320" height="220" rx="18" fill="url(#lwBg)"/>
+          <g fill="none" stroke-linecap="round"><g stroke="#a26a2c" stroke-width="5" opacity=".9">
+            <path d="M-10 40C60 20 90 70 160 48S260 20 330 46"/><path d="M-10 180C60 200 100 160 170 182S270 204 330 176"/><path d="M30 -10C20 60 70 80 60 120S30 190 46 230"/><path d="M280 -10C300 50 250 90 266 130S300 190 286 230"/>
+            <path d="M-10 110C40 90 70 70 104 76"/><path d="M216 150C250 170 290 130 330 140"/></g>
+            <g stroke="#d6a466" stroke-width="2.6"><path d="M-10 40C60 20 90 70 160 48S260 20 330 46"/><path d="M-10 180C60 200 100 160 170 182S270 204 330 176"/><path d="M30 -10C20 60 70 80 60 120S30 190 46 230"/><path d="M280 -10C300 50 250 90 266 130S300 190 286 230"/></g>
+            <g stroke="#fff1d6" stroke-width="1" opacity=".8"><path d="M-10 38C60 18 90 68 160 46S260 18 330 44"/><path d="M-10 178C60 198 100 158 170 180S270 202 330 174"/></g>
+            <g stroke="#8a5a22" stroke-width="3.4" opacity=".75"><path d="M90 70C120 56 200 56 230 76"/><path d="M92 156C130 176 196 176 228 152"/></g></g>
+          <ellipse cx="166" cy="114" rx="66" ry="52" fill="#7a4a1a" opacity=".18" transform="translate(5 8)"/>
+          <ellipse cx="160" cy="110" rx="64" ry="50" fill="url(#lwBub)"/>
+          <ellipse cx="160" cy="110" rx="64" ry="50" fill="none" stroke="#fff4dc" stroke-width="3" opacity=".8"/>
+          <ellipse cx="136" cy="88" rx="24" ry="12" fill="#fff" opacity=".55" transform="rotate(-28 136 88)"/>
+          <text x="160" y="118" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-weight="700" font-size="20" fill="#fff8ea">CO₂</text>
+          <g stroke="#a8844a" stroke-width="1.2"><ellipse cx="62" cy="160" rx="16" ry="11" fill="url(#lwSt)"/><ellipse cx="258" cy="70" rx="14" ry="10" fill="url(#lwSt)"/><ellipse cx="250" cy="176" rx="12" ry="8" fill="url(#lwSt)"/><ellipse cx="74" cy="44" rx="11" ry="8" fill="url(#lwSt)"/></g>
+        </svg>
+        <div class="lw-nettxt"><span class="lw-tag" style="--c:#b07a3a">Il palcoscenico</span><h3>Il glutine, la rete che trattiene il gas</h3><p>Con l'acqua, le proteine della semola (gliadine e glutenine) formano una rete elastica che trattiene le bolle di gas. In forno la rete si fissa insieme all'amido e nascono gli alveoli.</p>
+          <ul class="lw-key"><li><i style="background:#b07a3a"></i>rete di glutine</li><li><i style="background:#f3e4c0;box-shadow:inset 0 0 0 1px #a8844a"></i>granulo di amido</li><li><i style="background:#b4823f"></i>bolla di CO₂, il futuro alveolo</li></ul></div>
+      </div>
+
+      <div class="stack" style="gap:14px">
+        <h3 class="lw-sub">Chi lavora, cosa produce, cosa succede al pane</h3>
+        <div class="lw-head" aria-hidden="true"><span>Chi lavora</span><span></span><span>Cosa produce</span><span></span><span>Cosa succede al pane</span></div>
+        <ol class="lw-flow">
+          <li>
+            <div class="lw-who"><svg viewBox="0 0 90 90" aria-hidden="true"><defs><radialGradient id="lwY" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3d6"/><stop offset=".75" stop-color="#e2b36d"/><stop offset="1" stop-color="#c98f45"/></radialGradient></defs><ellipse cx="40" cy="50" rx="30" ry="25" fill="url(#lwY)" stroke="#8a5a22" stroke-width="2"/><ellipse cx="68" cy="26" rx="13" ry="11" fill="url(#lwY)" stroke="#8a5a22" stroke-width="2"/><ellipse cx="46" cy="48" rx="11" ry="9" fill="#a8772f" opacity=".3"/><ellipse cx="30" cy="38" rx="8" ry="3.5" fill="#fff" opacity=".6" transform="rotate(-25 30 38)"/></svg>
+              <div><h4>I lieviti</h4><p>Si nutrono degli zuccheri della semola e li trasformano in anidride carbonica (CO₂) e un po' di alcol, che evapora in cottura.</p></div></div>
+            <span class="lw-arr" aria-hidden="true"></span>
+            <div class="lw-what"><svg viewBox="0 0 90 60" aria-hidden="true"><line x1="22" y1="30" x2="68" y2="30" stroke="#8b8f99" stroke-width="5"/><circle cx="20" cy="30" r="14" fill="#e0483c"/><circle cx="70" cy="30" r="14" fill="#e0483c"/><circle cx="45" cy="30" r="12" fill="#3a3f4b"/><circle cx="15" cy="25" r="4" fill="#fff" opacity=".5"/><circle cx="65" cy="25" r="4" fill="#fff" opacity=".5"/><circle cx="41" cy="26" r="3" fill="#fff" opacity=".35"/></svg><b>CO₂</b><span>anidride carbonica</span></div>
+            <span class="lw-arr" aria-hidden="true"></span>
+            <div class="lw-eff"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 44C6 22 18 10 30 10S54 22 54 44Z" fill="#f0dcb0" stroke="#8a5a22" stroke-width="2.5"/><circle cx="22" cy="30" r="6" fill="#c99a5a"/><circle cx="38" cy="24" r="4.5" fill="#c99a5a"/><circle cx="36" cy="38" r="5" fill="#c99a5a"/><circle cx="20" cy="41" r="3" fill="#c99a5a"/><path d="M4 44h52" stroke="#8a5a22" stroke-width="2.5"/></svg><div><b>L'impasto cresce</b><span>Il glutine trattiene la CO₂: nascono gli alveoli.</span></div></div>
+          </li>
+          <li>
+            <div class="lw-who"><svg viewBox="0 0 90 90" aria-hidden="true"><defs><linearGradient id="lwR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a596"/><stop offset=".5" stop-color="#c46a5a"/><stop offset="1" stop-color="#94473b"/></linearGradient></defs><g stroke="#6e3026" stroke-width="1.6"><rect x="8" y="22" width="50" height="16" rx="8" fill="url(#lwR)" transform="rotate(-18 33 30)"/><rect x="30" y="50" width="52" height="16" rx="8" fill="url(#lwR)" transform="rotate(12 56 58)"/><rect x="10" y="60" width="30" height="14" rx="7" fill="url(#lwR)" transform="rotate(-40 25 67)"/></g><g fill="#fff" opacity=".4"><rect x="16" y="24" width="30" height="3" rx="1.5" transform="rotate(-18 33 30)"/><rect x="38" y="52" width="32" height="3" rx="1.5" transform="rotate(12 56 58)"/></g></svg>
+              <div><h4>I batteri lattici</h4><p>Nel lievito madre sono molto più numerosi dei lieviti. Trasformano gli zuccheri in acido lattico.</p></div></div>
+            <span class="lw-arr" aria-hidden="true"></span>
+            <div class="lw-what"><svg viewBox="0 0 90 60" aria-hidden="true"><g stroke="#8b8f99" stroke-width="4"><line x1="20" y1="34" x2="45" y2="26"/><line x1="45" y1="26" x2="70" y2="34"/><line x1="45" y1="26" x2="45" y2="8"/><line x1="70" y1="34" x2="82" y2="52"/><line x1="70" y1="34" x2="84" y2="18"/></g><circle cx="20" cy="34" r="11" fill="#3a3f4b"/><circle cx="45" cy="26" r="11" fill="#3a3f4b"/><circle cx="70" cy="34" r="11" fill="#3a3f4b"/><circle cx="45" cy="8" r="8" fill="#e0483c"/><circle cx="83" cy="52" r="7" fill="#e0483c"/><circle cx="84" cy="18" r="7" fill="#e0483c"/><circle cx="8" cy="46" r="5" fill="#f4f1ea" stroke="#c9c3b5"/><circle cx="10" cy="22" r="5" fill="#f4f1ea" stroke="#c9c3b5"/></svg><b>Acido lattico</b><span class="lw-f">C₃H₆O₃</span></div>
+            <span class="lw-arr" aria-hidden="true"></span>
+            <div class="lw-eff"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 46C8 26 18 14 30 14S52 26 52 46Z" fill="#f0dcb0" stroke="#8a5a22" stroke-width="2.5"/><path d="M6 46h48" stroke="#8a5a22" stroke-width="2.5"/><g fill="none" stroke="#e8873a" stroke-width="2.4" stroke-linecap="round"><path d="M20 10c-4-4 4-6 0-10"/><path d="M30 8c-4-4 4-6 0-10"/><path d="M40 10c-4-4 4-6 0-10"/></g></svg><div><b>Aroma e morbidezza</b><span>Dà un'acidità morbida e rotonda e arricchisce l'aroma della mollica. Abbassando il pH aiuta il pane a restare morbido più a lungo.</span></div></div>
+          </li>
+          <li>
+            <div class="lw-who"><svg viewBox="0 0 90 90" aria-hidden="true"><g stroke="#6e3026" stroke-width="1.6"><rect x="14" y="36" width="54" height="17" rx="8.5" fill="url(#lwR)" transform="rotate(-10 41 44)"/></g><rect x="22" y="38" width="34" height="3" rx="1.5" fill="#fff" opacity=".4" transform="rotate(-10 41 44)"/><g fill="none" stroke="#6080ba" stroke-width="2"><circle cx="70" cy="22" r="7"/><circle cx="56" cy="12" r="4.5"/><circle cx="78" cy="58" r="5"/></g></svg>
+              <div><h4>Alcuni batteri lattici</h4><p>Quelli detti eterofermentanti producono anche acido acetico e altra CO₂.</p></div></div>
+            <span class="lw-arr" aria-hidden="true"></span>
+            <div class="lw-what"><svg viewBox="0 0 90 60" aria-hidden="true"><g stroke="#8b8f99" stroke-width="4"><line x1="28" y1="30" x2="54" y2="30"/><line x1="54" y1="30" x2="70" y2="12"/><line x1="54" y1="30" x2="70" y2="48"/></g><circle cx="28" cy="30" r="12" fill="#3a3f4b"/><circle cx="54" cy="30" r="12" fill="#3a3f4b"/><circle cx="72" cy="12" r="9" fill="#e0483c"/><circle cx="72" cy="48" r="9" fill="#e0483c"/><circle cx="10" cy="30" r="5" fill="#f4f1ea" stroke="#c9c3b5"/><circle cx="24" cy="12" r="5" fill="#f4f1ea" stroke="#c9c3b5"/><circle cx="24" cy="48" r="5" fill="#f4f1ea" stroke="#c9c3b5"/><circle cx="86" cy="50" r="4" fill="#f4f1ea" stroke="#c9c3b5"/></svg><b>Acido acetico</b><span class="lw-f">C₂H₄O₂ · l'acido dell'aceto</span></div>
+            <span class="lw-arr" aria-hidden="true"></span>
+            <div class="lw-eff"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4L52 12V28C52 42 42 52 30 56C18 52 8 42 8 28V12Z" fill="#e6f1e8" stroke="#3f9a5a" stroke-width="2.6"/><g fill="#7c8a5a"><circle cx="30" cy="30" r="5"/><circle cx="22" cy="24" r="2.6"/><circle cx="38" cy="24" r="2.6"/><circle cx="23" cy="37" r="2.6"/><circle cx="37" cy="37" r="2.6"/></g><path d="M16 44L44 16" stroke="#3f9a5a" stroke-width="3" stroke-linecap="round"/></svg><div><b>Muffe bloccate</b><span>Più pungente, in piccole quantità. È il più efficace contro le muffe, perché riesce a entrare nelle loro cellule e a bloccarne la crescita.</span></div></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lw-ph">
+        <div class="lw-phtxt"><span class="lw-tag" style="--c:#c9a24a">Il risultato</span><h3>pH 4: un pane che dura giorni</h3><p>Gli acidi liberano ioni idrogeno (H⁺) e la mollica arriva intorno a pH 4, più acida di un pane fatto con il lievito di birra. Per questo il Pane di Altamura DOP si conserva per giorni senza conservanti.</p></div>
+        <div class="lw-scale" role="img" aria-label="Scala del pH da 0 a 14: limone circa 2, aceto circa 3, mollica del Pane di Altamura DOP circa 4, pane con lievito di birra circa 5,5, acqua 7">
+          <div class="lw-bar"></div>
+          <div class="lw-ticks"><span style="left:0">0</span><span style="left:50%">7</span><span style="left:100%">14</span></div>
+          <div class="lw-mk r1" style="left:14.3%"><i></i>limone</div>
+          <div class="lw-mk r2" style="left:21.4%"><i></i>aceto</div>
+          <div class="lw-mk main" style="left:28.6%"><i></i><b>pH 4</b>la nostra mollica</div>
+          <div class="lw-mk r1 lw-l" style="left:39.3%"><i style="left:20%"></i>pane con lievito di birra</div>
+          <div class="lw-mk r2" style="left:50%"><i></i>acqua</div>
+          <div class="lw-ends"><span>più acido</span><span>neutro</span><span>basico</span></div>
+        </div>
+      </div>
+
       <div class="btns"><a class="btn primary" href="#negozio">Ordina il Pane di Altamura DOP</a><a class="btn" href="#scuola">Torna alla Scuola del pane</a></div>
     </div>
   </section>
@@ -2074,11 +2229,12 @@ function frame(dt){
   const io=1-cl((t-1.7)/.8);intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
   const ca=cl((t-2.7)/.6);cap.style.opacity=ca;sc.style.opacity=ca;
   let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
-  if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
+  if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector(".n").textContent="Capitolo "+(cur+1)+" di 6 · ";tabs.forEach((b,i)=>{b.classList.toggle("on",i===cur);b.setAttribute("aria-selected",String(i===cur))});cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
     cap.querySelector(".lg").innerHTML=(c.lg||[]).map(([col,l])=>`<span><i class="${col==="ring"?"rg":col==="h"?"hp":""}" ${col.startsWith("#")?`style="background:${col}"`:""}>${col==="h"?"H⁺":""}</i>${l}</span>`).join("");cap.classList.remove("out")},cap.querySelector("h2").textContent?260:0)}
   fill.style.width=(t/T*100)+"%";{const r=Math.floor(t*2);tm.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0")+" / 1:00"}}
 function setPlay(o){playing=o;if(o&&t>=T){t=0;cur=-1}btn.innerHTML=o?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':(t>=T?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>');btn.setAttribute("aria-label",o?"Pausa":t>=T?"Rivedi":"Riproduci")}
 btn.onclick=()=>setPlay(!playing);
+const tabs=[...document.querySelectorAll("#zfTabs button")];tabs.forEach(b=>b.onclick=()=>{t=CT[+b.dataset.ch]+(b.dataset.ch==="0"?0:.05);BUB=[];DOTS=[];HP=[];setPlay(true)});
 function seek(e){const r=bar.getBoundingClientRect();t=cl((e.clientX-r.left)/r.width)*T;BUB=[];DOTS=[];HP=[]}
 bar.addEventListener("pointerdown",e=>{bar.setPointerCapture(e.pointerId);seek(e);const mv=ev=>seek(ev),up=()=>{bar.removeEventListener("pointermove",mv);bar.removeEventListener("pointerup",up)};bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up)});
 bar.addEventListener("keydown",e=>{if(e.key==="ArrowRight")t=Math.min(T,t+2);if(e.key==="ArrowLeft")t=Math.max(0,t-2)});
@@ -2086,6 +2242,7 @@ sec.addEventListener("keydown",e=>{if(e.key===" "&&e.target===sec){e.preventDefa
 function loop(now){if(!vis)return;const s=now/1000,dt=Math.min(.05,last?s-last:0);last=s;
   if(playing){t+=dt/2;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);requestAnimationFrame(loop)}
 function check(){const on=!sec.closest("[data-view]").hidden;
+  if(on&&!$("zfBuy").innerHTML&&window.__bridge)$("zfBuy").innerHTML=__bridge("altamura-dop","Il pane di questo viaggio: mollica gialla e alveoli irregolari.");
   if(on&&!imgs){imgs=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src="img/fz"+i+".jpg?v=4";return im})}
   if(on&&!vis){setTimeout(()=>{scrollTo(0,sec.getBoundingClientRect().top+scrollY-hh);size()},80);vis=true;size();last=0;t=0;cur=-1;BUB=[];DOTS=[];HP=[];setPlay(true);requestAnimationFrame(loop)}else if(!on){vis=false;playing=false}}
 addEventListener("resize",()=>{if(vis)size()});addEventListener("hashchange",()=>setTimeout(check,0));setTimeout(check,0);
@@ -2094,9 +2251,9 @@ window.__zf={seek:s=>{t=s},play:setPlay};
 })();
 
 /* ---------- routing ---------- */
-const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"]};
+const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"],viaggio2:["zoomfoto"]};
 function route(){
-  let h=location.hash.slice(1),jump=null;if(alias[h]){jump=alias[h][1];h=alias[h][0]}
+  let h=location.hash.slice(1),jump=null;document.documentElement.dataset.zv=h==="viaggio2"?"b":"a";if(alias[h]){jump=alias[h][1];h=alias[h][0]}
   const v=views.includes(h)?h:"home";
   document.querySelectorAll("[data-view]").forEach(d=>d.hidden=d.dataset.view!==v);
   document.querySelectorAll("nav.main a, .mlinks a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
