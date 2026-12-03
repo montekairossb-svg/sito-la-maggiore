@@ -600,7 +600,7 @@ input,select,textarea{font-size:16px}
 @media (max-width:760px){.bxa{grid-template-columns:1fr}}
 
 /* zoom con foto vere (prova) */
-.zf{position:relative;height:720vh;background:#120d0a}
+.zf{position:relative;height:800vh;background:#120d0a}
 .zf-sticky{position:sticky;top:var(--hh,64px);height:calc(100dvh - var(--hh,64px));overflow:hidden}
 #zfc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .zf-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px clamp(16px,3vw,28px);color:#f7f2e8;font:500 .8rem var(--body);background:linear-gradient(rgba(10,8,6,.55),rgba(10,8,6,0));z-index:2}
@@ -619,6 +619,9 @@ input,select,textarea{font-size:16px}
 .zf-scale{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(16px,4vh,36px);color:#f7f2e8;font:500 .78rem var(--mono);text-align:right;z-index:2}
 .zf-scale i{display:block;height:3px;width:72px;background:#f7f2e8;border-radius:2px;margin:0 0 6px auto}
 @media (max-width:640px){.zf-scale{bottom:auto;top:58px}.zf-rail{top:44%}}
+.zf-ai{position:absolute;left:50%;top:58px;transform:translate(-50%,-6px);opacity:0;transition:opacity .4s,transform .4s;z-index:2;background:rgba(227,154,59,.95);color:#1d2752;font:600 .74rem var(--body);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.zf-ai.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.zf-ai{top:auto;bottom:calc(clamp(16px,4vh,36px) + 190px)}}
 .zf-try{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px dashed #e39a3b;border-radius:16px;padding:14px 18px}
 </style>
 </head>
@@ -849,7 +852,7 @@ input,select,textarea{font-size:16px}
         </div>
         <p class="lead" data-i="h_lead">Sei livelli di zoom, da 30 centimetri a meno di un nanometro: gli alveoli, la rete di glutine, i lieviti e i batteri del lievito madre, gli acidi che proteggono il pane, la crosta che si colora nel forno.</p>
       </div>
-      <div class="zf-try"><b>Novità in prova:</b><span>lo stesso viaggio, partendo da una pagnotta e una fetta vere.</span><a class="btn primary" href="#zoomfoto">Prova lo zoom con le foto</a></div>
+      <div class="zf-try"><b>Novità in prova:</b><span>lo stesso viaggio, partendo da una vera fetta di pane.</span><a class="btn primary" href="#zoomfoto">Prova lo zoom con le foto</a></div>
       <nav class="zcrumbs" id="zcrumbs" aria-label="Livelli di zoom"></nav>
       <div class="zgrid">
         <div class="zstage">
@@ -1109,7 +1112,8 @@ input,select,textarea{font-size:16px}
       <canvas id="zfc" aria-hidden="true"></canvas>
       <div class="zf-top"><a href="#scuola">← Scuola del pane</a><span>Prova · foto vere</span></div>
       <div class="zf-hint" id="zfHint">Scorri per entrare nel pane ↓</div>
-      <div class="zf-rail" id="zfRail"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="zf-rail" id="zfRail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="zf-ai" id="zfAi">✦ dettaglio ricostruito con AI</div>
       <div class="zf-scale" id="zfScale"><i></i><span></span></div>
       <div class="zf-cap" id="zfCap" aria-live="polite"><div class="k"></div><h2></h2><p></p></div>
     </div>
@@ -1878,56 +1882,66 @@ document.getElementById("langBtn").onclick=function(){
 /* ---------- zoom con foto vere (prova) ---------- */
 (function(){
 const sec=document.getElementById("zf");if(!sec||!window.__zPaint)return;
-const cv=document.getElementById("zfc"),g=cv.getContext("2d"),cap=document.getElementById("zfCap"),hint=document.getElementById("zfHint"),rail=[...document.querySelectorAll("#zfRail i")],sc=document.getElementById("zfScale");
-const ld=src=>{const i=new Image();i.decoding="async";i.src=src;return i};
-let loaf=null,slice=null;
+const cv=document.getElementById("zfc"),g=cv.getContext("2d"),cap=document.getElementById("zfCap"),hint=document.getElementById("zfHint"),rail=[...document.querySelectorAll("#zfRail i")],sc=document.getElementById("zfScale"),ai=document.getElementById("zfAi");
+const FW=5472,FH=3072,F=[3680,1800],SLICE_MM=220;
+const PY=[[0,0,5472,3072],[1970,840,3420,1920],[2825,1320,1710,960],[3252,1560,856,480],[3466,1680,428,240],[3573,1740,214,120]];
+let imgs=null;
 const off=document.createElement("canvas");off.width=800;off.height=600;const og=off.getContext("2d");
-const L=[
- {a:0,b:.22,img:()=>loaf,c:[560,720],f:[250,640],z:[1,3.4]},
- {a:.18,b:.5,img:()=>slice,f:[1060,610],z:[1.05,4.2]},
- {a:.46,b:.68,lv:"wall",z:[1.3,2]},
- {a:.64,b:.86,lv:"microbes",z:[1,1.6]},
- {a:.82,b:1,lv:"molecules",z:[1,1.25]}];
+const mc=document.createElement("canvas"),mg=mc.getContext("2d");
+const PE=.58,ZMAX=Math.pow(2,5.2);
+const A=[{a:.55,b:.74,lv:"wall",z:[1.3,2]},{a:.70,b:.88,lv:"microbes",z:[1,1.6]},{a:.84,b:1,lv:"molecules",z:[1,1.25]}];
 const C=[
- {k:"Livello 1 · a occhio nudo",s:"10 cm",t:"Il Pane di Altamura DOP",p:"Forma accavallata, crosta spessa e scura, mollica gialla. Questa è una pagnotta vera, con il suo bollino DOP."},
- {k:"Livello 2 · la fetta",s:"5 mm",t:"La mollica",p:"Ogni alveolo è una bolla di anidride carbonica prodotta dal lievito madre e trattenuta dal glutine. Irregolari e di tante misure: segno di una lievitazione lunga."},
- {k:"Livello 3 · 100 µm",s:"100 µm",t:"La parete di un alveolo",p:"Una rete di glutine che tiene insieme i granuli di amido. È questa struttura a trattenere il gas e a dare morbidezza."},
- {k:"Livello 4 · 10 µm",s:"10 µm",t:"Lieviti e batteri lattici",p:"Il lievito madre è una comunità viva: i lieviti producono il gas, i batteri lattici producono acidi e profumi."},
- {k:"Livello 5 · 0,3 nm",s:"0,3 nm",t:"Le molecole",p:"Acido lattico, acido acetico e acqua. Gli acidi tengono lontane le muffe: per questo il pane dura giorni senza conservanti."}];
-const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ {k:"Foto reale",t:"La fetta",p:"Un Pane di Altamura DOP appena tagliato: crosta spessa e scura, mollica gialla. Scorri e avvicinati."},
+ {k:"Foto reale",t:"Gli alveoli",p:"Ogni buco è una bolla di anidride carbonica prodotta dal lievito madre e trattenuta dal glutine. Irregolari e di tante misure: segno di una lievitazione lunga."},
+ {k:"Dettaglio ricostruito con AI",t:"Dentro la mollica",p:"Le pareti degli alveoli sono sottilissime. Oltre questo ingrandimento la fotocamera non arriva: il dettaglio è ricostruito da un modello di intelligenza artificiale partendo dalla foto."},
+ {k:"Animazione · 100 µm",t:"La parete di un alveolo",p:"Una rete di glutine che tiene insieme i granuli di amido. È questa struttura a trattenere il gas e a dare morbidezza."},
+ {k:"Animazione · 10 µm",t:"Lieviti e batteri lattici",p:"Il lievito madre è una comunità viva: i lieviti producono il gas, i batteri lattici producono acidi e profumi."},
+ {k:"Animazione · 0,3 nm",t:"Le molecole",p:"Acido lattico, acido acetico e acqua. Gli acidi tengono lontane le muffe: per questo il pane dura giorni senza conservanti."}];
+const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x);
 let W=0,H=0,dpr=1,cur=-1,vis=false,last=0,hh=64;
 function size(){hh=document.querySelector("header.site")?.offsetHeight||64;document.documentElement.style.setProperty("--hh",hh+"px");
   dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
 function prog(){const r=sec.getBoundingClientRect(),span=r.height-(innerHeight-hh);return cl((hh-r.top)/span)}
-function drawImg(im,f,z,k,c){
-  const iw=im.naturalWidth,ih=im.naturalHeight,ar=W/H;
-  const cover=Math.max(W/iw,H/ih),contain=Math.min(W/iw,H/ih);
-  const s=cover*z,c0=c||[iw/2,ih/2];
-  const cx=c0[0]+(f[0]-c0[0])*k,cy=c0[1]+(f[1]-c0[1])*k;
-  g.drawImage(im,W/2-cx*s,H/2-cy*s,iw*s,ih*s)}
-const mc=document.createElement("canvas"),mg=mc.getContext("2d");
+function zoomAt(p){const sC=Math.max(W/FW,H/FH),sF=Math.min(W/FW,H/FH)*1.08,r=Math.max(1,sC/sF);return sF*Math.pow(ZMAX*r,cl(p/PE))}
+function drawPhoto(z){
+  const s=z,zc=s/Math.max(W/FW,H/FH);z=zc;const k=ss(cl(Math.log2(Math.max(1,zc))/1.6));
+  const cx=FW/2+(F[0]-FW/2)*k,cy=FH/2+(F[1]-FH/2)*k;
+  const al=PY.map((r,i)=>i===0?1:cl((z-.75*Math.pow(2,i))/(.25*Math.pow(2,i))));
+  if(zc<1.2){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
+  let st=0;if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
+  for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;
+    const [x,y,w,h]=PY[i];g.globalAlpha=al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
+  g.globalAlpha=1;
+  if(zc<1.2){const y0=H/2+(0-cy)*s,y1=H/2+(FH-cy)*s,e=Math.min(90,(y1-y0)*.25),fa=cl((1.2-zc)/.15);
+    if(y0>0&&imgs[0].complete&&imgs[0].naturalWidth){const x0=W/2+(0-cx)*s,iw=imgs[0].naturalWidth;g.drawImage(imgs[0],0,0,iw,6,x0,0,FW*s,y0+1);const t=g.createLinearGradient(0,0,0,y0);t.addColorStop(0,"rgba(28,16,9,"+fa*.9+")");t.addColorStop(1,"rgba(28,16,9,0)");g.fillStyle=t;g.fillRect(0,0,W,y0)}
+    if(y1<H){const t=g.createLinearGradient(0,y1-e,0,y1);t.addColorStop(0,"rgba(28,16,9,0)");t.addColorStop(1,"rgba(28,16,9,"+fa+")");g.fillStyle=t;g.fillRect(0,y1-e,W,e+1)}}
+  return s}
 function drawMol(z,dt){const S=Math.min(1600,Math.round(Math.max(W,H)*dpr));if(mc.width!==S)mc.width=mc.height=S;if(dt)MF.step(dt);MF.draw(mg,S,MF.WD/2,MF.HD/2,(W>H?600:380)/z,W>H);const D=Math.max(W,H);g.drawImage(mc,(W-D)/2,(H-D)/2,D,D)}
 function drawLv(id,z,t,dt){if(id==="molecules")return drawMol(z,dt);og.setTransform(1,0,0,1,0,0);window.__zPaint(id,og,t,dt);
   const s=Math.max(W/800,H/600)*z;g.drawImage(off,W/2-400*s,H/2-300*s,800*s,600*s)}
+function fmt(mm){return mm>=10?(mm/10).toFixed(mm>=100?0:1).replace(".",",")+" cm":mm>=1?mm.toFixed(1).replace(".",",")+" mm":Math.round(mm*1000)+" µm"}
 function frame(t,dt){
-  const p=prog();g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle="#120d0a";g.fillRect(0,0,W,H);
-  let top=0;
-  L.forEach((l,i)=>{if(p<l.a||p>l.b+.0001&&i<L.length-1&&p>L[i+1].a+.04)return;
-    const al=i===0?1:cl((p-l.a)/.04);if(al<=0)return;
-    const q=ease(cl((p-l.a)/(l.b-l.a))),z=l.z[0]+(l.z[1]-l.z[0])*q;
-    g.globalAlpha=al;
-    if(l.lv)drawLv(l.lv,z,t,dt);else{const im=l.img();if(im&&im.complete&&im.naturalWidth)drawImg(im,l.f,z,q,l.c)}
-    if(al>.5)top=i});
-  g.globalAlpha=1;
-  const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.35)");g.fillStyle=v;g.fillRect(0,0,W,H);
-  if(top!==cur){cur=top;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;sc.querySelector("span").textContent=c.s;cap.classList.remove("out")},cur===0&&!cap.querySelector("h2").textContent?0:220);
+  const p=prog();g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle="#1c1009";g.fillRect(0,0,W,H);
+  let top=0,scale="";
+  const sz=zoomAt(p),z=sz/Math.max(W/FW,H/FH),showPhoto=!(p>A[0].a+.05);
+  if(showPhoto){const s=drawPhoto(sz);scale=fmt(72/s*SLICE_MM/FW);top=z<3?0:z<9?1:2}
+  A.forEach((l,i)=>{if(p<l.a)return;if(i<A.length-1&&p>A[i+1].a+.05)return;
+    const al=cl((p-l.a)/.05),q=ss(cl((p-l.a)/(l.b-l.a))),zz=l.z[0]+(l.z[1]-l.z[0])*q;
+    g.globalAlpha=al;drawLv(l.lv,zz,t,dt);g.globalAlpha=1;if(al>.5){top=3+i;scale=["100 µm","10 µm","0,3 nm"][i]}});
+  const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.3)");g.fillStyle=v;g.fillRect(0,0,W,H);
+  sc.querySelector("span").textContent=scale;
+  ai.classList.toggle("on",showPhoto&&z>=6.5);
+  if(top!==cur){cur=top;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;cap.classList.remove("out")},cap.querySelector("h2").textContent?220:0);
     rail.forEach((r,i)=>r.classList.toggle("on",i===cur))}
   hint.classList.toggle("out",p>.015)}
 function loop(now){if(!vis)return;const t=now/1000,dt=Math.min(.05,last?t-last:0);last=t;frame(t,dt);requestAnimationFrame(loop)}
-function check(){const on=!sec.closest("[data-view]").hidden;if(on&&!loaf){loaf=ld("img/dop-brochure.jpg");slice=ld("img/fetta-calda-v2.jpg")}
+function check(){const on=!sec.closest("[data-view]").hidden;
+  if(on&&!imgs){imgs=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src="img/fz"+i+".jpg";return im})}
   if(on&&!vis){vis=true;size();last=0;requestAnimationFrame(loop)}else if(!on)vis=false}
 addEventListener("resize",()=>{if(vis)size()});addEventListener("hashchange",()=>setTimeout(check,0));setTimeout(check,0);
-rail.forEach((r,i)=>{r.style.cursor="pointer";r.onclick=()=>{const span=sec.offsetHeight-(innerHeight-hh),top=sec.getBoundingClientRect().top+scrollY-hh;scrollTo({top:top+span*(L[i].a+(i?.06:0)),behavior:"smooth"})}});
+const pz=zc=>{const sC=Math.max(W/FW,H/FH),sF=Math.min(W/FW,H/FH)*1.08,r=Math.max(1,sC/sF);return PE*Math.log(zc*sC/sF)/Math.log(ZMAX*r)};
+const STOP=()=>[0,pz(3.3),pz(10),A[0].a+.06,A[1].a+.06,A[2].a+.08];
+rail.forEach((r,i)=>{r.style.cursor="pointer";r.onclick=()=>{const span=sec.offsetHeight-(innerHeight-hh),top=sec.getBoundingClientRect().top+scrollY-hh;scrollTo({top:top+span*STOP()[i],behavior:"smooth"})}});
 })();
 
 /* ---------- routing ---------- */
