@@ -2070,8 +2070,8 @@ const $=id=>document.getElementById(id);
 const cv=$("zfc"),g=cv.getContext("2d"),cap=$("zfCap"),intro=$("zfIntro"),sc=$("zfScale"),mag=$("zfMag"),btn=$("zfPlay"),bar=$("zfBar"),fill=bar.querySelector(".fill"),tm=$("zfTime");
 /* due serie di foto: "a" = fetta ripulita con ingrandimenti ricostruiti (prove A e B), "c" = scatti macro veri di Nick (prova C, #viaggio3) */
 const ZSET={a:{FW:5472,FH:3072,F:[2520,1895],MM:220,src:"img/fz",v:4,PY:[[0,0,5472,3072],[805,930,3420,1920],[1660,1410,1710,960],[2088,1650,854,480]]},
- c:{FW:5568,FH:3132,F:[3080,2172],MM:440,src:"img/fc",v:2,cov:1,PY:[[0,0,5568,3132],[1262,683,3103,2050],[1954,1027,2225,1478],[2033,1261,1703,1131],[2133,1381,1351,898],[2666,1797,847,562],[2618,1906,680,451]],
-  HC:[58.4,62.0,66.0,69.2,73.8,81.5,88.6,92.2,94.5,98.9,106.1,114.0,121.8,130.6,136.1,134.0,126.7,115.3,103.5,97.4,93.2,85.9,78.2,73.2,71.3,71.2,71.4,71.9,72.8,73.5,74.0,75.5,78.0,80.8,82.9,82.9,81.7,81.4,82.3,83.7,85.5,87.8,89.8,90.6,90.7,91.0,91.7,92.7,94.2,95.7,97.7,101.2,104.4,104.6,102.3,98.0,92.9,89.5,88.0,87.6,87.3,86.8,86.9,86.0,83.5,81.4,81.0,82.6,85.3,88.0,90.3,92.8,95.8,100.7,107.8,114.6,118.6,120.0,119.5,113.9,102.4,91.2,83.8,79.6,77.5,76.3,78.1,82.5,84.6,77.9,65.0,58.0,56.9,56.8,56.8,56.9]}};
+ c:{FW:5568,FH:3132,F:[3102,2178],MM:440,src:"img/fc",ext:".webp",v:3,cov:1,bc:[[84,48,9],[60,29,3],[50,22,2],[88,50,6]],PY:[[0,0,5568,3132],[1262,683,3103,2050],[1954,1027,2225,1478],[2033,1261,1703,1131],[2133,1381,1351,898],[2666,1797,847,562],[2618,1906,680,451],[2882,2038,380,239],[2947,2075,256,159],[3038,2116,141,95]],
+  HC:[31.3,31.0,30.7,30.3,29.8,29.3,28.2,27.1,26.9,26.7,26.6,26.7,26.9,27.0,26.8,26.6,26.2,25.7,25.3,24.8,24.4,24.3,24.1,23.9,25.3,26.6,28.1,29.7,31.6,33.9,36.4,36.7,36.6,36.1,35.4,34.4,33.2,31.8,30.9,30.3,30.0,29.7,29.2,28.6,27.9,27.1,26.3,25.5,24.8,24.3,24.1,24.0,24.1,24.2,24.4,24.7,25.0,25.6,26.4,27.5,29.0,30.3,31.6,32.6,33.2,33.2,32.7,31.9,30.7,29.0,27.1,25.0,23.1,21.2,22.4,23.7,25.3,27.2,29.3,31.5,33.4,32.3,31.5,30.7,30.1,29.5,29.1,29.2,29.3,29.3,29.4,29.5,29.7,29.9,30.1,30.7]}};
 let ZS=null,FW,FH,F,SLICE_MM,PY;const PXMM=.2646,T=30,IMGS={};
 const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -2100,8 +2100,11 @@ function drawPhoto(s){
   const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
   const cx=FW/2+(F[0]-FW/2)*k,cy=FH/2+(F[1]-FH/2)*k;
   if(zc<1.2){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
-  const al=PY.map((r,i)=>i===0?1:ZS.cov?cl((Math.min(cx-r[0],r[0]+r[2]-cx)*s/(W/2)-1)/.35)*cl((Math.min(cy-r[1],r[1]+r[3]-cy)*s/(H/2)-1)/.35):cl((zc-.8*Math.pow(2,i))/(.2*Math.pow(2,i))));
-  let st=0;if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
+  const cv_=r=>Math.min((cx-r[0])*s/(W/2),(r[0]+r[2]-cx)*s/(W/2),(cy-r[1])*s/(H/2),(r[1]+r[3]-cy)*s/(H/2));
+  /* serie c: livelli con bordi sfumati (webp con trasparenza), entrano quando coprono buona parte dello schermo; sotto resta sempre l'ultimo livello che copre tutto */
+  const al=PY.map((r,i)=>i===0?1:ZS.cov?cl((cv_(r)-.3)/.3):cl((zc-.8*Math.pow(2,i))/(.2*Math.pow(2,i))));
+  let st=0;if(ZS.cov){for(let i=PY.length-1;i>0;i--)if(cv_(PY[i])>=1.15&&al[i]>=1&&imgs[i].complete&&imgs[i].naturalWidth){st=i;break}}
+  else if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
   const ga=g.globalAlpha;
   for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
   g.globalAlpha=ga;
@@ -2118,7 +2121,7 @@ const HCA=[66.7,67.9,69.8,71.3,71.2,68.8,64.9,60.9,57.8,56.1,55.6,55.7,56.2,56.9
 let HC=HCA;
 let HRM=0;
 function useSet(k){if(ZS===ZSET[k])return;ZS=ZSET[k];({FW,FH,F,PY}=ZS);SLICE_MM=ZS.MM;HC=ZS.HC||HCA;HRM=Math.sqrt(HC.reduce((a,r)=>a+r*r,0)/HC.length);PSc=null;
-  imgs=IMGS[k]||(IMGS[k]=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src=ZS.src+i+".jpg?v="+ZS.v;return im}))}
+  imgs=IMGS[k]||(IMGS[k]=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src=ZS.src+i+(ZS.ext||".jpg")+"?v="+ZS.v;return im}))}
 function hR(th,q){let f=((th/(2*Math.PI))%1+1)%1*HC.length;const i=Math.floor(f)%HC.length,j=(i+1)%HC.length;f-=Math.floor(f);const rc=HC[i]+(HC[j]-HC[i])*f;
   const A=HRM*1.04,B=HRM*.93,re=A*B/Math.hypot(B*Math.cos(th),A*Math.sin(th));return rc+(re-rc)*q}
 function drawGluten(tt,z,aS,aB){
@@ -2160,7 +2163,8 @@ function bubble(x,y,rf,m,aS){const N=120,P=[];let R=0;
   if(aS>0)for(let i=4;i>=1;i--){shape(1+i*.035,R*.03*i,R*.05*i);g.fillStyle="rgba(70,40,12,"+(.045*aS*m)+")";g.fill()}
   shape(1,0,0);g.clip();
   const core=g.createLinearGradient(0,y-R,0,y+R);
-  core.addColorStop(0,rgb([118,80,32],[112,70,26],1));core.addColorStop(.3,rgb([124,85,34],[160,112,52],1));core.addColorStop(.7,rgb([133,95,40],[196,150,86],1));core.addColorStop(1,rgb([142,108,52],[226,188,128],1));
+  const B0=ZS.bc||[[118,80,32],[124,85,34],[133,95,40],[142,108,52]];
+  core.addColorStop(0,rgb(B0[0],[112,70,26],1));core.addColorStop(.3,rgb(B0[1],[160,112,52],1));core.addColorStop(.7,rgb(B0[2],[196,150,86],1));core.addColorStop(1,rgb(B0[3],[226,188,128],1));
   g.fillStyle=core;g.fillRect(x-R*2,y-R*2,R*4,R*4);
   /* volume: luce che sale dal fondo, ombra del labbro superiore */
   const fl=g.createRadialGradient(x+R*.08,y+R*.62,0,x+R*.08,y+R*.62,R*.95);fl.addColorStop(0,"rgba(255,236,196,"+.5*m+")");fl.addColorStop(1,"rgba(255,236,196,0)");g.fillStyle=fl;g.fillRect(x-R*2,y-R*2,R*4,R*4);
