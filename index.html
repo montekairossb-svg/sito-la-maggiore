@@ -2070,7 +2070,7 @@ const $=id=>document.getElementById(id);
 const cv=$("zfc"),g=cv.getContext("2d"),cap=$("zfCap"),intro=$("zfIntro"),sc=$("zfScale"),mag=$("zfMag"),btn=$("zfPlay"),bar=$("zfBar"),fill=bar.querySelector(".fill"),tm=$("zfTime");
 /* due serie di foto: "a" = fetta ripulita con ingrandimenti ricostruiti (prove A e B), "c" = scatti macro veri di Nick (prova C, #viaggio3) */
 const ZSET={a:{FW:5472,FH:3072,F:[2520,1895],MM:220,src:"img/fz",v:4,PY:[[0,0,5472,3072],[805,930,3420,1920],[1660,1410,1710,960],[2088,1650,854,480]]},
- c:{FW:5568,FH:3132,F:[3102,2178],MM:440,src:"img/fc",ext:".webp",v:3,cov:1,bc:[[84,48,9],[60,29,3],[50,22,2],[88,50,6]],PY:[[0,0,5568,3132],[1262,683,3103,2050],[1954,1027,2225,1478],[2033,1261,1703,1131],[2133,1381,1351,898],[2666,1797,847,562],[2618,1906,680,451],[2882,2038,380,239],[2947,2075,256,159],[3038,2116,141,95]],
+ c:{FW:5568,FH:3132,F:[3102,2178],MM:440,src:"img/fc",ext:".webp",v:5,cov:1,bc:[[84,48,9],[60,29,3],[50,22,2],[88,50,6]],PY:[[0,0,5568,3132],[926,183,3877,2566],[1262,683,3103,2050],[1954,1027,2225,1478],[2033,1261,1703,1131],[2133,1381,1351,898],[2666,1797,847,562],[2618,1906,680,451],[2882,2038,380,239],[2947,2075,256,159],[3038,2116,141,95]],
   HC:[31.3,31.0,30.7,30.3,29.8,29.3,28.2,27.1,26.9,26.7,26.6,26.7,26.9,27.0,26.8,26.6,26.2,25.7,25.3,24.8,24.4,24.3,24.1,23.9,25.3,26.6,28.1,29.7,31.6,33.9,36.4,36.7,36.6,36.1,35.4,34.4,33.2,31.8,30.9,30.3,30.0,29.7,29.2,28.6,27.9,27.1,26.3,25.5,24.8,24.3,24.1,24.0,24.1,24.2,24.4,24.7,25.0,25.6,26.4,27.5,29.0,30.3,31.6,32.6,33.2,33.2,32.7,31.9,30.7,29.0,27.1,25.0,23.1,21.2,22.4,23.7,25.3,27.2,29.3,31.5,33.4,32.3,31.5,30.7,30.1,29.5,29.1,29.2,29.3,29.3,29.4,29.5,29.7,29.9,30.1,30.7]}};
 let ZS=null,FW,FH,F,SLICE_MM,PY;const PXMM=.2646,T=30,IMGS={};
 const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
@@ -2091,12 +2091,17 @@ function size(){hh=document.querySelector("header.site")?.offsetHeight||64;docum
 /* ---- foto a strati ---- */
 /* zoom costante che, poco prima del passaggio, rallenta fino alla stessa velocità dell'animazione: l'alveolo arriva al centro con il raggio della bolla */
 let PSc=null;
-function photoScale(tt){const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
+/* serie c: velocità che cala con continuità (veloce sulla fetta, lenta dentro l'alveolo) fino a quella dell'animazione */
+function photoScaleC(tt){const key="c"+W+"x"+H;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],sEnd=.27*Math.min(W,H)/HRM,p=.35,dL=Math.log(sEnd/sF);
+    PSc={k:key,sF,t1,p,c:(dL-RATE*t1)}}
+  const {sF,t1,p,c}=PSc;if(tt<=t1){const x=tt/t1;return Math.exp(Math.log(sF)+RATE*tt+c*(1-Math.pow(1-x,p+1)))}
+  return Math.exp(Math.log(sF)+RATE*t1+c+RATE*(tt-t1))}
+function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
     const a=(Math.log(sEnd/sF)-RATE*.75)/(t1-.75);PSc={k:key,sF,t1,a,L1:Math.log(sF)+a*(t1-1.5)}}
   const {sF,t1,a}=PSc;if(tt<=t1-1.5)return sF*Math.exp(a*tt);
   if(tt<=t1){const x=(tt-(t1-1.5))/1.5,I=1.5*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2));return Math.exp(PSc.L1+I)}
   const L1b=PSc.L1+1.5*(a+(RATE-a)*.5);return Math.exp(L1b+RATE*(tt-t1))}
-function drawPhoto(s){
+function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
   const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
   const cx=FW/2+(F[0]-FW/2)*k,cy=FH/2+(F[1]-FH/2)*k;
   if(zc<1.2){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
@@ -2108,7 +2113,7 @@ function drawPhoto(s){
   const ga=g.globalAlpha;
   for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
   g.globalAlpha=ga;
-  if(zc<1.2&&imgs[0].complete&&imgs[0].naturalWidth){const y0=H/2+(0-cy)*s,y1=H/2+(FH-cy)*s,e=Math.min(90,(y1-y0)*.25),fa=cl((1.2-zc)/.15);
+  if(!ZS.cov&&zc<1.2&&imgs[0].complete&&imgs[0].naturalWidth){const y0=H/2+(0-cy)*s,y1=H/2+(FH-cy)*s,e=Math.min(90,(y1-y0)*.25),fa=cl((1.2-zc)/.15);
     if(y0>0){const x0=W/2+(0-cx)*s;g.drawImage(imgs[0],0,0,imgs[0].naturalWidth,6,x0,0,FW*s,y0+1);const q=g.createLinearGradient(0,0,0,y0);q.addColorStop(0,"rgba(28,16,9,"+fa*.9+")");q.addColorStop(1,"rgba(28,16,9,0)");g.fillStyle=q;g.fillRect(0,0,W,y0)}
     if(y1<H){const q=g.createLinearGradient(0,y1-e,0,y1);q.addColorStop(0,"rgba(28,16,9,0)");q.addColorStop(1,"rgba(28,16,9,"+fa+")");g.fillStyle=q;g.fillRect(0,y1-e,W,e+1)}}
   return SLICE_MM/(FW*s)}
