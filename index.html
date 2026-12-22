@@ -2070,7 +2070,7 @@ const $=id=>document.getElementById(id);
 const cv=$("zfc"),g=cv.getContext("2d"),cap=$("zfCap"),intro=$("zfIntro"),sc=$("zfScale"),mag=$("zfMag"),btn=$("zfPlay"),bar=$("zfBar"),fill=bar.querySelector(".fill"),tm=$("zfTime");
 /* due serie di foto: "a" = fetta ripulita con ingrandimenti ricostruiti (prove A e B), "c" = scatti macro veri di Nick (prova C, #viaggio3) */
 const ZSET={a:{FW:5472,FH:3072,F:[2520,1895],MM:220,src:"img/fz",v:4,PY:[[0,0,5472,3072],[805,930,3420,1920],[1660,1410,1710,960],[2088,1650,854,480]]},
- c:{FW:5568,FH:3132,F:[3103,2182],C0:[3083,1628],SB:[1559,398,3047,2460],hf:.36,MM:440,src:"img/fc",srcM:"img/m/fc",ext:".webp",v:8,cov:1,bc:[[84,48,9],[60,29,3],[50,22,2],[88,50,6]],PY:[[0,0,5568,3132],[1262,683,3103,2050],[1954,1027,2225,1478],[2133,1381,1351,898],[2666,1797,847,562],[2826,1972,545,363],[2928,2052,340,219],[3045,2112,128,110]],
+ c:{FW:5568,FH:3132,F:[3103,2182],C0:[3083,1628],SB:[1559,398,3047,2460],hf:.36,MM:440,src:"img/fc",srcM:"img/m/fc",ext:".webp",v:9,cov:1,wood:"img/fc-wood.jpg",woodR:[-1417,-2872,9000,9000],d3:{T0:8.6,lv:6},bc:[[84,48,9],[60,29,3],[50,22,2],[88,50,6]],PY:[[0,0,5568,3132],[1262,683,3103,2050],[1954,1027,2225,1478],[2133,1381,1351,898],[2666,1797,847,562],[2826,1972,545,363],[2928,2052,340,219],[3045,2112,128,110]],
   HC:[21.0,20.6,20.3,20.1,20.2,20.6,21.1,21.5,22.0,22.5,23.0,23.5,24.0,24.6,25.5,26.3,26.9,27.5,27.9,28.2,28.1,27.6,27.3,27.4,29.0,30.8,32.7,34.1,35.3,36.4,37.0,35.8,34.3,32.8,31.6,30.5,29.2,27.7,26.2,24.8,23.3,22.0,21.0,20.2,19.7,19.3,19.1,18.9,18.8,18.7,18.7,18.8,18.9,19.1,19.4,19.7,20.3,21.2,22.3,23.7,25.4,27.0,28.5,29.6,30.4,30.8,30.7,30.0,29.2,28.2,27.0,28.5,30.2,31.8,33.4,35.0,36.6,38.3,37.2,36.0,34.5,33.2,31.9,30.7,29.3,27.8,26.5,25.5,24.6,23.8,23.2,22.9,22.7,22.4,22.0,21.5]}};
 let ZS=null,FW,FH,F,SLICE_MM,PY;const PXMM=.2646,T=30,IMGS={};
 const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
@@ -2093,11 +2093,20 @@ function size(){hh=document.querySelector("header.site")?.offsetHeight||64;docum
 let PSc=null;
 /* serie c: velocità che cala con continuità (veloce sulla fetta, lenta dentro l'alveolo) fino a quella dell'animazione */
 /* serie c: zoom a velocità costante, che rallenta dolcemente solo negli ultimi istanti fino al passo dell'animazione */
-function photoScaleC(tt){const key="c"+W+"x"+H;if(!PSc||PSc.k!==key){const sF=ZS.SB?Math.min(W/ZS.SB[2],H/ZS.SB[3])*.86:Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],sEnd=(ZS.hf||.27)*Math.min(W,H)/HRM,D=3,dL=Math.log(sEnd/sF),a=(dL-D*RATE/2)/(t1-D/2);
-    PSc={k:key,sF,sEnd,t1,D,a,L1:Math.log(sF)+a*(t1-D)}}
-  const {sF,t1,D,a,L1}=PSc;if(tt<=t1-D)return sF*Math.exp(a*tt);
-  if(tt<=t1){const x=(tt-(t1-D))/D;return Math.exp(L1+D*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2)))}
+/* serie c: zoom a velocità costante; con il 3D lo zoom 2D arriva all'alveolo a d3.T0 e poi il volo continua in 3D */
+function s3C(){const r=PY[ZS.d3.lv],m=.9,hx=Math.min(F[0]-r[0],r[0]+r[2]-F[0]),hy=Math.min(F[1]-r[1],r[1]+r[3]-F[1]);return Math.max(W/(2*m*hx),H/(2*m*hy))}
+function photoScaleC(tt){const key="c"+W+"x"+H+(D3OK()?"3":"");if(!PSc||PSc.k!==key){const sF=ZS.SB?Math.min(W/ZS.SB[2],H/ZS.SB[3])*.86:Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0];let sEnd,D,a,T0;
+    if(D3OK()){T0=ZS.d3.T0;sEnd=s3C();a=Math.log(sEnd/sF)/T0;D=t1-T0}else{sEnd=(ZS.hf||.27)*Math.min(W,H)/HRM;D=3;a=(Math.log(sEnd/sF)-D*RATE/2)/(t1-D/2);T0=t1-D}
+    PSc={k:key,sF,sEnd,t1,D,a,T0,L1:Math.log(sF)+a*T0}}
+  const {sF,t1,D,a,T0,L1}=PSc;if(tt<=T0)return sF*Math.exp(a*tt);
+  if(tt<=t1){const x=(tt-T0)/D;return Math.exp(L1+D*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2)))}
   return Math.exp(L1+D*(a+(RATE-a)*.5)+RATE*(tt-t1))}
+/* volo 3D: caricato solo per la prova C */
+const V3={st:0,api:null};function D3OK(){return !!(ZS&&ZS.d3&&location.hash!=="#viaggio3-2d"&&window.WebGLRenderingContext&&V3.st!==3)}
+
+function load3D(){if(V3.st||!D3OK())return;V3.st=1;const lv=ZS.d3.lv,img=imgs[lv];
+  const go=()=>import("./js/viaggio3d.js?v=1").then(m=>m.create({img,rect:PY[lv],F,R:HRM,depth:"img/fc-depth.png",wall:"img/fc-wall.jpg",wallN:"img/fc-wall-n.jpg"})).then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3});
+  if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
     const a=(Math.log(sEnd/sF)-RATE*.75)/(t1-.75);PSc={k:key,sF,t1,a,L1:Math.log(sF)+a*(t1-1.5)}}
   const {sF,t1,a}=PSc;if(tt<=t1-1.5)return sF*Math.exp(a*tt);
@@ -2105,11 +2114,12 @@ function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if
   const L1b=PSc.L1+1.5*(a+(RATE-a)*.5);return Math.exp(L1b+RATE*(tt-t1))}
 /* serie c: la camera passa per il centro di ogni scatto, così lo scatto nitido copre sempre lo schermo, e finisce sull'alveolo */
 /* serie c: la camera punta dritta all'alveolo e ci entra: l'alveolo scivola con continuità verso il centro dello schermo, una sola direzione */
-function pathC(s){const C0=ZS.C0||[FW/2,FH/2];photoScale(0);const u=cl(Math.log(s/PSc.sF)/Math.log(PSc.sEnd/PSc.sF));const k=PSc.sF/s*(1-u);return [F[0]+(C0[0]-F[0])*k,F[1]+(C0[1]-F[1])*k]}
+let WOOD=null;function pathC(s){const C0=ZS.C0||[FW/2,FH/2];photoScale(0);const u=cl(Math.log(s/PSc.sF)/Math.log(PSc.sEnd/PSc.sF));const k=PSc.sF/s*(1-u);return [F[0]+(C0[0]-F[0])*k,F[1]+(C0[1]-F[1])*k]}
 function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  if(ZS.cov&&D3OK()){load3D();if(V3.st===2&&t>=ZS.d3.T0){const P=PSc;const c=V3.api.render(W,H,dpr,t-P.T0,{s:P.sEnd,cx:F[0],cy:F[1],a:P.a,dur:P.t1-P.T0});g.drawImage(c,0,0,W,H);return SLICE_MM/(FW*s)}}
   const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
   let cx,cy;if(ZS.cov){[cx,cy]=pathC(s)}else{const C0=ZS.C0||[FW/2,FH/2];cx=C0[0]+(F[0]-C0[0])*k;cy=C0[1]+(F[1]-C0[1])*k}
-  if(zc<1.2){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
+  if(zc<1.2&&!(ZS.wood&&D3OK())){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
   const cv_=r=>Math.min((cx-r[0])*s/(W/2),(r[0]+r[2]-cx)*s/(W/2),(cy-r[1])*s/(H/2),(r[1]+r[3]-cy)*s/(H/2));
   /* serie c: livelli con bordi sfumati (webp con trasparenza), entrano quando coprono buona parte dello schermo; sotto resta sempre l'ultimo livello che copre tutto */
   /* serie c: ogni scatto entra quando quello sotto arriva alla sua definizione piena (1 pixel immagine = 1 pixel schermo), così la nitidezza resta sempre al massimo */
@@ -2118,7 +2128,8 @@ function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high
   let st=0;if(ZS.cov){for(let i=PY.length-1;i>0;i--)if(cv_(PY[i])>=1.15&&al[i]>=1&&imgs[i].complete&&imgs[i].naturalWidth){st=i;break}}
   else if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
   const ga=g.globalAlpha;
-  for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
+  if(ZS.wood&&st===0&&D3OK()){if(!WOOD){WOOD=new Image();WOOD.src=ZS.wood}if(WOOD.complete&&WOOD.naturalWidth){const [x,y,w,h]=ZS.woodR;g.drawImage(WOOD,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}}
+  for(let i=st;i<PY.length;i++){if(ZS.d3&&D3OK()&&i>ZS.d3.lv)break;if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
   g.globalAlpha=ga;
   if(!ZS.cov&&zc<1.2&&imgs[0].complete&&imgs[0].naturalWidth){const y0=H/2+(0-cy)*s,y1=H/2+(FH-cy)*s,e=Math.min(90,(y1-y0)*.25),fa=cl((1.2-zc)/.15);
     if(y0>0){const x0=W/2+(0-cx)*s;g.drawImage(imgs[0],0,0,imgs[0].naturalWidth,6,x0,0,FW*s,y0+1);const q=g.createLinearGradient(0,0,0,y0);q.addColorStop(0,"rgba(28,16,9,"+fa*.9+")");q.addColorStop(1,"rgba(28,16,9,0)");g.fillStyle=q;g.fillRect(0,0,W,y0)}
@@ -2270,7 +2281,7 @@ function loop(now){if(!vis)return;const s=now/1000,dt=Math.min(.05,last?s-last:0
   if(playing){t+=dt/2;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);requestAnimationFrame(loop)}
 function check(){const on=!sec.closest("[data-view]").hidden;
   if(on&&!$("zfBuy").innerHTML&&window.__bridge)$("zfBuy").innerHTML=__bridge("altamura-dop","Il pane di questo viaggio: mollica gialla e alveoli irregolari.");
-  if(on){const k=location.hash==="#viaggio3"?"c":"a";if(ZS!==ZSET[k]){useSet(k);t=0;cur=-1;BUB=[];DOTS=[];HP=[]}}
+  if(on){const k=location.hash==="#viaggio3"||location.hash==="#viaggio3-2d"?"c":"a";if(ZS!==ZSET[k]){useSet(k);t=0;cur=-1;BUB=[];DOTS=[];HP=[]}}
   if(on&&!vis){setTimeout(()=>{scrollTo(0,sec.getBoundingClientRect().top+scrollY-hh);size()},80);vis=true;size();last=0;t=0;cur=-1;BUB=[];DOTS=[];HP=[];setPlay(true);requestAnimationFrame(loop)}else if(!on){vis=false;playing=false}}
 addEventListener("resize",()=>{if(vis)size()});addEventListener("hashchange",()=>setTimeout(check,0));setTimeout(check,0);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlay(false)});
@@ -2278,7 +2289,7 @@ window.__zf={seek:s=>{t=s},play:setPlay};
 })();
 
 /* ---------- routing ---------- */
-const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"],viaggio2:["zoomfoto"],viaggio3:["zoomfoto"]};
+const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"],viaggio2:["zoomfoto"],viaggio3:["zoomfoto"],"viaggio3-2d":["zoomfoto"]};
 function route(){
   let h=location.hash.slice(1),jump=null;document.documentElement.dataset.zv=h==="viaggio2"?"b":"a";if(alias[h]){jump=alias[h][1];h=alias[h][0]}
   const v=views.includes(h)?h:"home";
