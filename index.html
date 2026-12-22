@@ -2093,21 +2093,23 @@ function size(){hh=document.querySelector("header.site")?.offsetHeight||64;docum
 let PSc=null;
 /* serie c: velocità che cala con continuità (veloce sulla fetta, lenta dentro l'alveolo) fino a quella dell'animazione */
 /* serie c: zoom a velocità costante, che rallenta dolcemente solo negli ultimi istanti fino al passo dell'animazione */
-/* serie c: zoom a velocità costante; con il 3D lo zoom 2D arriva all'alveolo a d3.T0 e poi il volo continua in 3D */
+/* serie c: zoom a velocità costante; con il 3D, da T3 (quando lo scatto 105 mm copre lo schermo) la stessa inquadratura prende rilievo */
 function s3C(){const r=PY[ZS.d3.lv],m=.9,hx=Math.min(F[0]-r[0],r[0]+r[2]-F[0]),hy=Math.min(F[1]-r[1],r[1]+r[3]-F[1]);return Math.max(W/(2*m*hx),H/(2*m*hy))}
-function photoScaleC(tt){const key="c"+W+"x"+H+(D3OK()?"3":"");if(!PSc||PSc.k!==key){const sF=ZS.SB?Math.min(W/ZS.SB[2],H/ZS.SB[3])*.86:Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0];let sEnd,D,a,T0;
-    if(D3OK()){T0=ZS.d3.T0;sEnd=s3C();a=Math.log(sEnd/sF)/T0;D=t1-T0}else{sEnd=(ZS.hf||.27)*Math.min(W,H)/HRM;D=3;a=(Math.log(sEnd/sF)-D*RATE/2)/(t1-D/2);T0=t1-D}
-    PSc={k:key,sF,sEnd,t1,D,a,T0,L1:Math.log(sF)+a*T0}}
-  const {sF,t1,D,a,T0,L1}=PSc;if(tt<=T0)return sF*Math.exp(a*tt);
+function photoScaleC(tt){const key="c"+W+"x"+H;if(!PSc||PSc.k!==key){const sF=ZS.SB?Math.min(W/ZS.SB[2],H/ZS.SB[3])*.86:Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],E=1.2,D=3,T0=t1-D;
+    /* partenza dolce (accelera nei primi E istanti), poi zoom a velocità costante, infine rallenta fino al passo dell'animazione */
+    const sEnd=(ZS.hf||.27)*Math.min(W,H)/HRM,a=(Math.log(sEnd/sF)-D*RATE/2)/(T0-E/2+D/2);
+    PSc={k:key,sF,sEnd,t1,D,a,T0,E,L1:Math.log(sF)+a*(T0-E/2)};
+    if(ZS.d3){const s3=s3C();let lo=0,hi=t1;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(photoScaleC(m)<s3)lo=m;else hi=m}PSc.T3=hi}}
+  const {sF,t1,D,a,T0,E,L1}=PSc;if(tt<=T0)return sF*Math.exp(a*(tt<E?tt*tt/(2*E):tt-E/2));
   if(tt<=t1){const x=(tt-T0)/D;return Math.exp(L1+D*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2)))}
   return Math.exp(L1+D*(a+(RATE-a)*.5)+RATE*(tt-t1))}
 /* volo 3D: caricato solo per la prova C */
 const V3={st:0,api:null};function D3OK(){return !!(ZS&&ZS.d3&&location.hash!=="#viaggio3-2d"&&window.WebGLRenderingContext&&V3.st!==3)}
 
-function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv,img=imgs[lv];
+function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=3")).then(m=>m.create({img,rect:PY[lv],F,R:HRM,FW,FH,depth:"img/fc-depth.png",wall:"img/fc-wall.jpg",wallN:"img/fc-wall-n.jpg",
-    intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,shadow:"img/fc-shadow.png",crust:"img/fc-crust.jpg",outline:"img/fc-outline.json",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift}}))
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=4")).then(m=>m.create({F,FW,FH,depth:"img/fc-depth.png",lv:PY.slice(lv).map((rect,i)=>({rect,img:imgs[lv+i]})),
+    intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,shadow:"img/fc-shadow.png",crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
     const a=(Math.log(sEnd/sF)-RATE*.75)/(t1-.75);PSc={k:key,sF,t1,a,L1:Math.log(sF)+a*(t1-1.5)}}
@@ -2118,7 +2120,7 @@ function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if
 /* serie c: la camera punta dritta all'alveolo e ci entra: l'alveolo scivola con continuità verso il centro dello schermo, una sola direzione */
 let WOOD=null;function pathC(s){const C0=ZS.C0||[FW/2,FH/2];photoScale(0);const u=cl(Math.log(s/PSc.sF)/Math.log(PSc.sEnd/PSc.sF));const k=PSc.sF/s*(1-u);return [F[0]+(C0[0]-F[0])*k,F[1]+(C0[1]-F[1])*k]}
 function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
-  if(ZS.cov&&D3OK()){load3D();if(V3.st===2&&t>=ZS.d3.T0){const P=PSc;const c=V3.api.render(W,H,dpr,t-P.T0,{s:P.sEnd,cx:F[0],cy:F[1],a:P.a,dur:P.t1-P.T0});g.drawImage(c,0,0,W,H);return SLICE_MM/(FW*s)}}
+  if(ZS.cov&&D3OK()){load3D();photoScale(0);const P=PSc;if(V3.st===2&&t>=P.T3){const [qx,qy]=pathC(s),c=V3.api.render(W,H,dpr,cl((t-P.T3)/(P.t1+.8-P.T3)),{s,cx:qx,cy:qy});g.drawImage(c,0,0,W,H);return SLICE_MM/(FW*s)}}
   const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
   let cx,cy;if(ZS.cov){[cx,cy]=pathC(s)}else{const C0=ZS.C0||[FW/2,FH/2];cx=C0[0]+(F[0]-C0[0])*k;cy=C0[1]+(F[1]-C0[1])*k}
   if(zc<1.2&&!(ZS.wood&&D3OK())){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
@@ -2133,7 +2135,7 @@ function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high
   /* apertura in 3D: la fetta sul tavolo vista di sbieco, la camera si porta in verticale e consegna l'inquadratura identica allo zoom */
   if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;if(t<.05||t>=TI)V3.io=true;if(V3.io&&t<TI){const c=V3.api.intro(W,H,dpr,t/TI,{s,cx,cy,al});g.drawImage(c,0,0,W,H);return SLICE_MM/(FW*s)}}
   if(ZS.wood&&st===0&&D3OK()){if(!WOOD){WOOD=new Image();WOOD.src=ZS.wood}if(WOOD.complete&&WOOD.naturalWidth){const [x,y,w,h]=ZS.woodR;g.drawImage(WOOD,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}}
-  for(let i=st;i<PY.length;i++){if(ZS.d3&&D3OK()&&i>ZS.d3.lv)break;if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
+  for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
   g.globalAlpha=ga;
   if(!ZS.cov&&zc<1.2&&imgs[0].complete&&imgs[0].naturalWidth){const y0=H/2+(0-cy)*s,y1=H/2+(FH-cy)*s,e=Math.min(90,(y1-y0)*.25),fa=cl((1.2-zc)/.15);
     if(y0>0){const x0=W/2+(0-cx)*s;g.drawImage(imgs[0],0,0,imgs[0].naturalWidth,6,x0,0,FW*s,y0+1);const q=g.createLinearGradient(0,0,0,y0);q.addColorStop(0,"rgba(28,16,9,"+fa*.9+")");q.addColorStop(1,"rgba(28,16,9,0)");g.fillStyle=q;g.fillRect(0,0,W,y0)}
@@ -2263,9 +2265,11 @@ function wgt(tt,s){const a=cl((tt-s[0])/XF),b=s[1]>=T?1:1-cl((tt-(s[1]-XF))/XF);
 function frame(dt){
   g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle="#1c1009";g.fillRect(0,0,W,H);
   let lm=null;const add=(w,mm)=>{if(w<=0)return;const v=Math.log(mm);lm=lm===null?v:lerp(lm,v,w)};
-  const order=[["photo",tt=>drawPhoto(photoScale(tt))],["glu",tt=>drawGluten(tt,Math.exp((tt-SEG.glu[0])*RATE),cl((tt-SEG.glu[0]-.45)/1.3),cl((tt-SEG.glu[0])/.6))],["mic",tt=>drawMicro(tt,Math.exp((tt-SEG.mic[0])*RATE))],["mol",tt=>drawMolec(tt,Math.exp((tt-SEG.mol[0])*RATE),dt)]];
+  const order=[["photo",tt=>drawPhoto(photoScale(tt))],["glu",tt=>{const q=tt-SEG.glu[0],m3=ZS.d3&&D3OK();return drawGluten(tt,Math.exp(q*RATE),m3?cl((q-.55)/.6):cl((q-.45)/1.3),m3?cl((q-.5)/.55):cl(q/.6))}],["mic",tt=>drawMicro(tt,Math.exp((tt-SEG.mic[0])*RATE))],["mol",tt=>drawMolec(tt,Math.exp((tt-SEG.mol[0])*RATE),dt)]];
   if(t>=SEG.mic[0]-.5&&t<=SEG.mic[1]+.2)stepMic(playing?dt:0);
   order.forEach(([k,fn])=>{const s=SEG[k];if(t<s[0]||t>s[1])return;const w=k==="photo"?1:k==="glu"?cl((t-s[0])/.6):cl((t-s[0])/XF);if(w<=0)return;g.globalAlpha=k==="glu"?1:w;const mm=fn(t);g.globalAlpha=1;add(k==="glu"?ss(cl((t-s[0])/4)):w,mm)});
+  /* serie c in 3D: passaggio "al microscopio": la scena va fuori fuoco e torna a fuoco già sull'animazione */
+  {const b=ZS.d3&&D3OK()?7*Math.exp(-Math.pow((t-(SEG.glu[0]+.85))/.42,2)):0,f=b>.15?"blur("+b.toFixed(2)+"px)":"";if(cv.style.filter!==f)cv.style.filter=f}
   const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.78);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.32)");g.fillStyle=v;g.fillRect(0,0,W,H);
   if(lm!==null){const mm=Math.exp(lm);sc.querySelector("span").textContent=fmt(72*mm);mag.textContent=fmtM(PXMM/mm)}
   const io=1-cl((t-1.7)/.8);intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
