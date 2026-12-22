@@ -73,7 +73,7 @@ export async function create(o) {
   /* linea d'appoggio: i punti più bassi a sinistra e a destra (la base della pagnotta) */
   const lowL = outl.filter(([x]) => x < xl + (xr - xl) * .3).reduce((m, p) => p[1] > m[1] ? p : m, [0, -1e9]);
   const lowR = outl.filter(([x]) => x > xr - (xr - xl) * .3).reduce((m, p) => p[1] > m[1] ? p : m, [0, -1e9]);
-  const roll = Math.atan2(-(lowR[1] - lowL[1]), lowR[0] - lowL[0]), bx = (lowL[0] + lowR[0]) / 2, by = (lowL[1] + lowR[1]) / 2;
+  const roll = 0, bx = (lowL[0] + lowR[0]) / 2, by = yb; /* il pane poggia sul suo punto più basso: nessuna parte entra nel piano */
   const ground = new THREE.Group(); ground.position.set(bx, -by - 2, 0); ground.rotation.z = roll; iscene.add(ground);
   /* tavolo: piano orizzontale sotto il pane, venatura nitida ovunque */
   const wtS = mk(wS), wtB = mk(wB), wmat = new THREE.MeshBasicMaterial({ map: wtS, transparent: true });
@@ -96,13 +96,12 @@ diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoo
     bg.position.set(ox0 - bx, bh / 2 - 6000, TF - TD - 3000); bg.name = "bg"; ground.add(bg); iscene.background = new THREE.Color(0x1e120a) }
   /* ombra del pane sul tavolo: morbida intorno alla base, più scura dove tocca */
   { const c = document.createElement("canvas"); c.width = 512; c.height = 256; const q = c.getContext("2d");
-    const g1 = q.createRadialGradient(256, 128, 10, 256, 128, 250); g1.addColorStop(0, "rgba(0,0,0,.62)"); g1.addColorStop(.55, "rgba(0,0,0,.35)"); g1.addColorStop(1, "rgba(0,0,0,0)");
+    const g1 = q.createRadialGradient(256, 128, 10, 256, 128, 250); g1.addColorStop(0, "rgba(0,0,0,.55)"); g1.addColorStop(.5, "rgba(0,0,0,.28)"); g1.addColorStop(1, "rgba(0,0,0,0)");
     q.setTransform(1, 0, 0, .5, 0, 64); q.fillStyle = g1; q.fillRect(0, 0, 512, 512);
     const st_ = new THREE.CanvasTexture(c), sw = (xr - xl) * 1.45, sd = TH * 2.6;
     const sp = new THREE.Mesh(new THREE.PlaneGeometry(sw, sd), new THREE.MeshBasicMaterial({ map: st_, transparent: true, depthWrite: false, color: 0x000000 }));
-    sp.material.alphaMap = st_; sp.rotation.x = -Math.PI / 2; sp.position.set(ox0 - bx, 1, -sd * .32); ground.add(sp);
-    const ct = new THREE.Mesh(new THREE.PlaneGeometry(xr - xl, 26), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .55, depthWrite: false }));
-    ct.rotation.x = -Math.PI / 2; ct.position.set((xl + xr) / 2 - bx, 1.5, 8); ground.add(ct) }
+    sp.material.alphaMap = st_; sp.rotation.x = -Math.PI / 2; sp.position.set(ox0 - bx, 1, -sd * .12); ground.add(sp);
+  }
   /* il mezzo pane: faccia tagliata = foto; dietro, il volume della pagnotta che si chiude a cupola, rivestito di crosta */
   const shape = new THREE.Shape(outl.map(([x, y]) => new THREE.Vector2(x, -y)));
   const topG = new THREE.ShapeGeometry(shape);
