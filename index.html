@@ -2107,7 +2107,10 @@ function photoScaleC(tt){const key="c"+W+"x"+H;if(!PSc||PSc.k!==key){const sF=ZS
   if(tt<=t1){const x=(tt-T0)/D;return Math.exp(L1+D*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2)))}
   return Math.exp(L1+D*(a+(RATE-a)*.5)+RATE*(tt-t1))}
 /* volo 3D: caricato solo per la prova C */
-const V3={st:0,api:null};function D3OK(){return !!(ZS&&ZS.d3&&location.hash!=="#viaggio3-2d"&&window.WebGLRenderingContext&&V3.st!==3)}
+const V3={st:0,api:null};
+/* il canvas WebGL si mostra direttamente sotto quello 2D (niente copia a ogni fotogramma); si copia solo quando sopra si disegna l'animazione */
+function show3D(c){if(t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block";cv.parentNode.insertBefore(c,cv)}
+  g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();V3.shown=c}else g.drawImage(c,0,0,W,H)}function D3OK(){return !!(ZS&&ZS.d3&&location.hash!=="#viaggio3-2d"&&window.WebGLRenderingContext&&V3.st!==3)}
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
@@ -2123,7 +2126,7 @@ function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if
 /* serie c: la camera punta dritta all'alveolo e ci entra: l'alveolo scivola con continuità verso il centro dello schermo, una sola direzione */
 let WOOD=null;function pathC(s){const C0=ZS.C0||[FW/2,FH/2];photoScale(0);const u=cl(Math.log(s/PSc.sF)/Math.log(PSc.sEnd/PSc.sF));const k=PSc.sF/s*(1-u);return [F[0]+(C0[0]-F[0])*k,F[1]+(C0[1]-F[1])*k]}
 function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
-  if(ZS.cov&&D3OK()){load3D();photoScale(0);const P=PSc;if(V3.st===2&&t>=P.T3){const [qx,qy]=pathC(s),c=V3.api.render(W,H,dpr,P.t1>P.T3+.01?cl((t-P.T3)/(P.t1-P.T3)):1,{s,cx:qx,cy:qy});g.drawImage(c,0,0,W,H);return SLICE_MM/(FW*s)}}
+  if(ZS.cov&&D3OK()){load3D();photoScale(0);const P=PSc;if(V3.st===2&&t>=P.T3){const [qx,qy]=pathC(s),c=V3.api.render(W,H,dpr,P.t1>P.T3+.01?cl((t-P.T3)/(P.t1-P.T3)):1,{s,cx:qx,cy:qy});show3D(c);return SLICE_MM/(FW*s)}}
   const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
   let cx,cy;if(ZS.cov){[cx,cy]=pathC(s)}else{const C0=ZS.C0||[FW/2,FH/2];cx=C0[0]+(F[0]-C0[0])*k;cy=C0[1]+(F[1]-C0[1])*k}
   if(zc<1.2&&!(ZS.wood&&D3OK())){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
@@ -2136,7 +2139,7 @@ function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high
   else if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
   const ga=g.globalAlpha;
   /* apertura e zoom in un.unica scena WebGL: mezzo pane in piedi sul tavolo, camera sempre dritta */
-  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al});g.drawImage(c,0,0,W,H);return SLICE_MM/(FW*s)}}
+  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al});show3D(c);return SLICE_MM/(FW*s)}}
   if(ZS.wood&&st===0&&D3OK()){if(!WOOD){WOOD=new Image();WOOD.src=ZS.wood}if(WOOD.complete&&WOOD.naturalWidth){const [x,y,w,h]=ZS.woodR;g.drawImage(WOOD,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}}
   for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
   g.globalAlpha=ga;
@@ -2271,13 +2274,14 @@ function fmt(mm){return mm>=10?(mm/10).toFixed(mm>=100?0:1).replace(".",",")+" c
 function fmtM(m){if(m<10)return "× "+m.toFixed(1).replace(".",",");if(m<1e6)return "× "+Math.round(m).toLocaleString("it-IT");if(m<1e9)return "× "+(m/1e6).toFixed(1).replace(".",",")+" milioni";return "× "+(m/1e9).toFixed(1).replace(".",",")+" miliardi"}
 function wgt(tt,s){const a=cl((tt-s[0])/XF),b=s[1]>=T?1:1-cl((tt-(s[1]-XF))/XF);return Math.min(a===0&&s[0]===0?1:a,b)}
 function frame(dt){
-  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle="#1c1009";g.fillRect(0,0,W,H);
+  V3.shown=null;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle="#1c1009";g.fillRect(0,0,W,H);
   let lm=null;const add=(w,mm)=>{if(w<=0)return;const v=Math.log(mm);lm=lm===null?v:lerp(lm,v,w)};
   const order=[["photo",tt=>drawPhoto(photoScale(tt))],["glu",tt=>drawGluten(tt,Math.exp((tt-SEG.glu[0])*RATE),cl((tt-SEG.glu[0]-.45)/1.3),cl((tt-SEG.glu[0])/.6))],["mic",tt=>drawMicro(tt,Math.exp((tt-SEG.mic[0])*RATE))],["mol",tt=>drawMolec(tt,Math.exp((tt-SEG.mol[0])*RATE),dt)]];
   if(t>=SEG.mic[0]-.5&&t<=SEG.mic[1]+.2)stepMic(playing?dt:0);
   order.forEach(([k,fn])=>{const s=SEG[k];if(t<s[0]||t>s[1])return;const w=k==="photo"?1:k==="glu"?cl((t-s[0])/.6):cl((t-s[0])/XF);if(w<=0)return;g.globalAlpha=k==="glu"?1:w;const mm=fn(t);g.globalAlpha=1;add(k==="glu"?ss(cl((t-s[0])/4)):w,mm)});
   if(!ZS.cov){const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.78);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.32)");g.fillStyle=v;g.fillRect(0,0,W,H);}
   if(lm!==null){const mm=Math.exp(lm);sc.querySelector("span").textContent=fmt(72*mm);mag.textContent=fmtM(PXMM/mm)}
+  if(V3.cvs!==V3.shown){if(V3.cvs)V3.cvs.style.visibility="hidden";V3.cvs=V3.shown}if(V3.shown)V3.shown.style.visibility="visible";
   const io=1-($("zf").classList.contains("zside")?cl((t-.45)/.5):cl((t-1.7)/.8));intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
   const ca=cl((t-2.7)/.6);cap.style.opacity=ca;sc.style.opacity=ca;
   let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
