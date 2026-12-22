@@ -28,7 +28,7 @@ export async function create(o) {
     const px = u * (dc.width - 1), py = v * (dc.height - 1), x0 = Math.floor(px), y0 = Math.floor(py), x1 = Math.min(dc.width - 1, x0 + 1), y1 = Math.min(dc.height - 1, y0 + 1), fx_ = px - x0, fy_ = py - y0;
     const g = (x, y) => dd[(y * dc.width + x) * 4] / 255;
     return (g(x0, y0) * (1 - fx_) + g(x1, y0) * fx_) * (1 - fy_) + (g(x0, y1) * (1 - fx_) + g(x1, y1) * fx_) * fy_ };
-  const DZ = 46, layers = [];
+  const DZ = 28, layers = [];
   o.lv.forEach((L, i) => {
     const [x, y, w, h] = L.rect, NX = 260, NY = Math.round(NX * h / w);
     const geo = new THREE.PlaneGeometry(w, h, NX, NY), pos = geo.attributes.position, dep = new Float32Array(pos.count);
@@ -50,7 +50,7 @@ export async function create(o) {
     const k2 = W + "x" + H; if (key !== k2) { key = k2; ikey = ""; r.setPixelRatio(dpr); r.setSize(W, H, false) }
     cam.aspect = W / H; cam.updateProjectionMatrix();
     const kR = ss(x / .4) * (1 - ss((x - .7) / .3)); setRelief(kR); /* il rilievo cresce, poi all'arrivo torna piano: l'inquadratura finale coincide con quella dell'animazione */
-    const d = (H / st.s) / (2 * TAN), b = Math.sin(Math.PI * ss(x)), th = .30 * b * b, az = -Math.PI / 2 + .9 * (ss(x) - .5);
+    const d = (H / st.s) / (2 * TAN), b = Math.sin(Math.PI * ss(x)), th = .2 * b * b, az = -Math.PI / 2 + .9 * (ss(x) - .5);
     tgt.set(st.cx, -st.cy, -DZ * kR * depF * .55 * b);
     cam.position.set(tgt.x + d * Math.sin(th) * Math.cos(az), tgt.y + d * Math.sin(th) * Math.sin(az), d * Math.cos(th) + tgt.z * (1 - b));
     cam.up.set(0, 1, 0); cam.lookAt(tgt);
