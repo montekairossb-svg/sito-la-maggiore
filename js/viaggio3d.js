@@ -77,7 +77,7 @@ export async function create(o) {
   const ground = new THREE.Group(); ground.position.set(bx, -by - 2, 0); ground.rotation.z = roll; iscene.add(ground);
   /* tavolo: piano orizzontale sotto il pane, venatura nitida ovunque */
   const wtS = mk(wS), wtB = mk(wB), wmat = new THREE.MeshBasicMaterial({ map: wtS, transparent: true });
-  const U = { mapB: { value: wtB }, uFocus: { value: 1000 }, uBlurK: { value: 0 }, uEdge: { value: .93 } };
+  const U = { mapB: { value: wtB }, uFocus: { value: 1000 }, uBlurK: { value: 0 }, uEdge: { value: 1.6 } };
   wmat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vVD;").replace("#include <project_vertex>", "#include <project_vertex>\nvVD = -mvPosition.z;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vVD;uniform sampler2D mapB;uniform float uFocus,uBlurK,uEdge;")
@@ -85,12 +85,12 @@ export async function create(o) {
 vec3 cS_=texture2D(map,vMapUv).rgb, cB_=texture2D(mapB,vMapUv,b_*2.5).rgb;
 diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoothstep(uEdge-.05,uEdge,vMapUv.y);`) };
   const TW = 40000, TD = 16000, TF = 7000; /* larghezza, profondità, quanto viene verso la camera */
-  const wg = new THREE.PlaneGeometry(TW, TD); { const ua = wg.attributes.uv; for (let i = 0; i < ua.count; i++) ua.setX(i, ua.getX(i) * TW / 9000) }
+  const wg = new THREE.PlaneGeometry(TW, TD); { const ua = wg.attributes.uv; for (let i = 0; i < ua.count; i++) ua.setXY(i, ua.getX(i) * TW / 9000, ua.getY(i) * TD / 9000) }
   for (const t of [wtS, wtB]) { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.needsUpdate = true }
   const wood = new THREE.Mesh(wg, wmat); wood.rotation.x = -Math.PI / 2; wood.position.set(ox0 - bx, 0, TF - TD / 2); ground.add(wood);
   /* sfondo dietro il tavolo: parete calda in penombra (niente sfocature) */
   { const c = document.createElement("canvas"); c.width = 512; c.height = 256; const q = c.getContext("2d");
-    const gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#1e120a"); gr.addColorStop(.6, "#3e2614"); gr.addColorStop(1, "#4a2e17"); q.fillStyle = gr; q.fillRect(0, 0, 512, 256);
+    const gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#0d0805"); gr.addColorStop(.6, "#22150b"); gr.addColorStop(1, "#2e1d10"); q.fillStyle = gr; q.fillRect(0, 0, 512, 256);
     const bt = new THREE.CanvasTexture(c); bt.colorSpace = THREE.SRGBColorSpace;
     const bw = 60000, bh = 30000, bg = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: bt }));
     bg.position.set(ox0 - bx, bh / 2 - 6000, TF - TD - 3000); bg.name = "bg"; ground.add(bg); iscene.background = new THREE.Color(0x1e120a) }
@@ -125,7 +125,8 @@ diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoo
   const sun = new THREE.DirectionalLight(0xffe2b8, 1.9); sun.position.set(-1.2, 1.6, 2.2); iscene.add(sun);
   /* resa "teatro": niente tavolo di legno; il pane illuminato come da un faro su un palco scuro,
      con un piano nero appena accennato sotto (ombra e riflesso leggeri). Il buio sta solo attorno al pane. */
-  if (I.theatre) {
+  const LOOK = I.look || (I.theatre ? "teatro" : "legno"); let flour = null;
+  if (LOOK !== "legno") {
     wood.visible = false; iscene.getObjectByName("bg").visible = false; const K = 0x070403; iscene.background = new THREE.Color(K);
     const pool = (w, h, cx, cy, rx, ry, c0) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const q = c.getContext("2d");
       q.fillStyle = "#070403"; q.fillRect(0, 0, w, h); q.save(); q.translate(cx, cy); q.scale(1, ry / rx);
@@ -133,9 +134,80 @@ diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoo
       q.fillStyle = g_; q.fillRect(-rx, -rx, 2 * rx, 2 * rx); q.restore(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t };
     /* fondale: buio pieno, senza linee d'orizzonte */
     /* palco: piano scuro, semitrasparente per lasciar vedere un riflesso tenue del pane */
-    const FS = 60000, fl = new THREE.Mesh(new THREE.PlaneGeometry(FS, FS), new THREE.MeshBasicMaterial({ map: pool(2048, 2048, 1024, 1024, 176, 176, "rgba(62,37,18,1)"), transparent: true, opacity: .93, depthWrite: false }));
+    const FS = 60000, fl = new THREE.Mesh(new THREE.PlaneGeometry(FS, FS), new THREE.MeshBasicMaterial({ map: pool(2048, 2048, 1024, 1024, 176, 176, LOOK !== "teatro" ? "rgba(34,20,10,1)" : "rgba(62,37,18,1)"), transparent: true, opacity: LOOK !== "teatro" ? .84 : .93, depthWrite: false }));
     fl.rotation.x = -Math.PI / 2; fl.position.set(ox0 - bx, 0, -TH * .4); fl.renderOrder = -1; ground.add(fl);
     const rf = new THREE.Group(); rf.add(faceM.clone(), crustM.clone()); rf.scale.y = -1; rf.position.y = -2 * (by + 2); iscene.add(rf);
+  }
+  /* "scuro": controluce caldo dietro il pane, che ne disegna la sagoma nel buio */
+  if (LOOK === "scuro" || LOOK === "farina") {
+    let yt = 1e9; for (const [, y] of outl) yt = Math.min(yt, y);
+    const c = document.createElement("canvas"); c.width = 512; c.height = 512; const q = c.getContext("2d");
+    const g_ = q.createRadialGradient(256, 300, 0, 256, 300, 256); g_.addColorStop(0, "rgba(255,175,85,1)"); g_.addColorStop(.3, "rgba(230,130,50,.55)"); g_.addColorStop(.6, "rgba(160,80,25,.18)"); g_.addColorStop(1, "rgba(0,0,0,0)"); q.fillStyle = g_; q.fillRect(0, 0, 512, 512);
+    const t_ = new THREE.CanvasTexture(c); t_.colorSpace = THREE.SRGBColorSpace;
+    const hw = (xr - xl) * 1.9, hh = (yb - yt) * 2.1, hl = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ map: t_, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    hl.position.set((xl + xr) / 2, -(yt + yb) / 2 + (yb - yt) * .1, -TH - 400); iscene.add(hl);
+  }
+  /* "farina": un fascio di luce dall'alto a sinistra in cui galleggia polvere di semola, e un velo di farina sul palco */
+  if (LOOK === "farina") {
+    let yt = 1e9; for (const [, y] of outl) yt = Math.min(yt, y);
+    const Hh = yb - yt, cxL = ox0, cyL = -(yt + yb) / 2;
+    const A0 = new THREE.Vector3(xl - Hh * .9, -yt + Hh * 1.3, 1400), A1 = new THREE.Vector3(cxL, cyL, 0), AX = A1.clone().sub(A0).normalize();
+    /* polvere finissima: granelli irregolari di misure e profondità diverse, quasi invisibili fuori dal fascio e davanti alla mollica */
+    const N = 9000, pos = new Float32Array(N * 3), ph = new Float32Array(N * 4), R_ = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < N; i++) { let P_;
+      if (i < N * .7) { const u = R_(0, 1.1); P_ = A0.clone().lerp(A1, u); P_.x += R_(-1, 1) * Hh * .3 * (.5 + u); P_.y += R_(-1, 1) * Hh * .22 * (.5 + u); P_.z = A0.z * (1 - u) + R_(-700, 1400) }
+      else P_ = new THREE.Vector3(R_(xl - Hh, xr + Hh * .5), R_(-yb, -yt + Hh * .8), R_(-1200, 2400));
+      pos[i * 3] = P_.x; pos[i * 3 + 1] = P_.y; pos[i * 3 + 2] = P_.z;
+      ph[i * 4] = Math.random() * 6.283; ph[i * 4 + 1] = R_(.5, 1.5); ph[i * 4 + 2] = Math.pow(Math.random(), 5); ph[i * 4 + 3] = Math.random() }
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3)); pg.setAttribute("ph", new THREE.BufferAttribute(ph, 4));
+    const FU = { uT: { value: 0 }, uFade: { value: 1 }, uScale: { value: 400 }, uA0: { value: A0 }, uAX: { value: AX }, uW: { value: Hh * .42 }, uY0: { value: -yb }, uYH: { value: Hh * 1.9 },
+      uBox: { value: new THREE.Vector4(xl, -yb, xr, -yt) } };
+    const pm = new THREE.ShaderMaterial({ uniforms: FU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: `attribute vec4 ph;uniform float uT,uScale,uW,uY0,uYH;uniform vec3 uA0,uAX;uniform vec4 uBox;varying float vI;varying vec3 vR;
+float n1(float x){return sin(x)*.6+sin(x*2.13+1.7)*.3+sin(x*4.7+.3)*.1;}
+void main(){vec3 p=position;float t=uT;
+/* correnti d'aria lente: il campo dipende dalla posizione, i granelli vicini si muovono insieme (sbuffi) */
+vec3 q=p*.00045;float s=t*.18;
+p.x+=n1(q.y*3.+s+ph.x*.15)*260.+n1(q.z*2.+s*.7)*140.+t*35.;
+p.z+=n1(q.x*2.5+s*.8)*180.;
+p.y=uY0+mod(p.y-uY0-t*(6.+ph.w*22.)+n1(q.x*3.+s*1.3)*120.,uYH);
+vec3 d=p-uA0;float along=dot(d,uAX);float dist=length(d-uAX*along);
+float beam=exp(-dist*dist/(uW*uW*(.4+max(along,0.)/8000.)));
+/* davanti alla mollica quasi nulla */
+float inF=step(uBox.x+150.,p.x)*step(p.x,uBox.z-150.)*step(uBox.y+120.,p.y)*step(p.y,uBox.w-150.)*step(-200.,p.z);
+vI=(.012+.988*beam)*(.25+.75*ph.w)*(1.-.92*inF);
+vR=vec3(ph.x,ph.z,fract(ph.w*7.31));
+vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp((3.5+ph.z*30.)*uScale/-mv.z,1.5,64.);}`,
+      fragmentShader: `uniform float uFade;varying float vI;varying vec3 vR;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec2 q=gl_PointCoord-.5;float c=cos(vR.x),s_=sin(vR.x);q=mat2(c,-s_,s_,c)*q;q.x*=1.+vR.z*1.6;
+float ang=atan(q.y,q.x),r=length(q)*2.;float edge=.55+.25*sin(ang*3.+vR.x*5.)+.15*sin(ang*7.+vR.z*9.);
+float a=smoothstep(edge,edge*.35,r);a*=.75+.25*h(floor(gl_PointCoord*6.)+vR.x);
+if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.96,.9)*a*vI*uFade*2.3*(.55+.45*(1.-vR.y)),1.);}` });
+    const pts = new THREE.Points(pg, pm); pts.frustumCulled = false; pts.renderOrder = 50; iscene.add(pts);
+    /* veli e sbuffi: nuvolette di farina sottili nel fascio, che girano e scorrono piano */
+    const pc = document.createElement("canvas"); pc.width = pc.height = 256; const pq = pc.getContext("2d");
+    for (let i = 0; i < 70; i++) { const x_ = 128 + R_(-70, 70), y_ = 128 + R_(-55, 55), r_ = R_(14, 60), g_ = pq.createRadialGradient(x_, y_, 0, x_, y_, r_);
+      g_.addColorStop(0, `rgba(255,246,230,${R_(.03, .09)})`); g_.addColorStop(1, "rgba(255,246,230,0)"); pq.fillStyle = g_; pq.fillRect(0, 0, 256, 256) }
+    const ptx = new THREE.CanvasTexture(pc); ptx.colorSpace = THREE.SRGBColorSpace; const puffs = [];
+    for (let i = 0; i < 22; i++) { let u, P_, sz, k_ = 0; do { u = R_(0, .7); P_ = A0.clone().lerp(A1, u); P_.x += R_(-1, 1) * Hh * .35; P_.y += R_(-1, 1) * Hh * .25; sz = Hh * R_(.3, .6); k_++ } while (k_ < 30 && P_.x + sz * .4 > xl + (xr - xl) * .15 && P_.y - sz * .3 < -yt);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz * R_(.5, .8)), new THREE.MeshBasicMaterial({ map: ptx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: R_(.22, .5) }));
+      m.position.set(P_.x, P_.y, R_(300, 1500)); m.userData = { p0: m.position.clone(), ph: R_(0, 6.28), sp: R_(.5, 1.2), op: m.material.opacity }; m.renderOrder = 48; iscene.add(m); puffs.push(m) }
+    /* il fascio: lama di luce morbida davanti al pane */
+    const c = document.createElement("canvas"); c.width = 256; c.height = 1024; const q = c.getContext("2d");
+    for (let y = 0; y < 1024; y++) { const k = y / 1024, w_ = 30 + k * 110, a_ = .5 * Math.pow(1 - k, .6) * Math.min(1, k * 8);
+      const g_ = q.createLinearGradient(128 - w_, 0, 128 + w_, 0); g_.addColorStop(0, "rgba(255,236,200,0)"); g_.addColorStop(.5, `rgba(255,236,200,${a_})`); g_.addColorStop(1, "rgba(255,236,200,0)"); q.fillStyle = g_; q.fillRect(0, y, 256, 1) }
+    const bt = new THREE.CanvasTexture(c); bt.colorSpace = THREE.SRGBColorSpace;
+    const L_ = A0.distanceTo(A1) * 1.25, sh = new THREE.Mesh(new THREE.PlaneGeometry(Hh * 1.4, L_), new THREE.MeshBasicMaterial({ map: bt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .5 }));
+    const mid = A0.clone().lerp(A1, .55); sh.position.set(mid.x, mid.y, 900); sh.rotation.z = Math.atan2(AX.y, AX.x) + Math.PI / 2; sh.renderOrder = 49; iscene.add(sh);
+    /* velo di farina sul palco attorno alla base */
+    const fc = document.createElement("canvas"); fc.width = 1024; fc.height = 512; const fq = fc.getContext("2d");
+    for (let i = 0; i < 30000; i++) { const a_ = Math.random() * 6.283, rr = Math.sqrt(Math.random()) * 480, x_ = 512 + Math.cos(a_) * rr, y_ = 256 + Math.sin(a_) * rr * .45;
+      const f_ = Math.pow(1 - rr / 490, 1.5); fq.fillStyle = `rgba(248,242,228,${(.03 + .09 * Math.random()) * f_})`; fq.beginPath(); fq.arc(x_, y_, .4 + Math.random() * .9, 0, 6.283); fq.fill() }
+    const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+    const fd = new THREE.Mesh(new THREE.PlaneGeometry((xr - xl) * 1.7, TH * 2.4), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false }));
+    fd.rotation.x = -Math.PI / 2; fd.position.set(ox0 - bx, 2, TH * .2); ground.add(fd);
+    flour = { FU, puffs };
   }
   /* scatti più ravvicinati sopra la fetta, con la stessa dissolvenza del film in 2D */
   const lvM = I.lv.map((L, i) => { if (!i) return null; const m = new THREE.Mesh(new THREE.PlaneGeometry(L.rect[2], L.rect[3]), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0, map: mk(L.img) }));
@@ -151,6 +223,8 @@ diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoo
     const d = (H / st.s) / (2 * TAN); /* camera sempre dritta: solo avanzamento */
     icam.position.set(st.cx, -st.cy, d); icam.up.set(0, 1, 0); itgt.set(st.cx, -st.cy, 0); icam.lookAt(itgt);
     U.uFocus.value = d; U.uBlurK.value = 0;
+    if (flour) { flour.FU.uT.value = window.__ft != null ? window.__ft : performance.now() / 1000; flour.FU.uFade.value = 1 - ss((x - .3) / .4); flour.FU.uScale.value = H * dpr / (2 * TAN);
+      const T_ = flour.FU.uT.value; for (const m of flour.puffs) { const u = m.userData; m.position.set(u.p0.x + Math.sin(T_ * .07 * u.sp + u.ph) * 300 + T_ * 30, u.p0.y + Math.sin(T_ * .05 * u.sp + u.ph * 2) * 150, u.p0.z); m.rotation.z = u.ph + T_ * .03 * u.sp; m.material.opacity = u.op * flour.FU.uFade.value * (.6 + .4 * Math.sin(T_ * .11 * u.sp + u.ph)) } }
     for (let i = 1; i < lvM.length; i++) { const a = st.al[i] || 0, m = lvM[i]; m.visible = a > 0;
       m.material.opacity = a }
     r.render(iscene, icam); return r.domElement }

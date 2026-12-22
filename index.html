@@ -607,7 +607,7 @@ input,select,textarea{font-size:16px}
 /* il viaggio nella fetta */
 .zf{position:relative;height:calc(100dvh - var(--hh,64px));min-height:540px;overflow:hidden;background:#1c1009;color:#f7f2e8;outline:none}
 #zfc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.zf.zc .zf-top,.zf.zc .zf-ctl,.zf.zc .zf-intro{background:none}.zf.zc .zf-intro h1,.zf.zc .zf-intro .k{text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55)}.zf.zc .zf-ctl,.zf.zc .zf-top{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.zf.zc .zf-top,.zf.zc .zf-ctl,.zf.zc .zf-intro{background:none}@media (min-width:900px){.zf.zside .zf-intro{align-items:flex-start;text-align:left;padding-left:4.5vw}.zf.zside .zf-intro h1{font-size:clamp(2rem,3.3vw,3.4rem);max-width:22vw}}@media (max-width:899px){.zf.zside .zf-intro{justify-content:flex-start;padding-top:13vh}}.zf.zc .zf-intro h1,.zf.zc .zf-intro .k{text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55)}.zf.zc .zf-ctl,.zf.zc .zf-top{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .zf-top{position:absolute;left:0;right:0;top:0;padding:14px clamp(16px,3vw,28px);z-index:3;background:linear-gradient(rgba(10,6,3,.5),rgba(10,6,3,0))}
 .zf-top a{color:#f7f2e8;text-decoration:none;font:600 .82rem var(--body)}
 .zf-intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:24px;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,rgba(20,12,6,.05),rgba(20,12,6,.55));transition:opacity .2s}
@@ -2111,8 +2111,8 @@ const V3={st:0,api:null};function D3OK(){return !!(ZS&&ZS.d3&&location.hash!=="#
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=8")).then(m=>m.create({F,FW,FH,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
-    intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=2",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno"}}))
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=9")).then(m=>m.create({F,FW,FH,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+    intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=2",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
     const a=(Math.log(sEnd/sF)-RATE*.75)/(t1-.75);PSc={k:key,sF,t1,a,L1:Math.log(sF)+a*(t1-1.5)}}
@@ -2153,7 +2153,7 @@ const HCA=[66.7,67.9,69.8,71.3,71.2,68.8,64.9,60.9,57.8,56.1,55.6,55.7,56.2,56.9
 let HC=HCA;
 let HRM=0;
 const TIT={a:['Viaggio <em>nella fetta</em>','del pane di Altamura DOP La Maggiore'],c:['Viaggio al centro del <em>Pane La Maggiore</em>','Pane di Altamura DOP']};
-function useSet(k){if(ZS===ZSET[k])return;ZS=ZSET[k];{const T=TIT[k]||TIT.a,iz=$("zfIntro");if(iz){iz.querySelector("h1").innerHTML=T[0];iz.querySelector(".k").textContent=T[1]}const zz=$("zf");if(zz)zz.classList.toggle("zc",k==="c"),zz&&zz.setAttribute("aria-label",T[0].replace(/<[^>]+>/g,"")+" · "+T[1])}({FW,FH,F,PY}=ZS);SLICE_MM=ZS.MM;HC=ZS.HC||HCA;HRM=Math.sqrt(HC.reduce((a,r)=>a+r*r,0)/HC.length);PSc=null;
+function useSet(k){if(ZS===ZSET[k])return;ZS=ZSET[k];{const T=TIT[k]||TIT.a,iz=$("zfIntro");if(iz){iz.querySelector("h1").innerHTML=T[0];iz.querySelector(".k").textContent=T[1]}const zz=$("zf");if(zz)zz.classList.toggle("zc",k==="c"),zz.classList.toggle("zside",k==="c"&&!/legno|teatro|2d/.test(location.hash)),zz&&zz.setAttribute("aria-label",T[0].replace(/<[^>]+>/g,"")+" · "+T[1])}({FW,FH,F,PY}=ZS);SLICE_MM=ZS.MM;HC=ZS.HC||HCA;HRM=Math.sqrt(HC.reduce((a,r)=>a+r*r,0)/HC.length);PSc=null;
   const sm_=ZS.srcM&&(Math.min(innerWidth,innerHeight)<700);
   imgs=IMGS[k]||(IMGS[k]=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src=(sm_?ZS.srcM:ZS.src)+i+(ZS.ext||".jpg")+"?v="+ZS.v;if(im.decode)im.decode().catch(()=>{});return im}))}
 function hR(th,q){let f=((th/(2*Math.PI))%1+1)%1*HC.length;const i=Math.floor(f)%HC.length,j=(i+1)%HC.length;f-=Math.floor(f);const rc=HC[i]+(HC[j]-HC[i])*f;
@@ -2278,7 +2278,7 @@ function frame(dt){
   order.forEach(([k,fn])=>{const s=SEG[k];if(t<s[0]||t>s[1])return;const w=k==="photo"?1:k==="glu"?cl((t-s[0])/.6):cl((t-s[0])/XF);if(w<=0)return;g.globalAlpha=k==="glu"?1:w;const mm=fn(t);g.globalAlpha=1;add(k==="glu"?ss(cl((t-s[0])/4)):w,mm)});
   if(!ZS.cov){const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.78);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.32)");g.fillStyle=v;g.fillRect(0,0,W,H);}
   if(lm!==null){const mm=Math.exp(lm);sc.querySelector("span").textContent=fmt(72*mm);mag.textContent=fmtM(PXMM/mm)}
-  const io=1-cl((t-1.7)/.8);intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
+  const io=1-($("zf").classList.contains("zside")?cl((t-.45)/.5):cl((t-1.7)/.8));intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
   const ca=cl((t-2.7)/.6);cap.style.opacity=ca;sc.style.opacity=ca;
   let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
   if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector(".n").textContent="Capitolo "+(cur+1)+" di 6 · ";tabs.forEach((b,i)=>{b.classList.toggle("on",i===cur);b.setAttribute("aria-selected",String(i===cur))});cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
@@ -2308,7 +2308,7 @@ window.__zf={seek:s=>{t=s},play:setPlay};
 })();
 
 /* ---------- routing ---------- */
-const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"],viaggio2:["zoomfoto"],viaggio3:["zoomfoto"],"viaggio3-2d":["zoomfoto"],"viaggio3-legno":["zoomfoto"]};
+const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"],viaggio2:["zoomfoto"],viaggio3:["zoomfoto"],"viaggio3-2d":["zoomfoto"],"viaggio3-legno":["zoomfoto"],"viaggio3-scuro":["zoomfoto"],"viaggio3-teatro":["zoomfoto"]};
 function route(){
   let h=location.hash.slice(1),jump=null;document.documentElement.dataset.zv=h==="viaggio2"?"b":"a";if(alias[h]){jump=alias[h][1];h=alias[h][0]}
   const v=views.includes(h)?h:"home";
