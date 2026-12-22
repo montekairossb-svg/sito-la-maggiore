@@ -2070,8 +2070,8 @@ const $=id=>document.getElementById(id);
 const cv=$("zfc"),g=cv.getContext("2d"),cap=$("zfCap"),intro=$("zfIntro"),sc=$("zfScale"),mag=$("zfMag"),btn=$("zfPlay"),bar=$("zfBar"),fill=bar.querySelector(".fill"),tm=$("zfTime");
 /* due serie di foto: "a" = fetta ripulita con ingrandimenti ricostruiti (prove A e B), "c" = scatti macro veri di Nick (prova C, #viaggio3) */
 const ZSET={a:{FW:5472,FH:3072,F:[2520,1895],MM:220,src:"img/fz",v:4,PY:[[0,0,5472,3072],[805,930,3420,1920],[1660,1410,1710,960],[2088,1650,854,480]]},
- c:{FW:5568,FH:3132,F:[3100,2175],MM:440,src:"img/fc",ext:".webp",v:6,cov:1,bc:[[84,48,9],[60,29,3],[50,22,2],[88,50,6]],PY:[[0,0,5568,3132],[926,183,3877,2566],[1262,683,3103,2050],[1954,1027,2225,1478],[2033,1261,1703,1131],[2133,1381,1351,898],[2666,1797,847,562],[2618,1906,680,451],[2882,2038,380,239],[2947,2075,256,159],[3038,2116,141,95]],
-  HC:[30.5,28.5,26.6,24.8,23.0,22.0,21.1,20.2,20.6,21.1,21.7,22.4,22.8,22.9,23.1,23.7,24.3,24.7,24.9,25.3,25.8,26.9,27.7,28.4,29.9,31.3,32.9,34.6,35.9,37.2,37.8,37.3,36.5,35.5,34.3,32.9,31.3,30.3,29.7,29.2,28.6,27.8,26.9,26.0,25.0,24.1,23.2,22.4,22.0,21.7,21.6,21.6,21.7,21.8,22.0,22.2,22.6,23.2,24.0,25.1,26.6,28.1,29.5,30.6,31.4,31.8,31.8,31.1,30.1,28.9,27.4,28.6,30.0,31.3,32.6,34.0,35.5,37.2,36.1,34.9,33.8,32.8,31.6,30.7,30.1,29.6,29.1,28.8,28.8,29.3,29.8,30.3,30.8,31.3,31.2,30.9]}};
+ c:{FW:5568,FH:3132,F:[3115,2206],C0:[3083,1628],SB:[1559,398,3047,2460],MM:440,src:"img/fc",srcM:"img/m/fc",ext:".webp",v:7,cov:1,bc:[[84,48,9],[60,29,3],[50,22,2],[88,50,6]],PY:[[0,0,5568,3132],[1954,1027,2225,1478],[2133,1381,1351,898],[2666,1797,847,562],[2826,1972,545,363],[2928,2052,340,219]],
+  HC:[37.6,39.2,40.8,42.0,43.0,43.7,43.9,44.0,44.3,44.7,45.3,45.8,46.1,46.2,46.2,45.6,44.7,43.4,41.7,37.7,33.9,30.3,26.9,23.6,20.6,18.0,18.2,18.4,18.8,21.6,24.6,27.8,31.3,35.1,38.7,41.9,42.3,42.3,41.8,40.8,39.6,38.5,37.7,37.2,36.9,36.8,36.8,36.8,36.5,36.1,35.7,35.4,35.0,34.7,34.4,34.4,34.5,35.0,35.7,39.2,43.1,46.8,50.1,52.8,52.5,51.8,47.7,43.1,38.7,34.7,31.0,31.3,31.8,33.0,34.3,35.6,36.4,36.7,35.8,34.7,33.4,31.6,29.8,28.4,27.2,26.2,25.9,26.1,26.7,27.5,28.6,29.9,31.6,32.9,34.4,35.9]}};
 let ZS=null,FW,FH,F,SLICE_MM,PY;const PXMM=.2646,T=30,IMGS={};
 const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -2092,7 +2092,7 @@ function size(){hh=document.querySelector("header.site")?.offsetHeight||64;docum
 /* zoom costante che, poco prima del passaggio, rallenta fino alla stessa velocità dell'animazione: l'alveolo arriva al centro con il raggio della bolla */
 let PSc=null;
 /* serie c: velocità che cala con continuità (veloce sulla fetta, lenta dentro l'alveolo) fino a quella dell'animazione */
-function photoScaleC(tt){const key="c"+W+"x"+H;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],sEnd=.27*Math.min(W,H)/HRM,p=.35,dL=Math.log(sEnd/sF);
+function photoScaleC(tt){const key="c"+W+"x"+H;if(!PSc||PSc.k!==key){const sF=ZS.SB?Math.min(W/ZS.SB[2],H/ZS.SB[3])*.86:Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],sEnd=.27*Math.min(W,H)/HRM,p=.35,dL=Math.log(sEnd/sF);
     PSc={k:key,sF,t1,p,c:(dL-RATE*t1)}}
   const {sF,t1,p,c}=PSc;if(tt<=t1){const x=tt/t1;return Math.exp(Math.log(sF)+RATE*tt+c*(1-Math.pow(1-x,p+1)))}
   return Math.exp(Math.log(sF)+RATE*t1+c+RATE*(tt-t1))}
@@ -2101,15 +2101,21 @@ function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if
   const {sF,t1,a}=PSc;if(tt<=t1-1.5)return sF*Math.exp(a*tt);
   if(tt<=t1){const x=(tt-(t1-1.5))/1.5,I=1.5*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2));return Math.exp(PSc.L1+I)}
   const L1b=PSc.L1+1.5*(a+(RATE-a)*.5);return Math.exp(L1b+RATE*(tt-t1))}
+/* serie c: la camera passa per il centro di ogni scatto, così lo scatto nitido copre sempre lo schermo, e finisce sull'alveolo */
+let PK=null;function pathC(zc){if(!PK||PK.z!==ZS){const C0=ZS.C0||[FW/2,FH/2],n=PY.length-1,K=[[0,C0[0],C0[1]]];
+    for(let i=1;i<=n;i++){const r=PY[i],w=Math.pow(i/n,1.6),lz=Math.log(FW/r[2]*1.15);K.push([lz,r[0]+r[2]/2+(F[0]-r[0]-r[2]/2)*w,r[1]+r[3]/2+(F[1]-r[1]-r[3]/2)*w])}
+    PK={z:ZS,K}}
+  const K=PK.K,l=Math.log(Math.max(1,zc));if(l>=K[K.length-1][0])return [F[0],F[1]];
+  let i=0;while(l>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(cl((l-a[0])/(b[0]-a[0])));return [a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}
 function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
   const sC=Math.max(W/FW,H/FH),zc=s/sC,k=ss(cl(Math.log2(Math.max(1,zc))/1.8));
-  const cx=FW/2+(F[0]-FW/2)*k,cy=FH/2+(F[1]-FH/2)*k;
+  let cx,cy;if(ZS.cov){[cx,cy]=pathC(zc)}else{const C0=ZS.C0||[FW/2,FH/2];cx=C0[0]+(F[0]-C0[0])*k;cy=C0[1]+(F[1]-C0[1])*k}
   if(zc<1.2){const R=s*Math.hypot(FW,FH)/2,X=W/2+(FW/2-cx)*s,Y=H/2+(FH/2-cy)*s,bg=g.createRadialGradient(X,Y,0,X,Y,R);bg.addColorStop(0,"#5a3418");bg.addColorStop(1,"#1c1009");g.fillStyle=bg;g.fillRect(0,0,W,H)}
   const cv_=r=>Math.min((cx-r[0])*s/(W/2),(r[0]+r[2]-cx)*s/(W/2),(cy-r[1])*s/(H/2),(r[1]+r[3]-cy)*s/(H/2));
   /* serie c: livelli con bordi sfumati (webp con trasparenza), entrano quando coprono buona parte dello schermo; sotto resta sempre l'ultimo livello che copre tutto */
   /* serie c: ogni scatto entra quando quello sotto arriva alla sua definizione piena (1 pixel immagine = 1 pixel schermo), così la nitidezza resta sempre al massimo */
-  const ok_=i=>imgs[i].complete&&imgs[i].naturalWidth>0,pd=devicePixelRatio||1;
-  const al=PY.map((r,i)=>i===0?1:ZS.cov?(ok_(i)&&ok_(i-1)?cl((s*pd*PY[i-1][2]/imgs[i-1].naturalWidth-.5)/.4):0):cl((zc-.8*Math.pow(2,i))/(.2*Math.pow(2,i))));
+  const ok_=i=>imgs[i].complete&&imgs[i].naturalWidth>0;
+  const al=PY.map((r,i)=>i===0?1:ZS.cov?(ok_(i)&&ok_(i-1)?Math.min(cl((s*dpr*PY[i-1][2]/imgs[i-1].naturalWidth-.3)/.2),cl((cv_(r)-.3)/.2)):0):cl((zc-.8*Math.pow(2,i))/(.2*Math.pow(2,i))));
   let st=0;if(ZS.cov){for(let i=PY.length-1;i>0;i--)if(cv_(PY[i])>=1.15&&al[i]>=1&&imgs[i].complete&&imgs[i].naturalWidth){st=i;break}}
   else if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
   const ga=g.globalAlpha;
@@ -2128,7 +2134,8 @@ const HCA=[66.7,67.9,69.8,71.3,71.2,68.8,64.9,60.9,57.8,56.1,55.6,55.7,56.2,56.9
 let HC=HCA;
 let HRM=0;
 function useSet(k){if(ZS===ZSET[k])return;ZS=ZSET[k];({FW,FH,F,PY}=ZS);SLICE_MM=ZS.MM;HC=ZS.HC||HCA;HRM=Math.sqrt(HC.reduce((a,r)=>a+r*r,0)/HC.length);PSc=null;
-  imgs=IMGS[k]||(IMGS[k]=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src=ZS.src+i+(ZS.ext||".jpg")+"?v="+ZS.v;return im}))}
+  const sm_=ZS.srcM&&(Math.min(innerWidth,innerHeight)<700);
+  imgs=IMGS[k]||(IMGS[k]=PY.map((_,i)=>{const im=new Image();im.decoding="async";im.src=(sm_?ZS.srcM:ZS.src)+i+(ZS.ext||".jpg")+"?v="+ZS.v;if(im.decode)im.decode().catch(()=>{});return im}))}
 function hR(th,q){let f=((th/(2*Math.PI))%1+1)%1*HC.length;const i=Math.floor(f)%HC.length,j=(i+1)%HC.length;f-=Math.floor(f);const rc=HC[i]+(HC[j]-HC[i])*f;
   const A=HRM*1.04,B=HRM*.93,re=A*B/Math.hypot(B*Math.cos(th),A*Math.sin(th));return rc+(re-rc)*q}
 function drawGluten(tt,z,aS,aB){
