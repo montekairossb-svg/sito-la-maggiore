@@ -50,7 +50,7 @@ export async function create(o) {
     const k2 = W + "x" + H; if (key !== k2) { key = k2; ikey = ""; r.setPixelRatio(dpr); r.setSize(W, H, false) }
     cam.aspect = W / H; cam.updateProjectionMatrix();
     const kR = ss(x / .4) * (1 - ss((x - .7) / .3)); setRelief(kR); /* il rilievo cresce, poi all'arrivo torna piano: l'inquadratura finale coincide con quella dell'animazione */
-    const d = (H / st.s) / (2 * TAN), b = Math.sin(Math.PI * ss(x)), th = .2 * b * b, az = -Math.PI / 2 + .9 * (ss(x) - .5);
+    const d = (H / st.s) / (2 * TAN), b = 0, th = 0, az = -Math.PI / 2 + .9 * (ss(x) - .5);
     tgt.set(st.cx, -st.cy, -DZ * kR * depF * .55 * b);
     cam.position.set(tgt.x + d * Math.sin(th) * Math.cos(az), tgt.y + d * Math.sin(th) * Math.sin(az), d * Math.cos(th) + tgt.z * (1 - b));
     cam.up.set(0, 1, 0); cam.lookAt(tgt);
@@ -64,35 +64,46 @@ export async function create(o) {
   let key = "";
 
 
-  /* --- apertura: la fetta poggiata sul tavolo da lavoro, vista di sbieco; la camera si alza e si mette in verticale --- */
+  /* --- apertura: il mezzo pane in piedi sul tavolo da lavoro, con la faccia tagliata verso la camera.
+         La camera non ruota mai: guarda sempre dritto e avanza, come nello zoom. --- */
   const I = o.intro, iscene = new THREE.Scene();
-  const [wS, wB, shI, crI, crN, outl] = await Promise.all([loadImg(I.woodS), loadImg(I.woodB), loadImg(I.shadow), loadImg(I.crust), loadImg(I.crustN), fetch(I.outline).then(x => x.json())]);
-  const TH = I.TH, [wx, wy, ww, wh] = I.woodR, EDGE = I.edge;
-  /* sfondo dietro il tavolo: laboratorio fuori fuoco, caldo e scuro */
-  { const c = document.createElement("canvas"); c.width = 512; c.height = 256; const q = c.getContext("2d");
-    const gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#24160c"); gr.addColorStop(.55, "#4a2e17"); gr.addColorStop(1, "#4e321a"); q.fillStyle = gr; q.fillRect(0, 0, 512, 256);
-    const bk = [[40, 150, 40, .16], [110, 120, 26, .12], [170, 95, 34, .10], [250, 140, 48, .13], [330, 110, 30, .14], [400, 150, 44, .10], [470, 115, 30, .12], [520, 160, 38, .1], [200, 175, 22, .1], [300, 180, 26, .08]];
-    for (const [x, y, rr, a] of bk) { const b = q.createRadialGradient(x, y, 0, x, y, rr); b.addColorStop(0, "rgba(255,196,120," + a * 2.4 + ")"); b.addColorStop(1, "rgba(255,190,110,0)"); q.fillStyle = b; q.fillRect(0, 0, 512, 256) }
-    const bt = new THREE.CanvasTexture(c); bt.colorSpace = THREE.SRGBColorSpace;
-    const bw = 40000, bh = 16000, bg = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: bt }));
-    bg.rotation.x = Math.PI / 2; bg.position.set(FWc / 2, -(EDGE - 5000), bh / 2 - 5000); iscene.add(bg); iscene.background = new THREE.Color(0x24160c) }
-  /* piano del tavolo: venatura nitida vicino alla fetta, fuori fuoco man mano che si allontana (profondità di campo) */
+  const [wS, wB, crI, crN, outl] = await Promise.all([loadImg(I.woodS), loadImg(I.woodB), loadImg(I.crust), loadImg(I.crustN), fetch(I.outline).then(x => x.json())]);
+  const TH = I.TH;
+  let ox0 = 0, yb = -1e9, xl = 1e9, xr = -1e9; for (const [x, y] of outl) { ox0 += x; if (y > yb) yb = y; xl = Math.min(xl, x); xr = Math.max(xr, x) } ox0 /= outl.length;
+  /* linea d'appoggio: i punti più bassi a sinistra e a destra (la base della pagnotta) */
+  const lowL = outl.filter(([x]) => x < xl + (xr - xl) * .3).reduce((m, p) => p[1] > m[1] ? p : m, [0, -1e9]);
+  const lowR = outl.filter(([x]) => x > xr - (xr - xl) * .3).reduce((m, p) => p[1] > m[1] ? p : m, [0, -1e9]);
+  const roll = Math.atan2(-(lowR[1] - lowL[1]), lowR[0] - lowL[0]), bx = (lowL[0] + lowR[0]) / 2, by = (lowL[1] + lowR[1]) / 2;
+  const ground = new THREE.Group(); ground.position.set(bx, -by - 2, 0); ground.rotation.z = roll; iscene.add(ground);
+  /* tavolo: piano orizzontale sotto il pane, venatura nitida ovunque */
   const wtS = mk(wS), wtB = mk(wB), wmat = new THREE.MeshBasicMaterial({ map: wtS, transparent: true });
-  const U = { mapB: { value: wtB }, uFocus: { value: 1000 }, uBlurK: { value: 0 }, uEdge: { value: 1 - (EDGE - wy) / wh } };
+  const U = { mapB: { value: wtB }, uFocus: { value: 1000 }, uBlurK: { value: 0 }, uEdge: { value: .93 } };
   wmat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vVD;").replace("#include <project_vertex>", "#include <project_vertex>\nvVD = -mvPosition.z;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vVD;uniform sampler2D mapB;uniform float uFocus,uBlurK,uEdge;")
-      .replace("#include <map_fragment>", `vec2 q_=vMapUv-.5;float vg_=1.-.55*pow(clamp(length(vec2(q_.x,q_.y*1.1))/.6,0.,1.),2.);vg_=max(vg_,.45);
-float b_=max(uBlurK,clamp(abs(vVD-uFocus)/(uFocus*.45),0.,1.));
-vec3 cS_=texture2D(map,vMapUv).rgb*vg_, cB_=texture2D(mapB,vMapUv,b_*2.5).rgb;
-diffuseColor.rgb*=mix(cS_,cB_,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoothstep(uEdge-.06,uEdge,vMapUv.y);`) };
-  const XW = 4, wg = new THREE.PlaneGeometry(ww * XW, wh); { const ua = wg.attributes.uv; for (let i = 0; i < ua.count; i++) ua.setX(i, (ua.getX(i) - .5) * XW + .5) }
-  for (const t of [wtS, wtB]) { t.wrapS = THREE.MirroredRepeatWrapping; t.needsUpdate = true }
-  const wood = new THREE.Mesh(wg, wmat); wood.position.set(wx + ww / 2, -(wy + wh / 2), -TH); iscene.add(wood);
-  /* ombra di contatto sotto la fetta */
-  const shT = mk(shI, false), shm = new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: shT, transparent: true, depthWrite: false });
-  const shp = new THREE.Mesh(new THREE.PlaneGeometry(FWc, FHc), shm); shp.position.set(FWc / 2, -FHc / 2, -TH + .5); iscene.add(shp);
-  /* la fetta: faccia superiore = foto, fianco = crosta, con il suo spessore */
+      .replace("#include <map_fragment>", `float b_=uBlurK;
+vec3 cS_=texture2D(map,vMapUv).rgb, cB_=texture2D(mapB,vMapUv,b_*2.5).rgb;
+diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoothstep(uEdge-.05,uEdge,vMapUv.y);`) };
+  const TW = 40000, TD = 16000, TF = 7000; /* larghezza, profondità, quanto viene verso la camera */
+  const wg = new THREE.PlaneGeometry(TW, TD); { const ua = wg.attributes.uv; for (let i = 0; i < ua.count; i++) ua.setX(i, ua.getX(i) * TW / 9000) }
+  for (const t of [wtS, wtB]) { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.needsUpdate = true }
+  const wood = new THREE.Mesh(wg, wmat); wood.rotation.x = -Math.PI / 2; wood.position.set(ox0 - bx, 0, TF - TD / 2); ground.add(wood);
+  /* sfondo dietro il tavolo: parete calda in penombra (niente sfocature) */
+  { const c = document.createElement("canvas"); c.width = 512; c.height = 256; const q = c.getContext("2d");
+    const gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#1e120a"); gr.addColorStop(.6, "#3e2614"); gr.addColorStop(1, "#4a2e17"); q.fillStyle = gr; q.fillRect(0, 0, 512, 256);
+    const bt = new THREE.CanvasTexture(c); bt.colorSpace = THREE.SRGBColorSpace;
+    const bw = 60000, bh = 30000, bg = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: bt }));
+    bg.position.set(ox0 - bx, bh / 2 - 6000, TF - TD - 3000); ground.add(bg); iscene.background = new THREE.Color(0x1e120a) }
+  /* ombra del pane sul tavolo: morbida intorno alla base, più scura dove tocca */
+  { const c = document.createElement("canvas"); c.width = 512; c.height = 256; const q = c.getContext("2d");
+    const g1 = q.createRadialGradient(256, 128, 10, 256, 128, 250); g1.addColorStop(0, "rgba(0,0,0,.62)"); g1.addColorStop(.55, "rgba(0,0,0,.35)"); g1.addColorStop(1, "rgba(0,0,0,0)");
+    q.setTransform(1, 0, 0, .5, 0, 64); q.fillStyle = g1; q.fillRect(0, 0, 512, 512);
+    const st_ = new THREE.CanvasTexture(c), sw = (xr - xl) * 1.45, sd = TH * 2.6;
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(sw, sd), new THREE.MeshBasicMaterial({ map: st_, transparent: true, depthWrite: false, color: 0x000000 }));
+    sp.material.alphaMap = st_; sp.rotation.x = -Math.PI / 2; sp.position.set(ox0 - bx, 1, -sd * .32); ground.add(sp);
+    const ct = new THREE.Mesh(new THREE.PlaneGeometry(xr - xl, 26), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .55, depthWrite: false }));
+    ct.rotation.x = -Math.PI / 2; ct.position.set((xl + xr) / 2 - bx, 1.5, 8); ground.add(ct) }
+  /* il mezzo pane: faccia tagliata = foto; dietro, il volume della pagnotta che si chiude a cupola, rivestito di crosta */
   const shape = new THREE.Shape(outl.map(([x, y]) => new THREE.Vector2(x, -y)));
   const topG = new THREE.ShapeGeometry(shape);
   { const pa = topG.attributes.position, ua = topG.attributes.uv; for (let i = 0; i < pa.count; i++) ua.setXY(i, pa.getX(i) / FWc, 1 + pa.getY(i) / FHc) }
@@ -100,37 +111,35 @@ diffuseColor.rgb*=mix(cS_,cB_,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoothste
   const topM = new THREE.MeshBasicMaterial({ map: topT });
   topM.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", "diffuseColor.rgb *= texture2D( map, vMapUv ).rgb;") };
   iscene.add(new THREE.Mesh(topG, topM));
-  /* fianco: la crosta che gira tutto intorno, con lo spigolo superiore arrotondato */
-  { const n = outl.length, prof = [[0, -2], [3, -8], [7, -20], [9, -40], [10, -TH * .5], [9, -TH + 12], [6, -TH]], m = prof.length;
-    let cx_ = 0, cy_ = 0; for (const [x, y] of outl) { cx_ += x; cy_ += y } cx_ /= n; cy_ /= n;
-    const posA = [], uvA = [], idx = []; let L = 0, Lt = 0; for (let i = 0; i < n; i++) { const [x, y] = outl[i], [qx, qy] = outl[(i + 1) % n]; Lt += Math.hypot(qx - x, qy - y) }
-    for (let i = 0; i <= n; i++) { const [x, y] = outl[i % n], [px, py] = outl[(i + n - 1) % n], [nx, ny] = outl[(i + 1) % n];
-      if (i) { const [qx, qy] = outl[i - 1]; L += Math.hypot(x - qx, y - qy) }
-      let ox = ny - py, oy = -(nx - px); const ln = Math.hypot(ox, oy) || 1; ox /= ln; oy /= ln;
-      if (ox * (x - cx_) + oy * (y - cy_) < 0) { ox = -ox; oy = -oy } /* normale verso l'esterno */
-      for (let j = 0; j < m; j++) { const [o_, z] = prof[j]; posA.push(x + ox * o_, -(y + oy * o_), z); uvA.push(L / Lt, -z / TH) } }
-    for (let i = 0; i < n; i++) for (let j = 0; j < m - 1; j++) { const a = i * m + j, b = (i + 1) * m + j; idx.push(a, b, a + 1, b, b + 1, a + 1) }
+  { const n = outl.length, DEP = TH, NS = 14, posA = [], uvA = [], idx = []; /* TH = profondità della mezza pagnotta */
+    let L = 0, Lt = 0; for (let i = 0; i < n; i++) { const [x, y] = outl[i], [qx, qy] = outl[(i + 1) % n]; Lt += Math.hypot(qx - x, qy - y) }
+    for (let i = 0; i <= n; i++) { const [x, y] = outl[i % n]; if (i) { const [qx, qy] = outl[i - 1]; L += Math.hypot(x - qx, y - qy) }
+      for (let j = 0; j <= NS; j++) { const a_ = j / NS * Math.PI / 2, k = Math.cos(a_), z = -Math.sin(a_) * DEP;
+        /* si stringe verso il dietro, restando appoggiata sulla base */
+        const px = bx + (x - bx) * (.25 + .75 * k), py = by + (y - by) * (.12 + .88 * k);
+        posA.push(px, -py, z); uvA.push(L / Lt, j / NS) } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < NS; j++) { const a = i * (NS + 1) + j, b = (i + 1) * (NS + 1) + j; idx.push(a, b, a + 1, b, b + 1, a + 1) }
     const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.Float32BufferAttribute(posA, 3)); sg.setAttribute("uv", new THREE.Float32BufferAttribute(uvA, 2)); sg.setIndex(idx); sg.computeVertexNormals();
-    const crT = mk(crI), cnT = mk(crN, false); for (const t of [crT, cnT]) { t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping }
+    const crT = mk(crI), cnT = mk(crN, false); for (const t of [crT, cnT]) { t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(1, 3) }
     iscene.add(new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ map: crT, normalMap: cnT, normalScale: new THREE.Vector2(1.3, 1.3), roughness: .55, metalness: 0, side: THREE.DoubleSide }))) }
   iscene.add(new THREE.HemisphereLight(0xfff3e0, 0x5a3418, 1.5));
-  const sun = new THREE.DirectionalLight(0xffe2b8, 1.9); sun.position.set(-1.2, -1.6, 2.2); iscene.add(sun);
+  const sun = new THREE.DirectionalLight(0xffe2b8, 1.9); sun.position.set(-1.2, 1.6, 2.2); iscene.add(sun);
   /* scatti più ravvicinati sopra la fetta, con la stessa dissolvenza del film in 2D */
-  const lvM = I.lv.map((L, i) => { if (!i) return null; const m = new THREE.Mesh(new THREE.PlaneGeometry(L.rect[2], L.rect[3]), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 }));
+  const lvM = I.lv.map((L, i) => { if (!i) return null; const m = new THREE.Mesh(new THREE.PlaneGeometry(L.rect[2], L.rect[3]), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0, map: mk(L.img) }));
     m.position.set(L.rect[0] + L.rect[2] / 2, -(L.rect[1] + L.rect[3] / 2), .2 * i); m.renderOrder = i; m.visible = false; iscene.add(m); return m });
   const icam = new THREE.PerspectiveCamera(40, 1, 5, 80000), itgt = new THREE.Vector3();
   let ikey = "";
+  /* manda subito tutte le immagini alla scheda grafica, così lo zoom non si ferma mai a caricarle */
+  const warm = () => { iscene.traverse(m => { if (m.material) for (const k of ["map", "alphaMap", "normalMap"]) if (m.material[k] && m.material[k].image && (m.material[k].image.naturalWidth || m.material[k].image.width)) r.initTexture(m.material[k]) }) };
   function intro(W, H, dpr, x, st) {
     /* x: 0→1 avanzamento dell'apertura; st: {s, cx, cy, al}: stato del film 2D nello stesso istante */
     const k2 = W + "x" + H + "i"; if (ikey !== k2) { ikey = k2; key = ""; r.setPixelRatio(dpr); r.setSize(W, H, false) }
     icam.aspect = W / H; icam.updateProjectionMatrix();
-    const e = 1 - ss(x), th = I.tilt * e, d = (H / st.s) / (2 * TAN) * (1 + .18 * e);
-    itgt.set(st.cx, -st.cy - I.lift * e, 0);
-    icam.position.set(itgt.x, itgt.y - d * Math.sin(th), d * Math.cos(th)); icam.up.set(0, 1, 0); icam.lookAt(itgt);
-    U.uFocus.value = d * (1 + .08 * e); U.uBlurK.value = .25 + .75 * ss((x - .35) / .55);
+    const d = (H / st.s) / (2 * TAN); /* camera sempre dritta: solo avanzamento */
+    icam.position.set(st.cx, -st.cy, d); icam.up.set(0, 1, 0); itgt.set(st.cx, -st.cy, 0); icam.lookAt(itgt);
+    U.uFocus.value = d; U.uBlurK.value = 0;
     for (let i = 1; i < lvM.length; i++) { const a = st.al[i] || 0, m = lvM[i]; m.visible = a > 0;
-      if (a > 0 && !m.material.map) { const L = I.lv[i]; if (L.img.complete && L.img.naturalWidth) { m.material.map = mk(L.img); m.material.needsUpdate = true } else m.visible = false }
       m.material.opacity = a }
     r.render(iscene, icam); return r.domElement }
-  return { render, intro };
+  return { render, intro, warm };
 }
