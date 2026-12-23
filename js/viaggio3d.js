@@ -3,7 +3,8 @@
    2) ingresso nell'alveolo: gli scatti macro prendono rilievo (profondità ricavata da luce e ombra) e la camera scende
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
-import { makeEnv, makeCell, makeLife, makeMolecules } from "./micro3d.js?v=1";
+import { makeEnv, makeCell, makeLife, makeMolecules } from "./micro3d.js?v=6";
+const SMS = Math.min(screen.width, screen.height) < 600 ? 1024 : 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 const cl = x => Math.max(0, Math.min(1, x));
@@ -243,23 +244,36 @@ if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.96,.9)*a*vI*uFade*2.3*(.55+.45*(1.-v
   /* ================= film dal passaggio in poi: foto → cavità 3D → lieviti e batteri → molecole ================= */
   const env = makeEnv(r); scene.environment = env;
   const hemi = new THREE.HemisphereLight(0xfff0dc, 0x8a5428, 1.7); scene.add(hemi);
-  const keyL = new THREE.DirectionalLight(0xffeccc, 2.3); scene.add(keyL); scene.add(keyL.target);
-  const head = new THREE.PointLight(0xfff2e0, 1.2, 0, 0); scene.add(head);
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  const keyL = new THREE.DirectionalLight(0xffeccc, 2.6); scene.add(keyL); scene.add(keyL.target);
+  keyL.castShadow = true; keyL.shadow.mapSize.set(SMS, SMS); keyL.shadow.bias = -.0005; keyL.shadow.normalBias = .02;
+  const head = new THREE.PointLight(0xfff2e0, .7, 0, 0); scene.add(head);
   const cell = o.holes ? makeCell(scene, { F: o.F, holes: o.holes }) : null;
   let life = null, mol = null;
   const ensure = () => { if (!life) { life = makeLife(env); mol = makeMolecules(env) } };
   const mkRT = () => { const t = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }); t.texture.colorSpace = THREE.SRGBColorSpace; return t };
   const rtA = mkRT(), rtB = mkRT(), cap = mkRT();
+  const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
+  /* occlusione ambientale (GTAO) per ogni scena: i punti di contatto e le pieghe si scuriscono come nella realtà */
+  
+  let aoW = 0, aoH = 0;
   const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
-    uniforms: { tA: { value: rtA.texture }, tB: { value: rtB.texture }, uW: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() } },
+    uniforms: { tA: { value: rtA.texture }, tB: { value: rtB.texture }, aoA: { value: white }, aoB: { value: white }, uKA: { value: 0 }, uKB: { value: 0 }, uTA: { value: 0 }, uTB: { value: 0 }, uT: { value: 0 },
+      uDbg: { value: 0 }, uW: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() } },
     vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}",
-    fragmentShader: `uniform sampler2D tA,tB;uniform float uW,uSh;uniform vec2 uPx;varying vec2 vU;
+    fragmentShader: `uniform sampler2D tA,tB,aoA,aoB;uniform float uDbg,uW,uSh,uKA,uKB,uTA,uTB,uT;uniform vec2 uPx;varying vec2 vU;
+#include <tonemapping_pars_fragment>
 float lu(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
+/* resa da ripresa: occlusione, curva filmica morbida sulle luci alte */
+vec3 grade(vec3 c,float ao,float k,float tm){ao=(ao>=0.&&ao<=1.)?ao:1.;c*=mix(1.,ao,k);return mix(c,ACESFilmicToneMapping(c*1.05),tm);}
 void main(){vec3 a=texture2D(tA,vU).rgb;
 if(uSh>0.){float s=0.;for(int i=0;i<8;i++){float an=float(i)*.785398+.3927;s+=lu(texture2D(tA,vU+vec2(cos(an),sin(an))*uPx).rgb);}
 float s2=0.;for(int i=0;i<8;i++){float an=float(i)*.785398;s2+=lu(texture2D(tA,vU+vec2(cos(an),sin(an))*uPx*2.2).rgb);}
 float l=lu(a),bl=(s/8.)*.6+(s2/8.)*.4,dl=clamp((l-bl)*uSh,-.09,.09);a*=max(0.,1.+dl/max(l,.02));}
-vec3 c=a;if(uW>0.)c=mix(a,texture2D(tB,vU).rgb,uW);gl_FragColor=vec4(c,1.);
+a=grade(a,texture2D(aoA,vU).r,uKA,uTA);
+vec3 c=a;if(uW>0.)c=mix(a,grade(texture2D(tB,vU).rgb,texture2D(aoB,vU).r,uKB,uTB),uW);
+float tg=mix(uTA,uTB,uW);vec2 gp=floor(gl_FragCoord.xy)+fract(uT*7.13)*vec2(417.,231.);float gr=fract(sin(dot(gp,vec2(12.9898,78.233)))*43758.5453)-.5;
+c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
 #include <colorspace_fragment>
 }` });
   const pq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); pq.frustumCulled = false; const pScene = new THREE.Scene(); pScene.add(pq); const pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -276,6 +290,7 @@ vec3 c=a;if(uW>0.)c=mix(a,texture2D(tB,vU).rgb,uW);gl_FragColor=vec4(c,1.);
         KT = { k: kk, tab, dt } }
       const f = (t - o.tH) / KT.dt, i = Math.min(KT.tab.length - 2, Math.floor(f)), K = KT.tab[i] + (KT.tab[i + 1] - KT.tab[i]) * (f - i);
       cam.position.copy(Bt).addScaledVector(C0.clone().sub(Bt), Math.exp(-K)) }
+    { const dd = cell && t > o.tH ? Math.max(1, cam.position.z - cell.c.z) : Math.max(1, cam.position.z); cam.near = Math.max(.05, dd * .02); cam.far = dd * 40 + 200; cam.updateProjectionMatrix() }
     cam.up.set(0, 1, 0); tgt.set(cam.position.x, cam.position.y, cam.position.z - 100); cam.lookAt(tgt); cam.updateMatrixWorld();
     /* scatti: stessa regola di dissolvenza del film 2D, con la scala equivalente della camera */
     const zc = Math.max(cam.position.z, 1e-3), s = H / (2 * TAN * zc), cx = cam.position.x, cy = -cam.position.y;
@@ -287,7 +302,7 @@ vec3 c=a;if(uW>0.)c=mix(a,texture2D(tB,vU).rgb,uW);gl_FragColor=vec4(c,1.);
   let dpr_ = 1, lastMM = 0;
   function film(W, H, dpr, t, st) {
     dpr_ = dpr; const k2 = W + "x" + H + "f" + dpr; if (fkey !== k2) { fkey = k2; key = ""; ikey = ""; r.setPixelRatio(dpr); r.setSize(W, H, false);
-      for (const rt of [rtA, rtB, cap]) { const sm = dpr >= 1.75 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } capped = ""; post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)) }
+      for (const rt of [rtA, rtB, cap]) { const sm = dpr >= 1.75 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } capped = ""; post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); const q = W * dpr > 1600 ? .5 : .6; aoW = Math.round(W * dpr * q); aoH = Math.round(H * dpr * q) }
     cam.aspect = W / H; cam.updateProjectionMatrix();
     const wP = 1 - ss((t - 19.4) / 1.2), wY = ss((t - 19.4) / 1.2) * (1 - ss((t - 24.8) / 1.2)), wM = ss((t - 24.8) / 1.2);
     const list = [];
@@ -299,7 +314,10 @@ vec3 c=a;if(uW>0.)c=mix(a,texture2D(tB,vU).rgb,uW);gl_FragColor=vec4(c,1.);
       const on = !!cell && t > o.tH; MKU.uMaskOn.value = on ? 1 : 0;
       if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .8) / 2), ss((t - o.tH - 1.3) / 2.4), ss((t - o.tH - 2.6) / 1.8)) }
       /* luci della cavità: una lampada sulla camera e una luce radente che gira piano, così il rilievo si legge */
-      head.position.copy(cam.position); const an = t * .35; keyL.position.set(cam.position.x + Math.cos(an) * 60, cam.position.y + 40 + Math.sin(an) * 30, cam.position.z + 50); keyL.target.position.set(cam.position.x, cam.position.y, cam.position.z - 60);
+      head.position.copy(cam.position);
+      if (cell) { const an = t * .3, dir = new THREE.Vector3(-.55 + .25 * Math.cos(an), .62 + .15 * Math.sin(an), .62).normalize(), dist = Math.max(1, cam.position.z - cell.c.z), hs = Math.min(70, Math.max(4, dist * .95));
+        keyL.target.position.set(cam.position.x, cam.position.y, cell.c.z); keyL.position.copy(keyL.target.position).addScaledVector(dir, hs * 3 + 20);
+        const sc_ = keyL.shadow.camera; sc_.left = sc_.bottom = -hs; sc_.right = sc_.top = hs; sc_.near = 1; sc_.far = hs * 6 + 60; sc_.updateProjectionMatrix(); keyL.shadow.normalBias = hs * .015; keyL.shadow.bias = -.0008; keyL.castShadow = t > o.tH + .6 }
       /* ingrandimento reale della camera: distanza dalla parete che si sta guardando */
       if (cell && st.MM) { const dE = cam.position.z + cell.D * ss((t - o.tH) / 2.5), sE = H / (2 * TAN * Math.max(dE, 1e-3)); lastMM = st.MM / sE }
       list.push([scene, cam, wP, 1]) }
@@ -307,9 +325,16 @@ vec3 c=a;if(uW>0.)c=mix(a,texture2D(tB,vU).rgb,uW);gl_FragColor=vec4(c,1.);
     if (wY > 0) list.push([life.scene, life.update(t, W, H, dpr, (t - 19.4) * .17), wY, 0]);
     if (wM > 0) list.push([mol.scene, mol.update(t, W, H, dpr, (t - 24.8) * .15), wM, 0]);
     const A = list[0], B = list[1];
+    /* forza dell'occlusione e della resa filmica per ciascuna scena (la foto resta com'è) */
+    const kOf = e => e[3] ? (cell ? cell.U.uMix.value : 0) : 1;
+    const aoP = e => e[0] === scene ? { radius: Math.max(.6, Math.min(3, (cam.position.z - (cell ? cell.c.z : 0)) * .09)), thickness: 1, distanceExponent: 1.5, scale: 1.1, samples: 12 }
+      : e[0] === (life && life.scene) ? { radius: 3.2, thickness: 2, distanceExponent: 1.6, scale: 1, samples: 12 } : { radius: .9, thickness: .6, distanceExponent: 1.4, scale: 1, samples: 12 };
+    const hideP = layers.map(L => L.m);
     r.setRenderTarget(rtA); r.render(A[0], A[1]);
-    if (B) { r.setRenderTarget(rtB); r.render(B[0], B[1]) }
+    const kA = kOf(A); post.uniforms.aoA.value = white;
+    if (B) { r.setRenderTarget(rtB); r.render(B[0], B[1]); post.uniforms.aoB.value = white }
     r.setRenderTarget(null);
+    post.uniforms.uKA.value = kA; post.uniforms.uTA.value = kA; post.uniforms.uKB.value = B ? kOf(B) : 0; post.uniforms.uTB.value = B ? kOf(B) : 0; post.uniforms.uT.value = t;
     post.uniforms.uW.value = B ? B[2] : 0;
     post.uniforms.uSh.value = (window.__nosh ? 0 : 1) * (A[3] ? 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .8) / 2)) : 0);
     r.render(pScene, pCam); return r.domElement;
