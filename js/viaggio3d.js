@@ -3,7 +3,7 @@
    2) ingresso nell'alveolo: gli scatti macro prendono rilievo (profondità ricavata da luce e ombra) e la camera scende
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
-import { makeEnv, makeCell, makeLife, makeMolecules } from "./micro3d.js?v=6";
+import { makeEnv, makeCell, makeLife, makeMolecules } from "./micro3d.js?v=8";
 const SMS = Math.min(screen.width, screen.height) < 600 ? 1024 : 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
@@ -33,9 +33,8 @@ export async function create(o) {
   const DZ = 28, layers = [];
   /* maschera del contorno esatto dell'alveolo, ad alta risoluzione attorno a F */
   const MKR = [o.F[0] - 64, o.F[1] - 64, 128, 128], MKU = { uMask: { value: null }, uMaskOn: { value: 0 } };
-  if (o.holes) { const c = document.createElement("canvas"); c.width = c.height = 4096; const q = c.getContext("2d"), k = 4096 / 128; q.fillStyle = "#000"; q.fillRect(0, 0, 4096, 4096);
-    q.fillStyle = "#fff"; q.beginPath(); o.holes.main.p.forEach(([x, y], i) => { const X = (x + 64) * k, Y = (y + 64) * k; i ? q.lineTo(X, Y) : q.moveTo(X, Y) }); q.closePath(); q.fill();
-    const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; MKU.uMask.value = t }
+  /* apertura vera della parete in fondo (img/fc-open): i lembi in primo piano restano della foto, dietro c'è la parete 3D (img/fc-wall) */
+  let wallT = null; if (o.holes) { const [mI, wI] = await Promise.all([loadImg(o.open), loadImg(o.wall)]); MKU.uMask.value = mk(mI, false); wallT = mk(wI) }
   o.lv.forEach((L, i) => {
     const [x, y, w, h] = L.rect, NX = 260, NY = Math.round(NX * h / w);
     const geo = new THREE.PlaneGeometry(w, h, NX, NY), pos = geo.attributes.position, dep = new Float32Array(pos.count);
@@ -128,13 +127,13 @@ diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoo
     for (let i = 0; i <= n; i++) { const [x, y] = outl[i % n]; if (i) { const [qx, qy] = outl[i - 1]; L += Math.hypot(x - qx, y - qy) }
       for (let j = 0; j <= NS; j++) { const a_ = j / NS * Math.PI / 2, k = Math.cos(a_), z = -Math.sin(a_) * DEP;
         /* si stringe verso il dietro, restando appoggiata sulla base */
-        const px = bx + (x - bx) * (.25 + .75 * k), py = by + (y - by) * (.12 + .88 * k);
+        const px = bx + (x - bx) * (.25 + .75 * k) * .985, py = by + (y - by) * (.12 + .88 * k) * .985;
         posA.push(px, -py, z); uvA.push(L / Lt, j / NS) } }
     for (let i = 0; i < n; i++) for (let j = 0; j < NS; j++) { const a = i * (NS + 1) + j, b = (i + 1) * (NS + 1) + j; idx.push(a, b, a + 1, b, b + 1, a + 1) }
     const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.Float32BufferAttribute(posA, 3)); sg.setAttribute("uv", new THREE.Float32BufferAttribute(uvA, 2)); sg.setIndex(idx); sg.computeVertexNormals();
     const crT = mk(crI), cnT = mk(crN, false); for (const t of [crT, cnT]) { t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(1, 3) }
     iscene.add(crustM = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ map: crT, normalMap: cnT, normalScale: new THREE.Vector2(1.3, 1.3), roughness: .55, metalness: 0, side: THREE.DoubleSide }))) }
-  iscene.add(new THREE.HemisphereLight(0xfff3e0, 0x5a3418, 1.5));
+  const amb = new THREE.HemisphereLight(0xfff3e0, 0x5a3418, 1.5); iscene.add(amb);
   const sun = new THREE.DirectionalLight(0xffe2b8, 1.9); sun.position.set(-1.2, 1.6, 2.2); iscene.add(sun);
   /* resa "teatro": niente tavolo di legno; il pane illuminato come da un faro su un palco scuro,
      con un piano nero appena accennato sotto (ombra e riflesso leggeri). Il buio sta solo attorno al pane. */
@@ -158,7 +157,7 @@ diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoo
     const g_ = q.createRadialGradient(256, 300, 0, 256, 300, 256); g_.addColorStop(0, "rgba(255,175,85,1)"); g_.addColorStop(.3, "rgba(230,130,50,.55)"); g_.addColorStop(.6, "rgba(160,80,25,.18)"); g_.addColorStop(1, "rgba(0,0,0,0)"); q.fillStyle = g_; q.fillRect(0, 0, 512, 512);
     const t_ = new THREE.CanvasTexture(c); t_.colorSpace = THREE.SRGBColorSpace;
     const hw = (xr - xl) * 1.9, hh = (yb - yt) * 2.1, hl = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), new THREE.MeshBasicMaterial({ map: t_, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    hl.position.set((xl + xr) / 2, -(yt + yb) / 2 + (yb - yt) * .1, -TH - 400); iscene.add(hl);
+    hl.name = "halo"; hl.position.set((xl + xr) / 2, -(yt + yb) / 2 + (yb - yt) * .1, -TH - 400); iscene.add(hl);
   }
   /* "farina": un fascio di luce dall'alto a sinistra in cui galleggia polvere di semola, e un velo di farina sul palco */
   if (LOOK === "farina") {
@@ -194,8 +193,8 @@ vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=
       fragmentShader: `uniform float uFade;varying float vI;varying vec3 vR;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){vec2 q=gl_PointCoord-.5;float c=cos(vR.x),s_=sin(vR.x);q=mat2(c,-s_,s_,c)*q;q.x*=1.+vR.z*1.6;
-float ang=atan(q.y,q.x),r=length(q)*2.;float edge=.55+.25*sin(ang*3.+vR.x*5.)+.15*sin(ang*7.+vR.z*9.);
-float a=smoothstep(edge,edge*.35,r);a*=.75+.25*h(floor(gl_PointCoord*6.)+vR.x);
+float ang=atan(q.y,q.x),r=length(q)*2.;float edge=.8+.09*sin(ang*2.+vR.x*5.)+.06*sin(ang*3.+vR.z*9.);
+float a=smoothstep(edge,edge*.1,r);
 if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.96,.9)*a*vI*uFade*2.3*(.55+.45*(1.-vR.y)),1.);}` });
     const pts = new THREE.Points(pg, pm); pts.frustumCulled = false; pts.renderOrder = 50; iscene.add(pts);
     /* veli e sbuffi: nuvolette di farina sottili nel fascio, che girano e scorrono piano */
@@ -220,7 +219,32 @@ if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.96,.9)*a*vI*uFade*2.3*(.55+.45*(1.-v
     const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
     const fd = new THREE.Mesh(new THREE.PlaneGeometry((xr - xl) * 1.7, TH * 2.4), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false }));
     fd.rotation.x = -Math.PI / 2; fd.position.set(ox0 - bx, 2, TH * .2); ground.add(fd);
-    flour = { FU, puffs, sheet: sh };
+    /* apertura: una cascata di farina cade nel controluce, tocca il palco e si apre in una nuvola; dalla nuvola esce il pane */
+    const mkFall = (N, smoke) => { const P0 = new Float32Array(N * 3), R1 = new Float32Array(N * 4), R2 = new Float32Array(N * 4), w_ = xr - xl;
+      for (let i = 0; i < N; i++) { const g = Math.sqrt(-2 * Math.log(1 - Math.random() * .999)) * Math.cos(Math.random() * 6.283);
+        P0[i * 3] = ox0 + g * w_ * .17; P0[i * 3 + 1] = -yt + Hh * R_(.45, 1.1); P0[i * 3 + 2] = i % 3 ? R_(-TH - 300, -200) : R_(250, 1300);
+        R1[i * 4] = Math.pow(Math.random(), 1.5) * 2.0 - .35; R1[i * 4 + 1] = R_(.75, 1.25); R1[i * 4 + 2] = Math.random(); R1[i * 4 + 3] = Math.random() * 6.283;
+        const a = Math.random() * 6.283, d = Math.pow(Math.random(), .6); R2[i * 4] = Math.cos(a) * d; R2[i * 4 + 1] = Math.sin(a) * d; R2[i * 4 + 2] = Math.pow(Math.random(), 1.8); R2[i * 4 + 3] = Math.random() }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(P0, 3)); g.setAttribute("r1", new THREE.BufferAttribute(R1, 4)); g.setAttribute("r2", new THREE.BufferAttribute(R2, 4));
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uO: { value: 0 }, uScale: FU.uScale, uH: { value: Hh }, uY0: { value: -yb }, uWd: { value: w_ } },
+        vertexShader: `attribute vec4 r1,r2;uniform float uO,uScale,uH,uY0,uWd;varying float vA;varying vec3 vC;
+float n(float x){return sin(x)*.6+sin(x*2.1+1.3)*.4;}
+void main(){float a=uO-r1.x;vec3 p=position;float H0=p.y-uY0,g=uH*3.4*r1.y,vt=uH*1.5*r1.y;
+/* caduta con resistenza dell'aria, poi l'urto: la farina scorre sul palco e risale in volute */
+float tf=H0/vt+vt/g*.7,f=clamp(a/tf,0.,1.),y=a<tf?p.y-vt*(a-vt/g*(1.-exp(-a*g/vt))):uY0;
+float b=max(a-tf,0.),o=1.-exp(-b*1.5);
+p.y=max(y,uY0);p.x+=n(p.y*.002+r1.w)*uH*.03*f;
+p.x+=r2.x*uWd*.95*o;p.z+=r2.y*uWd*.55*o;p.y+=uH*r2.z*(.95*(1.-exp(-b*.9)))*(1.-.35*abs(r2.x));
+p.x+=n(p.y*.0021+b*.9+r1.w*.3)*uH*.07*o;p.y+=n(p.x*.0019+b*.7)*uH*.05*o;
+float al=smoothstep(0.,.12,a)*(1.-smoothstep(.5,3.2,b))*(1.-.75*f*step(a,tf)*0.);
+vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
+${smoke ? "gl_PointSize=clamp((uH*(.2+.42*o)*(.7+.6*r1.z))*uScale/-mv.z,2.,900.);vA=al*(.026-.011*o);" : "gl_PointSize=clamp((3.+r1.z*r1.z*7.)*uScale/-mv.z,1.4,9.);vA=al*(.24+.6*r1.z*r1.z);"}
+vA*=(1.-smoothstep(3.4,5.4,uO))*(1.-step(0.,p.z)*.9*smoothstep(1.5,3.,uO));vC=mix(vec3(1.,.72,.42),vec3(1.,.93,.82),clamp((p.z+600.)/1400.,0.,1.));}`,
+        fragmentShader: smoke ? `varying float vA;varying vec3 vC;void main(){float r=length(gl_PointCoord-.5)*2.;float a=exp(-r*r*3.6)-.027;if(a<.002)discard;gl_FragColor=vec4(vC*a*vA,1.);}`
+          : `varying float vA;varying vec3 vC;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.1,r);if(a*vA<.02)discard;gl_FragColor=vec4(vC*a*vA,1.);}` });
+      const q_ = new THREE.Points(g, m); q_.frustumCulled = false; q_.renderOrder = smoke ? 51 : 52; iscene.add(q_); return q_ };
+    const mob_ = Math.min(innerWidth, innerHeight) < 700, fall = [mkFall(mob_ ? 18000 : 52000, false), mkFall(mob_ ? 420 : 900, true)];
+    flour = { FU, puffs, sheet: sh, fall, dust: fd };
   }
   /* scatti più ravvicinati sopra la fetta, con la stessa dissolvenza del film in 2D */
   const lvM = I.lv.map((L, i) => { if (!i) return null; const m = new THREE.Mesh(new THREE.PlaneGeometry(L.rect[2], L.rect[3]), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0, map: mk(L.img) }));
@@ -240,6 +264,9 @@ if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.96,.9)*a*vI*uFade*2.3*(.55+.45*(1.-v
       flour.sheet.material.opacity = .5 * flour.FU.uFade.value; flour.sheet.visible = flour.FU.uFade.value > 0; const T_ = flour.FU.uT.value; for (const m of flour.puffs) { const u = m.userData; m.position.set(u.p0.x + Math.sin(T_ * .07 * u.sp + u.ph) * 300 + T_ * 30, u.p0.y + Math.sin(T_ * .05 * u.sp + u.ph * 2) * 150, u.p0.z); m.rotation.z = u.ph + T_ * .03 * u.sp; m.material.opacity = u.op * flour.FU.uFade.value * (.6 + .4 * Math.sin(T_ * .11 * u.sp + u.ph)) } }
     for (let i = 1; i < lvM.length; i++) { const a = st.al[i] || 0, m = lvM[i]; m.visible = a > 0;
       m.material.opacity = a }
+    { const O = st.op == null ? 99 : st.op, li = ss((O - 1.5) / 2.3), hal = iscene.getObjectByName("halo"); /* prima il controluce, poi la luce sulla mollica */
+      topM.color.setScalar(li); for (const m of lvM) if (m) m.material.color.setScalar(li); sun.intensity = 1.9 * (.12 * ss(O / 1.4) + .88 * li); amb.intensity = 1.5 * (.05 * ss(O / 1.4) + .95 * li);
+      if (hal) hal.material.opacity = ss((O + .1) / 1.6); if (flour) { flour.dust.material.opacity = li; flour.sheet.material.opacity *= .35 + .65 * li; for (const f of flour.fall) { f.visible = O < 5.6; f.material.uniforms.uO.value = O } } }
     r.render(iscene, icam); return r.domElement }
   /* ================= film dal passaggio in poi: foto → cavità 3D → lieviti e batteri → molecole ================= */
   const env = makeEnv(r); scene.environment = env;
@@ -248,44 +275,52 @@ if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.96,.9)*a*vI*uFade*2.3*(.55+.45*(1.-v
   const keyL = new THREE.DirectionalLight(0xffeccc, 2.6); scene.add(keyL); scene.add(keyL.target);
   keyL.castShadow = true; keyL.shadow.mapSize.set(SMS, SMS); keyL.shadow.bias = -.0005; keyL.shadow.normalBias = .02;
   const head = new THREE.PointLight(0xfff2e0, .7, 0, 0); scene.add(head);
-  const cell = o.holes ? makeCell(scene, { F: o.F, holes: o.holes }) : null;
+  const cell = o.holes ? makeCell(scene, { F: o.F, holes: o.holes, mob: Math.min(innerWidth, innerHeight) < 700 }) : null; if (cell) cell.U.uPhoto.value = wallT;
+  const pv = new THREE.Vector3();
   let life = null, mol = null;
   const ensure = () => { if (!life) { life = makeLife(env); mol = makeMolecules(env) } };
   const mkRT = () => { const t = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }); t.texture.colorSpace = THREE.SRGBColorSpace; return t };
-  const rtA = mkRT(), rtB = mkRT(), cap = mkRT();
-  const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
-  /* occlusione ambientale (GTAO) per ogni scena: i punti di contatto e le pieghe si scuriscono come nella realtà */
-  
-  let aoW = 0, aoH = 0;
+  const rtA = mkRT(), rtB = mkRT();
   const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
-    uniforms: { tA: { value: rtA.texture }, tB: { value: rtB.texture }, aoA: { value: white }, aoB: { value: white }, uKA: { value: 0 }, uKB: { value: 0 }, uTA: { value: 0 }, uTB: { value: 0 }, uT: { value: 0 },
-      uDbg: { value: 0 }, uW: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() } },
+    uniforms: { tA: { value: rtA.texture }, tB: { value: rtB.texture }, uTA: { value: 0 }, uTB: { value: 0 }, uT: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() },
+      uR: { value: 0 }, uC: { value: new THREE.Vector2() }, uAsp: { value: 1 }, uZ: { value: 1 }, uSeed: { value: 0 }, uRim: { value: new THREE.Color() } },
     vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}",
-    fragmentShader: `uniform sampler2D tA,tB,aoA,aoB;uniform float uDbg,uW,uSh,uKA,uKB,uTA,uTB,uT;uniform vec2 uPx;varying vec2 vU;
+    fragmentShader: `uniform sampler2D tA,tB;uniform float uSh,uTA,uTB,uT,uR,uAsp,uZ,uSeed;uniform vec2 uPx,uC;uniform vec3 uRim;varying vec2 vU;
 #include <tonemapping_pars_fragment>
 float lu(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
-/* resa da ripresa: occlusione, curva filmica morbida sulle luci alte */
-vec3 grade(vec3 c,float ao,float k,float tm){ao=(ao>=0.&&ao<=1.)?ao:1.;c*=mix(1.,ao,k);return mix(c,ACESFilmicToneMapping(c*1.05),tm);}
-void main(){vec3 a=texture2D(tA,vU).rgb;
+vec3 grade(vec3 c,float tm){return mix(c,ACESFilmicToneMapping(c*1.05),tm);}
+void main(){vec3 c;float tg=uTA;
+if(uR>0.){ /* la pellicola si apre: il suo bordo si tende verso l'esterno e oltre si vede già la scena successiva */
+vec2 p=(vU-uC)*vec2(uAsp,1.);float r=max(length(p),1e-5),a=atan(p.y,p.x),s=uSeed;
+float f=1.+.11*sin(2.*a+s)+.075*sin(3.*a+s*2.7)+.045*sin(5.*a+s*4.1)+.022*sin(9.*a+s*7.)+.012*sin(17.*a+s*3.);
+float q=r/f,aa=fwidth(q)*1.2;
+float rs=q>uR?mix(q,pow(max(pow(q,2.4)-pow(uR,2.4),0.),1./2.4),.62):0.;
+vec2 dir=p/r;vec3 A=grade(texture2D(tA,uC+dir*rs*f*uZ/vec2(uAsp,1.)).rgb,uTA);
+float w=.035*uR+.004,e=(q-uR)/w,li=.55+.45*dot(dir,normalize(vec2(-.55,.8)));
+A*=1.-.35*exp(-e*e*.12);A+=uRim*(.55*li*exp(-(e-1.1)*(e-1.1)*1.6));
+float k=q/max(uR,1e-5),big=smoothstep(.0,.9,uR);
+vec2 qb=vU+dir*uR*.10*pow(min(k,1.),7.)*(1.-big)/vec2(uAsp,1.);
+vec3 B=grade(texture2D(tB,qb).rgb,uTB);float dk=(1.-.7*smoothstep(.55,1.,k)*(1.-big))*mix(.6,1.,smoothstep(0.,.45,uR));B*=pow(vec3(dk),vec3(.8,1.05,1.5));
+float m=smoothstep(uR-aa,uR+aa,q);c=mix(B,A,m);tg=mix(uTB,uTA,m);}
+else{vec3 a=texture2D(tA,vU).rgb;
 if(uSh>0.){float s=0.;for(int i=0;i<8;i++){float an=float(i)*.785398+.3927;s+=lu(texture2D(tA,vU+vec2(cos(an),sin(an))*uPx).rgb);}
 float s2=0.;for(int i=0;i<8;i++){float an=float(i)*.785398;s2+=lu(texture2D(tA,vU+vec2(cos(an),sin(an))*uPx*2.2).rgb);}
 float l=lu(a),bl=(s/8.)*.6+(s2/8.)*.4,dl=clamp((l-bl)*uSh,-.09,.09);a*=max(0.,1.+dl/max(l,.02));}
-a=grade(a,texture2D(aoA,vU).r,uKA,uTA);
-vec3 c=a;if(uW>0.)c=mix(a,grade(texture2D(tB,vU).rgb,texture2D(aoB,vU).r,uKB,uTB),uW);
-float tg=mix(uTA,uTB,uW);vec2 gp=floor(gl_FragCoord.xy)+fract(uT*7.13)*vec2(417.,231.);float gr=fract(sin(dot(gp,vec2(12.9898,78.233)))*43758.5453)-.5;
+c=grade(a,uTA);}
+vec2 gp=floor(gl_FragCoord.xy)+fract(uT*7.13)*vec2(417.,231.);float gr=fract(sin(dot(gp,vec2(12.9898,78.233)))*43758.5453)-.5;
 c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
 #include <colorspace_fragment>
 }` });
   const pq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); pq.frustumCulled = false; const pScene = new THREE.Scene(); pScene.add(pq); const pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  let fkey = "", capped = "", KT = null, C0 = new THREE.Vector3(), Bt = new THREE.Vector3();
+  let fkey = "", KT = null, C0 = new THREE.Vector3(), Bt = new THREE.Vector3();
   const RATE = o.RATE || Math.log(1.5) / 6, T2 = 20.6;
   function poseP(t, st, W, H) {
     const h = st.h, d0 = (H / h.s) / (2 * TAN);
     if (t <= o.tH) { const d = (H / st.s) / (2 * TAN); cam.position.set(st.cx, -st.cy, d) }
     else {
       const kk = W + "x" + H + ":" + h.s.toFixed(5);
-      if (!KT || KT.k !== kk) { C0.set(h.cx, -h.cy, d0); Bt.copy(cell.c); const L0 = C0.distanceTo(Bt), k0 = RATE * d0 / L0, Ke = Math.log(L0 / (.42 * cell.Rm)), dt = .01;
-        const bump = x => ss((x - o.tH) / 1.6) * (1 - .85 * ss((x - (T2 - 2.4)) / 2.4)); let ib = 0; for (let x = o.tH; x < T2; x += dt) ib += bump(x + dt / 2) * dt;
+      if (!KT || KT.k !== kk) { C0.set(h.cx, -h.cy, d0); Bt.copy(cell.c); const L0 = C0.distanceTo(Bt), k0 = RATE * d0 / L0, Ke = Math.log(L0 / (.2 * cell.Rm)), dt = .01;
+        const bump = x => ss((x - o.tH) / 1.6) * (1 - .35 * ss((x - (T2 - 2.4)) / 2.4)); let ib = 0; for (let x = o.tH; x < T2; x += dt) ib += bump(x + dt / 2) * dt;
         const A = k0 + (Ke - k0 * (T2 - o.tH)) / ib, tab = [0]; for (let x = o.tH; x < 31; x += dt) tab.push(tab[tab.length - 1] + (k0 + (A - k0) * bump(x + dt / 2)) * dt);
         KT = { k: kk, tab, dt } }
       const f = (t - o.tH) / KT.dt, i = Math.min(KT.tab.length - 2, Math.floor(f)), K = KT.tab[i] + (KT.tab[i + 1] - KT.tab[i]) * (f - i);
@@ -302,17 +337,16 @@ c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
   let dpr_ = 1, lastMM = 0;
   function film(W, H, dpr, t, st) {
     dpr_ = dpr; const k2 = W + "x" + H + "f" + dpr; if (fkey !== k2) { fkey = k2; key = ""; ikey = ""; r.setPixelRatio(dpr); r.setSize(W, H, false);
-      for (const rt of [rtA, rtB, cap]) { const sm = dpr >= 1.75 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } capped = ""; post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); const q = W * dpr > 1600 ? .5 : .6; aoW = Math.round(W * dpr * q); aoH = Math.round(H * dpr * q) }
+      for (const rt of [rtA, rtB]) { const sm = dpr >= 1.75 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); }
     cam.aspect = W / H; cam.updateProjectionMatrix();
-    const wP = 1 - ss((t - 19.4) / 1.2), wY = ss((t - 19.4) / 1.2) * (1 - ss((t - 24.8) / 1.2)), wM = ss((t - 24.8) / 1.2);
+    /* niente dissolvenze: la scena successiva è già lì, piccola, oltre un'apertura che si allarga mentre la camera ci entra */
+    const P1 = 18.5, P2 = 20.8, P3 = 24.2, P4 = 26.4, wP = t < P2 ? 1 : 0, wY = t > P1 && t < P4 ? 1 : 0, wM = t > P3 ? 1 : 0;
     const list = [];
     if (wP > 0) {
-      /* fotografia del passaggio: l'immagine esatta mostrata in quell'istante diventa la pelle della cavità */
-      if (cell && t > o.tH) { const ck = k2 + ":" + st.h.s.toFixed(5); if (capped !== ck) { capped = ck; cell.show(false); MKU.uMaskOn.value = 0; poseP(o.tH, Object.assign({}, st.h, { h: st.h }), W, H);
-        r.setRenderTarget(cap); r.render(scene, cam); r.setRenderTarget(null); cell.U.uPhoto.value = cap.texture; cell.U.uPV.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse) } }
+      if (cell && t > o.tH) cell.U.uC0.value.set(st.h.cx, -st.h.cy, (H / st.h.s) / (2 * TAN)); /* punto di vista da cui la parete coincide con la foto */
       poseP(t, st, W, H);
       const on = !!cell && t > o.tH; MKU.uMaskOn.value = on ? 1 : 0;
-      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .8) / 2), ss((t - o.tH - 1.3) / 2.4), ss((t - o.tH - 2.6) / 1.8)) }
+      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - .7) / 3.6), ss((t - o.tH - 3.4) / 2)) }
       /* luci della cavità: una lampada sulla camera e una luce radente che gira piano, così il rilievo si legge */
       head.position.copy(cam.position);
       if (cell) { const an = t * .3, dir = new THREE.Vector3(-.55 + .25 * Math.cos(an), .62 + .15 * Math.sin(an), .62).normalize(), dist = Math.max(1, cam.position.z - cell.c.z), hs = Math.min(70, Math.max(4, dist * .95));
@@ -322,21 +356,19 @@ c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
       if (cell && st.MM) { const dE = cam.position.z + cell.D * ss((t - o.tH) / 2.5), sE = H / (2 * TAN * Math.max(dE, 1e-3)); lastMM = st.MM / sE }
       list.push([scene, cam, wP, 1]) }
     if (wY > 0 || wM > 0) ensure();
-    if (wY > 0) list.push([life.scene, life.update(t, W, H, dpr, (t - 19.4) * .17), wY, 0]);
-    if (wM > 0) list.push([mol.scene, mol.update(t, W, H, dpr, (t - 24.8) * .15), wM, 0]);
+    if (wY > 0) list.push([life.scene, life.update(t, W, H, dpr, (t - 19.4) * .17 - 1.5 * (1 - ss((t - P1) / 3.4))), wY, 0]);
+    if (wM > 0) list.push([mol.scene, mol.update(t, W, H, dpr, (t - 24.8) * .15 - 1.3 * (1 - ss((t - P3) / 3.4))), wM, 0]);
     const A = list[0], B = list[1];
-    /* forza dell'occlusione e della resa filmica per ciascuna scena (la foto resta com'è) */
-    const kOf = e => e[3] ? (cell ? cell.U.uMix.value : 0) : 1;
-    const aoP = e => e[0] === scene ? { radius: Math.max(.6, Math.min(3, (cam.position.z - (cell ? cell.c.z : 0)) * .09)), thickness: 1, distanceExponent: 1.5, scale: 1.1, samples: 12 }
-      : e[0] === (life && life.scene) ? { radius: 3.2, thickness: 2, distanceExponent: 1.6, scale: 1, samples: 12 } : { radius: .9, thickness: .6, distanceExponent: 1.4, scale: 1, samples: 12 };
-    const hideP = layers.map(L => L.m);
     r.setRenderTarget(rtA); r.render(A[0], A[1]);
-    const kA = kOf(A); post.uniforms.aoA.value = white;
-    if (B) { r.setRenderTarget(rtB); r.render(B[0], B[1]); post.uniforms.aoB.value = white }
+    const kA = A[3] ? ss((t - 15.6) / 2.4) : 1;
+    if (B) { r.setRenderTarget(rtB); r.render(B[0], B[1]); }
     r.setRenderTarget(null);
-    post.uniforms.uKA.value = kA; post.uniforms.uTA.value = kA; post.uniforms.uKB.value = B ? kOf(B) : 0; post.uniforms.uTB.value = B ? kOf(B) : 0; post.uniforms.uT.value = t;
-    post.uniforms.uW.value = B ? B[2] : 0;
-    post.uniforms.uSh.value = (window.__nosh ? 0 : 1) * (A[3] ? 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .8) / 2)) : 0);
+    const u = post.uniforms; u.uTA.value = kA; u.uTB.value = 1; u.uT.value = t; u.uR.value = 0;
+    if (B) { const cellP = !!A[3], x = cl(cellP ? (t - P1) / (P2 - P1) : (t - P3) / (P4 - P3)), asp = W / H, c = u.uC.value;
+      pv.copy(cellP ? cell.c : life.hero).project(A[1]); c.set(pv.x * .5 + .5, pv.y * .5 + .5);
+      const far = Math.hypot(Math.max(c.x, 1 - c.x) * asp, Math.max(c.y, 1 - c.y)) * 1.35;
+      u.uR.value = far * (Math.exp(4.6 * x) - 1) / (Math.exp(4.6) - 1); u.uAsp.value = asp; u.uZ.value = Math.exp(-.9 * x * x); u.uSeed.value = cellP ? .4 : 2.3; u.uRim.value.setRGB(1, cellP ? .8 : .5, cellP ? .48 : .36) }
+    post.uniforms.uSh.value = (window.__nosh ? 0 : 1) * (A[3] ? 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .5) / 2.6)) : 0);
     r.render(pScene, pCam); return r.domElement;
   }
   const warm0 = warm;
