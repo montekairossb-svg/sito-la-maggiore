@@ -65,12 +65,36 @@ float a=clamp(.05+.95*pow(f,2.6)+sp+sp2,0.,1.)*uOp*vA;gl_FragColor=vec4(uTint*(.
 function glowPoints(n, col, size) {
   const g = new THREE.BufferGeometry(), P = new Float32Array(n * 3), A = new Float32Array(n);
   g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("a", new THREE.BufferAttribute(A, 1));
-  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uC: { value: new THREE.Color(col) }, uS: { value: size }, uScale: { value: 500 }, uOp: { value: 1 } },
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uC: { value: new THREE.Color(col) }, uS: { value: size }, uScale: { value: 500 }, uOp: { value: 1 } },
     vertexShader: `attribute float a;uniform float uS,uScale;varying float vA;void main(){vA=a;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(uS*uScale/-mv.z,1.,96.)*step(.001,a);}`,
     fragmentShader: `uniform vec3 uC;uniform float uOp;varying float vA;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float core=smoothstep(.42,.3,r),halo=pow(1.-r,2.)*.55;
-gl_FragColor=vec4(mix(uC,vec3(1.),core*.55)*(core+halo)*vA*uOp,1.);}` });
+float hi=smoothstep(.34,.0,length(gl_PointCoord-vec2(.42,.4))*2.);gl_FragColor=vec4(mix(uC,vec3(1.),hi*.7),(core+halo*.5*(1.-core))*vA*uOp);}` });
   const p = new THREE.Points(g, m); p.frustumCulled = false; return { p, P, A, m };
 }
+
+/* ---------- glutine come al microscopio ottico: fili traslucidi, bordo scuro, interno chiaro con minuscole inclusioni; i fili fuori dal piano di fuoco sono larghi e sfumati ---------- */
+function fibre(pts, T, rf, soft, NR = 14) {
+  const cv = new THREE.CatmullRomCurve3(pts), fr = cv.computeFrenetFrames(T, false), len = cv.getLength(), n = (T + 1) * (NR + 1), P = new Float32Array(n * 3), N = new Float32Array(n * 3), A = new Float32Array(n * 3), I = new Uint32Array(T * NR * 6), v = new THREE.Vector3(); let q = 0;
+  for (let i = 0; i <= T; i++) { const u = i / T, c = cv.getPointAt(u), rr = rf(u, len); for (let m = 0; m <= NR; m++) { const a = m / NR * 6.28319, k = i * (NR + 1) + m; v.copy(fr.normals[i]).multiplyScalar(-Math.cos(a)).addScaledVector(fr.binormals[i], Math.sin(a));
+      N.set([v.x, v.y, v.z], k * 3); P.set([c.x + v.x * rr, c.y + v.y * rr, c.z + v.z * rr], k * 3); A.set([u * len, soft, rr], k * 3);
+      if (i < T && m < NR) { const b = k + NR + 1; I[q++] = k; I[q++] = b; I[q++] = k + 1; I[q++] = b; I[q++] = b + 1; I[q++] = k + 1 } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(N, 3)); g.setAttribute("aF", new THREE.BufferAttribute(A, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g }
+const fibreMat = (fog, fogC) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uO: { value: 1 }, uFog: { value: fog || 0 }, uFC: { value: new THREE.Color(fogC || 0xffffff) } },
+  vertexShader: `attribute vec3 aF;varying vec3 vN,vV,vF;varying float vD;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;vD=-mv.z;vF=aF;gl_Position=projectionMatrix*mv;}`,
+  fragmentShader: `uniform float uO,uFog;uniform vec3 uFC;varying vec3 vN,vV,vF;varying float vD;
+float h1(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 n=normalize(vN),v=normalize(vV);float c=clamp(dot(n,v),0.,1.),x=sqrt(1.-c*c);
+/* a fuoco: contorno bruno netto, dentro miele chiaro che lascia passare la luce */
+float edge=smoothstep(.5,.93,x),l=vF.x/vF.z;
+float gr=smoothstep(.56,.8,n2(vec2(l*.75,n.y*2.6+l*.05)))*(1.-edge),st=n2(vec2(l*.16,n.x*5.));
+vec3 body=mix(vec3(.42,.16,.035),vec3(.78,.42,.13),smoothstep(.75,.15,x));body=mix(body,vec3(.20,.07,.012),gr*.6+st*.16);
+vec3 col=mix(body,vec3(.11,.032,.005),edge*.92);float a=mix(.66+.2*gr,.98,edge);
+float sp=pow(max(dot(reflect(-v,n),normalize(vec3(-.45,.65,.6))),0.),36.);col+=sp*vec3(.75,.62,.42);
+/* fuori fuoco: niente contorno, una scia morbida */
+float sa=pow(c,1.5)*.6;vec3 sc=vec3(.10,.03,.004);
+col=mix(col,sc,vF.y);a=mix(a,sa,vF.y);
+col=mix(col,uFC,1.-exp(-uFog*uFog*vD*vD));a*=smoothstep(.6,2.4,vD);gl_FragColor=vec4(col,a*uO);}` });
 
 /* ======================= 1) la cella: l'alveolo diventa una cavità 3D ======================= */
 const SMS = 2048;
@@ -151,34 +175,44 @@ gl_FragColor.rgb*=vAO;
   const floor = new THREE.Mesh(pg, wallMat()); floor.frustumCulled = false; floor.renderOrder = -10; floor.visible = false; floor.receiveShadow = true; scene.add(floor);
   /* fibrille di glutine: tese sopra i granuli, che seguono senza mai entrarci, con le estremità che si assottigliano */
   const hAt = (x, y) => { let h = 0; for (const g of near(x, y)) { const dx = x - g.x, dy = y - g.y, d = Math.hypot((dx * g.c + dy * g.s) / g.e, -dx * g.s + dy * g.c) / g.r; if (d < 1) h = Math.max(h, g.h * Math.sqrt(1 - d * d)) } return h };
-  const tubes = [], NR = 12;
-  for (let k = 0; k < 40; k++) { const r = k < 8 ? lerp(.1, .15, R()) : lerp(.045, .09, R()), a = R() * Math.PI, off = lerp(-24, 24, R()), L = lerp(16, 46, R()), sh = lerp(-10, 10, R()), wa = lerp(.6, 2.2, R()), wf = lerp(.8, 2.2, R()), ph = R() * 6, NP = 150, c = Math.cos(a), s_ = Math.sin(a), X = [], Hh = [];
-    for (let i = 0; i <= NP; i++) { const l = (i / NP - .5) * L + sh, w = off + wa * Math.sin(i / NP * wf * 6.283 + ph), x = cx + c * l - s_ * w, y = cy + s_ * l + c * w; X.push([x, y]); Hh.push(hAt(x, y)) }
-    const mx = Hh.map((_, i) => { let m = 0; for (let q = -5; q <= 5; q++) m = Math.max(m, Hh[Math.min(NP, Math.max(0, i + q))]); return m }), av = mx.map((_, i) => { let m = 0; for (let q = -5; q <= 5; q++) m += mx[Math.min(NP, Math.max(0, i + q))]; return m / 11 });
-    const pts = X.map(([x, y], i) => new THREE.Vector3(F[0] + x, -(F[1] + y), zAt(x, y) + av[i] + r * .5)), cv = new THREE.CatmullRomCurve3(pts), T = 260, g = new THREE.TubeGeometry(cv, T, r, NR, false), gp = g.attributes.position;
-    for (let i = 0; i <= T; i++) { const q = cv.getPointAt(i / T), e_ = ss(Math.min(i, T - i) / 16), w = .55 + .45 * e_; for (let m = 0; m <= NR; m++) { const z = i * (NR + 1) + m; gp.setXYZ(z, lerp(q.x, gp.getX(z), w), lerp(q.y, gp.getY(z), w), lerp(q.z, gp.getZ(z), w) - (1 - e_) * (r * 3 + .7)) } }
-    tubes.push(g) }
-  const tm = rimify(new THREE.MeshPhysicalMaterial({ color: 0x8a4a18, roughness: .42, clearcoat: .5, clearcoatRoughness: .3, sheen: .35, sheenColor: new THREE.Color(0xffd09a), sheenRoughness: .4, transparent: true, opacity: 0, envMapIntensity: .4 }), 0xe09040, .12);
-  const strands = new THREE.Mesh(mergeGeos(tubes), tm); strands.renderOrder = -9; strands.visible = false; strands.castShadow = strands.receiveShadow = true; scene.add(strands);
+  /* rete: fili principali su più piani, rami che nascono da un filo e confluiscono in un altro (mai estremità libere), nodi ispessiti */
+  const env_ = P2 => { const n = P2.length - 1, H_ = P2.map(([x, y]) => hAt(x, y)), mx = H_.map((_, i) => { let m = 0; for (let q = -5; q <= 5; q++) m = Math.max(m, H_[Math.min(n, Math.max(0, i + q))]); return m });
+    return P2.map(([x, y], i) => { let m = 0; for (let q = -6; q <= 6; q++) m += mx[Math.min(n, Math.max(0, i + q))]; return zAt(x, y) + m / 13 }) };
+  const tubes = [], MA = [], NP = 150, v3 = ([x, y], z) => new THREE.Vector3(F[0] + x, -(F[1] + y), z);
+  const main = (a, off, L, r, lift, soft, wa) => { const wf = lerp(.7, 1.7, R()), ph = R() * 6, w2 = lerp(2.5, 4.5, R()), c = Math.cos(a), s_ = Math.sin(a), X = [];
+    for (let i = 0; i <= NP; i++) { const u = i / NP, l = (u - .5) * L, w = off + wa * Math.sin(u * wf * 6.283 + ph) + wa * .22 * Math.sin(u * w2 * 6.283 + ph * 2); X.push([cx + c * l - s_ * w, cy + s_ * l + c * w]) }
+    const z = env_(X).map((q, i) => q + r + lift + lift * .35 * Math.sin(i / NP * 7 + ph)), p = X.map((q, i) => v3(q, z[i])), m = { X, z, r, lift, soft }; tubes.push(fibre(p, 280, () => r, soft)); if (!soft) MA.push(m); return m };
+  for (let k = 0; k < 17; k++) { const a = k * 1.13 + R() * .8, off = (R() < .5 ? -1 : 1) * (.06 + .94 * Math.pow(R(), 1.15)) * 21, r = k < 5 ? lerp(.13, .19, R()) : lerp(.055, .1, R()), lift = k % 3 === 2 ? lerp(.7, 1.6, R()) : .02, L = lerp(48, 70, R()), wa = lerp(.8, 2.4, R());
+    main(a, off, L, r, lift, 0, wa); if (k % 5 === 1) main(a + .035, off + r * 3.2, L, r * .62, lift, 0, wa) }
+  for (let n = 0, tr = 0; n < 54 && tr < 3000; tr++) { const A = MA[Math.floor(R() * MA.length)], B_ = MA[Math.floor(R() * MA.length)]; if (A === B_) continue;
+    const i = 8 + Math.floor(R() * (NP - 16)), p = A.X[i]; if (Math.hypot(p[0] - cx, p[1] - cy) > (n < 22 ? 11 : 25)) continue;
+    const jj = 8 + Math.floor(R() * (NP - 16)), q = B_.X[jj], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < 3.5 || d > (n < 22 ? 9 : 14)) continue;
+    const tg = (M_, i_, o_) => { const a = M_.X[i_ - 3], b = M_.X[i_ + 3]; let x = b[0] - a[0], y = b[1] - a[1]; const l = Math.hypot(x, y); x /= l; y /= l; const sg = x * o_[0] + y * o_[1] < 0 ? -1 : 1; return [x * sg, y * sg] };
+    const t0 = tg(A, i, [q[0] - p[0], q[1] - p[1]]), t1 = tg(B_, jj, [q[0] - p[0], q[1] - p[1]]), h = d * .42, X = []; for (let u = 0; u <= 60; u++) { const t = u / 60, m = 1 - t, b0 = m * m * m, b1 = 3 * m * m * t, b2 = 3 * m * t * t, b3 = t * t * t; X.push([0, 1].map(e => b0 * p[e] + b1 * (p[e] + t0[e] * h) + b2 * (q[e] - t1[e] * h) + b3 * q[e])) }
+    const ev = env_(X), r = Math.min(A.r, B_.r) * lerp(.45, .8, R()), z = ev.map((e, u) => { const t = u / 60, f = Math.min(1, Math.min(t, 1 - t) * 5), lin = lerp(A.z[i], B_.z[jj], t); return lerp(lin, Math.max(e + r, lin), ss(f)) });
+    tubes.push(fibre(X.map((e, u) => v3(e, z[u])), 90, (u, L) => r * (1 + .75 * Math.exp(-u * L / (r * 5)) + .75 * Math.exp(-(1 - u) * L / (r * 5))), 0, 12)); n++ }
+  for (let k = 0; k < 9; k++) main(k * 2.17 + .4, (k % 2 ? 1 : -1) * lerp(1.5, 17, k / 8), 70, lerp(.13, .25, R()), lerp(1.8, 3.8, R()), 1, lerp(1, 3.5, R()));
+  const tm = fibreMat();
+  const strands = new THREE.Mesh(mergeGeos(tubes), tm); strands.renderOrder = -9; strands.visible = false; strands.frustumCulled = false; scene.add(strands);
   return {
     D, c: new THREE.Vector3(F[0] + cx, -(F[1] + cy), -D), Rm, U,
-    show(on) { floor.visible = on; strands.visible = on && tm.opacity > .005 },
-    setMix(m, mg, ms) { U.uMix.value = m; U.uGrow.value = mg; tm.opacity = ms; strands.visible = floor.visible && ms > .005; tm.depthWrite = ms > .6; strands.castShadow = ms > .5 }
+    show(on) { floor.visible = on; strands.visible = on && tm.uniforms.uO.value > .005 },
+    setMix(m, mg, ms) { U.uMix.value = m; U.uGrow.value = mg; tm.uniforms.uO.value = ms; strands.visible = floor.visible && ms > .005 }
   };
 
 }
 function mergeGeos(list) {
   let nv = 0, ni = 0; for (const g of list) { nv += g.attributes.position.count; ni += g.index.count }
-  const P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), I = new Uint32Array(ni); let ov = 0, oi = 0;
-  for (const g of list) { P.set(g.attributes.position.array, ov * 3); Nn.set(g.attributes.normal.array, ov * 3); const ix = g.index.array; for (let i = 0; i < ix.length; i++) I[oi + i] = ix[i] + ov; ov += g.attributes.position.count; oi += ix.length; g.dispose() }
-  const m = new THREE.BufferGeometry(); m.setAttribute("position", new THREE.BufferAttribute(P, 3)); m.setAttribute("normal", new THREE.BufferAttribute(Nn, 3)); m.setIndex(new THREE.BufferAttribute(I, 1)); return m;
+  const P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), I = new Uint32Array(ni), Fa = list[0].attributes.aF ? new Float32Array(nv * 3) : null; let ov = 0, oi = 0;
+  for (const g of list) { P.set(g.attributes.position.array, ov * 3); Nn.set(g.attributes.normal.array, ov * 3); if (Fa) Fa.set(g.attributes.aF.array, ov * 3); const ix = g.index.array; for (let i = 0; i < ix.length; i++) I[oi + i] = ix[i] + ov; ov += g.attributes.position.count; oi += ix.length; g.dispose() }
+  const m = new THREE.BufferGeometry(); m.setAttribute("position", new THREE.BufferAttribute(P, 3)); m.setAttribute("normal", new THREE.BufferAttribute(Nn, 3)); if (Fa) m.setAttribute("aF", new THREE.BufferAttribute(Fa, 3)); m.setIndex(new THREE.BufferAttribute(I, 1)); return m;
 }
 
 /* ======================= 2) lieviti e batteri lattici ======================= */
 export function makeLife(env) {
-  const sc = new THREE.Scene(), BG = 0xb08850; sc.fog = new THREE.FogExp2(BG, .0042); sc.environment = env;
+  const sc = new THREE.Scene(), BG = 0xd2ab6e; sc.fog = new THREE.FogExp2(BG, .0042); sc.environment = env;
   { const c = document.createElement("canvas"); c.width = c.height = 512; const q = c.getContext("2d"), g = q.createRadialGradient(200, 190, 10, 256, 256, 420);
-    g.addColorStop(0, "#d9b47a"); g.addColorStop(.6, "#a77a43"); g.addColorStop(1, "#6e4a22"); q.fillStyle = g; q.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; sc.background = t }
+    g.addColorStop(0, "#f0d9ac"); g.addColorStop(.6, "#d2ab6e"); g.addColorStop(1, "#a07640"); q.fillStyle = g; q.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; sc.background = t }
   sc.add(new THREE.HemisphereLight(0xfff6e4, 0x6a4420, .75));
   const key = new THREE.DirectionalLight(0xfff0d8, 2.8); key.position.set(-30, 40, 40); sc.add(key);
   key.castShadow = true; key.shadow.mapSize.set(SMS, SMS); { const c = key.shadow.camera; c.left = c.bottom = -48; c.right = c.top = 48; c.near = 1; c.far = 260 } key.shadow.bias = -.0004; key.shadow.normalBias = .04; key.shadow.radius = 4;
@@ -193,21 +227,27 @@ export function makeLife(env) {
     G.push({ p, r: lerp(7, 15, R()), f: lerp(.4, .55, R()), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(R() * 6, R() * 6, R() * 6)), w: lerp(-.03, .03, R()) }) }
   sc.add(gr);
   const tubes = []; for (let k = 0; k < 14; k++) { const pts = [], a = new THREE.Vector3(lerp(-120, 120, R()), lerp(-80, 80, R()), lerp(-150, -20, R())), d = new THREE.Vector3(R() - .5, R() - .5, (R() - .5) * .6).normalize(), r = lerp(.9, 2.2, R());
-    for (let i = 0; i <= 60; i++) { const s = (i / 60 - .5) * 240; pts.push(a.clone().add(d.clone().multiplyScalar(s)).add(new THREE.Vector3(Math.sin(s * .03 + k) * 9, Math.cos(s * .025 + k * 2) * 9, Math.sin(s * .02 + k * 3) * 6))) }
-    tubes.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, r, 24, false)) }
-  sc.add(new THREE.Mesh(mergeGeos(tubes), rimify(new THREE.MeshPhysicalMaterial({ color: 0x93501c, roughness: .4, clearcoat: .5, sheen: .4, sheenColor: new THREE.Color(0xffd09a), envMapIntensity: .5 }), 0xe09040, .14)));
+    for (let i = 0; i <= 60; i++) { const s = (i / 60 - .5) * 460; pts.push(a.clone().add(d.clone().multiplyScalar(s)).add(new THREE.Vector3(Math.sin(s * .03 + k) * 9, Math.cos(s * .025 + k * 2) * 9, Math.sin(s * .02 + k * 3) * 6))) }
+    tubes.push(fibre(pts, 240, () => r * (k % 4 === 3 ? 1.9 : .8), k % 4 === 3 ? 1 : 0, 20)) }
+  { const fm = new THREE.Mesh(mergeGeos(tubes), fibreMat(.0042, BG)); fm.frustumCulled = false; fm.renderOrder = -5; sc.add(fm) }
   /* lieviti: cellula madre ellissoidale con cicatrici di gemmazione, e la figlia che cresce */
-  const yg = new THREE.SphereGeometry(1, 168, 112); { const p = yg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), e = 1 + .035 * fbm(nz, x * 2.2, y * 2.2, z * 2.2) + .006 * nz(x * 9, y * 9, z * 9); p.setXYZ(i, x * e * 1.16, y * e, z * e) } yg.computeVertexNormals() }
+  const yg = new THREE.SphereGeometry(1, 168, 112); { const p = yg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), e = 1 + .014 * fbm(nz, x * 2.2, y * 2.2, z * 2.2) + .002 * nz(x * 9, y * 9, z * 9); p.setXYZ(i, x * e * 1.16, y * e, z * e) } yg.computeVertexNormals() }
   /* parete cellulare traslucida: la luce passa e si intravedono vacuolo, nucleo e goccioline */
-  const ym = rimify(new THREE.MeshPhysicalMaterial({ color: 0xf3cf8e, roughness: .34, transmission: .62, thickness: 1.5, ior: 1.38, attenuationColor: new THREE.Color(0xd8963c), attenuationDistance: 7,
-    clearcoat: .45, clearcoatRoughness: .25, sheen: .7, sheenColor: new THREE.Color(0xfff0c8), sheenRoughness: .45, envMapIntensity: .7 }), 0xffc878, .3, 1.8);
-  const orgV = new THREE.MeshStandardMaterial({ color: 0xfbf1da, roughness: .15, envMapIntensity: .8 }), orgN = new THREE.MeshStandardMaterial({ color: 0xa8692c, roughness: .5 }), orgL = new THREE.MeshStandardMaterial({ color: 0xffcf6a, roughness: .2, emissive: 0x6a3a08 });
+  const cellMat = (cC, cE, a0) => new THREE.ShaderMaterial({ transparent: true, uniforms: { uC: { value: new THREE.Color(cC) }, uE: { value: new THREE.Color(cE) }, uA: { value: a0 }, uFC: { value: new THREE.Color(BG) } },
+    vertexShader: `varying vec3 vN,vV,vP;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;vP=position;gl_Position=projectionMatrix*mv;}`,
+    fragmentShader: `uniform vec3 uC,uE,uFC;uniform float uA;varying vec3 vN,vV,vP;void main(){vec3 n=normalize(vN),v=normalize(vV);float c=clamp(dot(n,v),0.,1.),x=sqrt(1.-c*c);
+/* contorno scuro della parete, subito dentro un anello chiaro di rifrazione, al centro la cellula è trasparente */
+float edge=smoothstep(.86,.975,x),ring=smoothstep(.62,.8,x)*(1.-smoothstep(.8,.9,x));vec3 L=normalize(vec3(-.45,.65,.6));
+vec3 col=uC*(.72+.34*max(dot(n,L),0.));col=mix(col,vec3(1.,.95,.8),ring*.6);col=mix(col,uE,edge*.9);float a=mix(uA+.25*ring,.97,edge);
+float sp=pow(max(dot(reflect(-v,n),L),0.),60.)*.8;col+=sp;a=max(a,sp);
+float d=length(vV);col=mix(col,uFC,1.-exp(-d*d*.0000176));gl_FragColor=vec4(col,a);}` });
+  const ym = cellMat(0xf0c270, 0x6b3a0c, .5), orgV = cellMat(0xfff3d8, 0xb07a34, .55), orgN = new THREE.MeshStandardMaterial({ color: 0xa8692c, roughness: .5 }), orgL = new THREE.MeshStandardMaterial({ color: 0xc8842c, roughness: .3 }); orgV.depthWrite = false;
   const sg = new THREE.SphereGeometry(1, 32, 20);
   const scarM = new THREE.MeshPhysicalMaterial({ color: 0xb98a46, roughness: .55, clearcoat: .2 });
   const Y = [], YP = [[0, 0, 0, 5.2], [-21, 11, -16, 4.6], [24, -9, -24, 4.8], [-14, -15, -6, 4.2], [17, 15, -40, 4.9], [-36, -4, -52, 5], [40, 24, -70, 4.6], [-6, 30, -64, 4.5], [8, -30, -46, 4.7], [-48, 30, -95, 5]];
   for (const [x, y, z, s] of YP) { const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); const m = new THREE.Mesh(yg, ym); m.castShadow = m.receiveShadow = true; g.add(m);
-    { const v = new THREE.Mesh(sg, orgV); v.scale.set(.46, .42, .42); v.position.set(.18, .08, 0); g.add(v); const n = new THREE.Mesh(sg, orgN); n.scale.setScalar(.24); n.position.set(-.42, -.12, .2); g.add(n);
-      for (let k = 0; k < 6; k++) { const l = new THREE.Mesh(sg, orgL); l.scale.setScalar(lerp(.05, .09, R())); l.position.set(lerp(-.6, .6, R()), lerp(-.5, .5, R()), lerp(-.5, .5, R())); g.add(l) } }
+    { const v = new THREE.Mesh(sg, orgV); v.renderOrder = -1; v.scale.set(.46, .42, .42); v.position.set(.18, .08, 0); g.add(v); const n = new THREE.Mesh(sg, orgN); n.scale.setScalar(.24); n.position.set(-.42, -.12, .2); g.add(n);
+      for (let k = 0; k < 13; k++) { const l = new THREE.Mesh(sg, orgL); l.scale.setScalar(lerp(.05, .09, R())); l.position.set(lerp(-.6, .6, R()), lerp(-.5, .5, R()), lerp(-.5, .5, R())); g.add(l) } }
     for (let k = 0; k < 0; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.11, .025, 10, 32), scarM), n = new THREE.Vector3(R() - .5, R() - .5, R() - .5).normalize(); t.position.copy(n.clone().multiply(new THREE.Vector3(1.16, 1, 1)).multiplyScalar(1.0)); t.lookAt(t.position.clone().multiplyScalar(2)); g.add(t) }
     const bud = new THREE.Mesh(yg, ym); bud.castShadow = bud.receiveShadow = true; const dir = new THREE.Vector3(R() < .5 ? 1 : -1, lerp(-.5, .5, R()), lerp(-.3, .6, R())).normalize(); g.add(bud);
     g.rotation.set(R() * 3, R() * 3, R() * 3); sc.add(g); Y.push({ g, bud, dir, ph: R(), per: lerp(5.5, 8, R()), sp: lerp(-.08, .08, R()), p0: g.position.clone(), s }) }
@@ -218,7 +258,7 @@ export function makeLife(env) {
     B.push({ p, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(R() * 6, R() * 6, R() * 6)), ax: new THREE.Vector3(R() - .5, R() - .5, R() - .5).normalize(), w: lerp(.1, .35, R()), ph: R() * 6, pair: R() < .4, len: lerp(.85, 1.2, R()), div: R() }) }
   const NBI = NB * 2; const bi = new THREE.InstancedMesh(ba.geometry, bm, NBI); bi.castShadow = bi.receiveShadow = true; sc.add(bi);
   /* zuccheri (maltosio) che vanno verso i lieviti; CO2 che esce; acidi lattico (arancio) e acetico (verde) dai batteri */
-  const SU = glowPoints(420, 0xbfe8ff, .55), AL = glowPoints(360, 0xff9a3a, .5), AC = glowPoints(240, 0x56c27a, .5); sc.add(SU.p, AL.p, AC.p);
+  const SU = glowPoints(420, 0x4fb0e8, .62), AL = glowPoints(360, 0xf07a12, .62), AC = glowPoints(240, 0x2fa35a, .62); sc.add(SU.p, AL.p, AC.p);
   const sug = []; for (let i = 0; i < 420; i++) { const y = Y[i % 6], d = new THREE.Vector3(R() - .5, R() - .5, R() - .5).normalize(); sug.push({ y, d, r0: lerp(14, 30, R()), ph: R(), per: lerp(3.5, 6, R()) }) }
   const acd = []; for (let i = 0; i < 600; i++) { const b = B[Math.floor(R() * NB)], d = new THREE.Vector3(R() - .5, R() - .5, R() - .5).normalize(); acd.push({ b, d, ph: R(), per: lerp(3, 5, R()), sp: lerp(4, 9, R()) }) }
   const NC = 140, co = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 32, 20), bubbleMat(), NC); co.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(NC * 3), 3); sc.add(co);
