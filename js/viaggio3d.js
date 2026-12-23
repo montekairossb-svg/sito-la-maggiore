@@ -366,7 +366,7 @@ c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
     const u = post.uniforms; u.uTA.value = kA; u.uTB.value = 1; u.uT.value = t; u.uR.value = 0;
     if (B) { const cellP = !!A[3], x = cl(cellP ? (t - P1) / (P2 - P1) : (t - P3) / (P4 - P3)), asp = W / H, c = u.uC.value;
       pv.copy(cellP ? cell.c : life.hero).project(A[1]); c.set(pv.x * .5 + .5, pv.y * .5 + .5);
-      const far = Math.hypot(Math.max(c.x, 1 - c.x) * asp, Math.max(c.y, 1 - c.y)) * 1.35;
+      const far = Math.hypot(Math.max(c.x, 1 - c.x) * asp, Math.max(c.y, 1 - c.y)) * 1.5;
       u.uR.value = far * (Math.exp(4.6 * x) - 1) / (Math.exp(4.6) - 1); u.uAsp.value = asp; u.uZ.value = Math.exp(-.9 * x * x); u.uSeed.value = cellP ? .4 : 2.3; u.uRim.value.setRGB(1, cellP ? .8 : .5, cellP ? .48 : .36) }
     post.uniforms.uSh.value = (window.__nosh ? 0 : 1) * (A[3] ? 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .5) / 2.6)) : 0);
     r.render(pScene, pCam); return r.domElement;
