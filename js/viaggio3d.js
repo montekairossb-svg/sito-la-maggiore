@@ -3,8 +3,8 @@
    2) ingresso nell'alveolo: gli scatti macro prendono rilievo (profondità ricavata da luce e ombra) e la camera scende
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
-import { makeEnv, makeCell, makeLife, makeMolecules } from "./micro3d.js?v=8";
-const SMS = Math.min(screen.width, screen.height) < 600 ? 1024 : 2048;
+import { makeEnv, makeCell, makeLife, makeMolecules } from "./micro3d.js?v=9";
+const SMS = 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 const cl = x => Math.max(0, Math.min(1, x));
@@ -120,7 +120,11 @@ diffuseColor.rgb*=mix(cS_,cB_*1.08,smoothstep(0.,1.,b_));diffuseColor.a*=1.-smoo
   { const pa = topG.attributes.position, ua = topG.attributes.uv; for (let i = 0; i < pa.count; i++) ua.setXY(i, pa.getX(i) / FWc, 1 + pa.getY(i) / FHc) }
   const topT = mk(o.intro.lv[0].img);
   const topM = new THREE.MeshBasicMaterial({ map: topT });
-  topM.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", "diffuseColor.rgb *= texture2D( map, vMapUv ).rgb;") };
+  const LU = { uL: { value: 99 }, uLb: { value: new THREE.Vector4(xl / FWc, 1 - yb / FHc, (xr - xl) / FWc, 0) } };
+  /* luce soffusa: una penombra larghissima scopre la mollica dal lato del controluce, passando da un tono ambrato alla luce piena */
+  topM.onBeforeCompile = sh => { Object.assign(sh.uniforms, LU); sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uL;uniform vec4 uLb;").replace("#include <map_fragment>", `vec3 tx_=texture2D(map,vMapUv).rgb;
+{float x_=(vMapUv.x-uLb.x)/uLb.z,y_=(vMapUv.y-uLb.y)/uLb.z,d_=length(vec2(x_-.62,(y_-.62)*.9));float k_=clamp((uL-.3-d_*.9)/3.9,0.,1.);k_=k_*k_*(3.-2.*k_);k_=.035+.965*k_;tx_*=mix(vec3(k_)*mix(vec3(1.,.66,.36),vec3(1.),k_),vec3(1.),step(6.,uL));}
+diffuseColor.rgb*=tx_;`) };
   topM.side = THREE.DoubleSide; const faceM = new THREE.Mesh(topG, topM); iscene.add(faceM);
   let crustM; { const n = outl.length, DEP = TH, NS = 14, posA = [], uvA = [], idx = []; /* TH = profondità della mezza pagnotta */
     let L = 0, Lt = 0; for (let i = 0; i < n; i++) { const [x, y] = outl[i], [qx, qy] = outl[(i + 1) % n]; Lt += Math.hypot(qx - x, qy - y) }
@@ -219,31 +223,31 @@ if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.96,.9)*a*vI*uFade*2.3*(.55+.45*(1.-v
     const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
     const fd = new THREE.Mesh(new THREE.PlaneGeometry((xr - xl) * 1.7, TH * 2.4), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false }));
     fd.rotation.x = -Math.PI / 2; fd.position.set(ox0 - bx, 2, TH * .2); ground.add(fd);
-    /* apertura: una cascata di farina cade nel controluce, tocca il palco e si apre in una nuvola; dalla nuvola esce il pane */
-    const mkFall = (N, smoke) => { const P0 = new Float32Array(N * 3), R1 = new Float32Array(N * 4), R2 = new Float32Array(N * 4), w_ = xr - xl;
-      for (let i = 0; i < N; i++) { const g = Math.sqrt(-2 * Math.log(1 - Math.random() * .999)) * Math.cos(Math.random() * 6.283);
-        P0[i * 3] = ox0 + g * w_ * .17; P0[i * 3 + 1] = -yt + Hh * R_(.45, 1.1); P0[i * 3 + 2] = i % 3 ? R_(-TH - 300, -200) : R_(250, 1300);
-        R1[i * 4] = Math.pow(Math.random(), 1.5) * 2.0 - .35; R1[i * 4 + 1] = R_(.75, 1.25); R1[i * 4 + 2] = Math.random(); R1[i * 4 + 3] = Math.random() * 6.283;
-        const a = Math.random() * 6.283, d = Math.pow(Math.random(), .6); R2[i * 4] = Math.cos(a) * d; R2[i * 4 + 1] = Math.sin(a) * d; R2[i * 4 + 2] = Math.pow(Math.random(), 1.8); R2[i * 4 + 3] = Math.random() }
-      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(P0, 3)); g.setAttribute("r1", new THREE.BufferAttribute(R1, 4)); g.setAttribute("r2", new THREE.BufferAttribute(R2, 4));
-      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uO: { value: 0 }, uScale: FU.uScale, uH: { value: Hh }, uY0: { value: -yb }, uWd: { value: w_ } },
-        vertexShader: `attribute vec4 r1,r2;uniform float uO,uScale,uH,uY0,uWd;varying float vA;varying vec3 vC;
-float n(float x){return sin(x)*.6+sin(x*2.1+1.3)*.4;}
-void main(){float a=uO-r1.x;vec3 p=position;float H0=p.y-uY0,g=uH*3.4*r1.y,vt=uH*1.5*r1.y;
-/* caduta con resistenza dell'aria, poi l'urto: la farina scorre sul palco e risale in volute */
-float tf=H0/vt+vt/g*.7,f=clamp(a/tf,0.,1.),y=a<tf?p.y-vt*(a-vt/g*(1.-exp(-a*g/vt))):uY0;
-float b=max(a-tf,0.),o=1.-exp(-b*1.5);
-p.y=max(y,uY0);p.x+=n(p.y*.002+r1.w)*uH*.03*f;
-p.x+=r2.x*uWd*.95*o;p.z+=r2.y*uWd*.55*o;p.y+=uH*r2.z*(.95*(1.-exp(-b*.9)))*(1.-.35*abs(r2.x));
-p.x+=n(p.y*.0021+b*.9+r1.w*.3)*uH*.07*o;p.y+=n(p.x*.0019+b*.7)*uH*.05*o;
-float al=smoothstep(0.,.12,a)*(1.-smoothstep(.5,3.2,b))*(1.-.75*f*step(a,tf)*0.);
+    /* apertura: farina sospesa. Un respiro lento la solleva attorno al pane; la polvere gira in volute morbide nella luce e poi si posa */
+    const mkAir = (N, smoke) => { const P0 = new Float32Array(N * 3), R1 = new Float32Array(N * 4), w_ = xr - xl;
+      for (let i = 0; i < N; i++) { const a = Math.random() * 6.283, d = Math.sqrt(Math.random());
+        P0[i * 3] = ox0 + Math.cos(a) * d * w_ * 1.05; P0[i * 3 + 1] = -yb + Hh * (Math.pow(Math.random(), smoke ? 1.6 : 1.25) * 1.45 - .05); P0[i * 3 + 2] = i % 4 ? R_(-TH - 900, -150) : R_(300, 1500);
+        R1[i * 4] = Math.random(); R1[i * 4 + 1] = R_(.6, 1.3); R1[i * 4 + 2] = Math.pow(Math.random(), 2.2); R1[i * 4 + 3] = Math.random() * 6.283 }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(P0, 3)); g.setAttribute("r1", new THREE.BufferAttribute(R1, 4));
+      const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uO: { value: 0 }, uScale: FU.uScale, uH: { value: Hh }, uB: { value: new THREE.Vector4(ox0, -yb, w_, 0) } },
+        vertexShader: `attribute vec4 r1;uniform float uO,uScale,uH;uniform vec4 uB;varying float vA;varying vec3 vC;
+float n(float x){return sin(x)*.55+sin(x*2.13+1.3)*.3+sin(x*4.31+.7)*.15;}
+void main(){vec3 p=position;float t=uO*.55,e=1.-exp(-uO*.55),h=(p.y-uB.y)/uH;
+/* corrente comune e lenta: i granelli vicini si muovono insieme, in larghe volute */
+vec3 q=p/uH;float a=n(q.y*2.1+q.z*.8+t*.7)*1.9+n(q.x*1.7-t*.5)*1.2;
+p.x+=uH*(.16*e+.13*cos(a)*e+.03*n(t*1.6+r1.w));
+p.y+=uH*(.20*e*r1.y*(1.-.4*h)+.10*sin(a)*e-.022*uO*r1.y+.02*n(t*1.3+r1.w*2.));
+p.z+=uH*.08*n(q.x*2.3+t*.6+r1.w*.2);p.y=max(p.y,uB.y+8.);
+/* luce radente larga: piena vicino al controluce, sfuma in tutte le direzioni senza un bordo */
+vec2 l=(p.xy-vec2(uB.x+uB.z*.3,uB.y+uH*.6))/(uH*vec2(1.7,1.1));float L=exp(-dot(l,l)*1.15);
+float al=smoothstep(r1.x*.9,r1.x*.9+1.5,uO)*(1.-smoothstep(3.4+r1.x*.8,5.6+r1.x*.9,uO));
 vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
-${smoke ? "gl_PointSize=clamp((uH*(.2+.42*o)*(.7+.6*r1.z))*uScale/-mv.z,2.,900.);vA=al*(.026-.011*o);" : "gl_PointSize=clamp((3.+r1.z*r1.z*7.)*uScale/-mv.z,1.4,9.);vA=al*(.24+.6*r1.z*r1.z);"}
-vA*=(1.-smoothstep(3.4,5.4,uO))*(1.-step(0.,p.z)*.9*smoothstep(1.5,3.,uO));vC=mix(vec3(1.,.72,.42),vec3(1.,.93,.82),clamp((p.z+600.)/1400.,0.,1.));}`,
-        fragmentShader: smoke ? `varying float vA;varying vec3 vC;void main(){float r=length(gl_PointCoord-.5)*2.;float a=exp(-r*r*3.6)-.027;if(a<.002)discard;gl_FragColor=vec4(vC*a*vA,1.);}`
-          : `varying float vA;varying vec3 vC;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.1,r);if(a*vA<.02)discard;gl_FragColor=vec4(vC*a*vA,1.);}` });
+${smoke ? "gl_PointSize=clamp(uH*(.45+.55*r1.z)*uScale/-mv.z,2.,1000.);vA=al*L*.05;" : "gl_PointSize=clamp((4.+r1.z*13.)*uScale/-mv.z,1.4,10.);vA=al*L*(.24+.6*r1.z);"}
+vA*=1.-step(0.,p.z)*(.35+.6*smoothstep(1.2,3.,uO));vC=mix(vec3(1.,.70,.42),vec3(1.,.90,.76),clamp((p.z+600.)/1400.,0.,1.));}`,
+        fragmentShader: smoke ? `varying float vA;varying vec3 vC;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){float r=length(gl_PointCoord-.5)*2.;float a=max(exp(-r*r*3.2)-.041,0.)*vA;gl_FragColor=vec4(max(vC*a+(h(gl_FragCoord.xy)-.5)*.006*step(.0005,a),0.),1.);}`
+          : `varying float vA;varying vec3 vC;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.05,r);if(a*vA<.012)discard;gl_FragColor=vec4(vC*a*vA,1.);}` });
       const q_ = new THREE.Points(g, m); q_.frustumCulled = false; q_.renderOrder = smoke ? 51 : 52; iscene.add(q_); return q_ };
-    const mob_ = Math.min(innerWidth, innerHeight) < 700, fall = [mkFall(mob_ ? 18000 : 52000, false), mkFall(mob_ ? 420 : 900, true)];
+    const mob_ = Math.min(innerWidth, innerHeight) < 700, fall = [mkAir(mob_ ? 12000 : 30000, false), mkAir(mob_ ? 110 : 220, true)];
     flour = { FU, puffs, sheet: sh, fall, dust: fd };
   }
   /* scatti più ravvicinati sopra la fetta, con la stessa dissolvenza del film in 2D */
@@ -261,12 +265,12 @@ vA*=(1.-smoothstep(3.4,5.4,uO))*(1.-step(0.,p.z)*.9*smoothstep(1.5,3.,uO));vC=mi
     icam.position.set(st.cx, -st.cy, d); icam.up.set(0, 1, 0); itgt.set(st.cx, -st.cy, 0); icam.lookAt(itgt);
     U.uFocus.value = d; U.uBlurK.value = 0;
     if (flour) { flour.FU.uT.value = window.__ft != null ? window.__ft : performance.now() / 1000; flour.FU.uFade.value = 1 - ss((x - .3) / .4); flour.FU.uScale.value = H * dpr / (2 * TAN);
-      flour.sheet.material.opacity = .5 * flour.FU.uFade.value; flour.sheet.visible = flour.FU.uFade.value > 0; const T_ = flour.FU.uT.value; for (const m of flour.puffs) { const u = m.userData; m.position.set(u.p0.x + Math.sin(T_ * .07 * u.sp + u.ph) * 300 + T_ * 30, u.p0.y + Math.sin(T_ * .05 * u.sp + u.ph * 2) * 150, u.p0.z); m.rotation.z = u.ph + T_ * .03 * u.sp; m.material.opacity = u.op * flour.FU.uFade.value * (.6 + .4 * Math.sin(T_ * .11 * u.sp + u.ph)) } }
+      flour.sheet.material.opacity = .26 * flour.FU.uFade.value; flour.sheet.visible = flour.FU.uFade.value > 0; const T_ = flour.FU.uT.value; for (const m of flour.puffs) { const u = m.userData; m.position.set(u.p0.x + Math.sin(T_ * .07 * u.sp + u.ph) * 300 + T_ * 30, u.p0.y + Math.sin(T_ * .05 * u.sp + u.ph * 2) * 150, u.p0.z); m.rotation.z = u.ph + T_ * .03 * u.sp; m.material.opacity = u.op * flour.FU.uFade.value * (.6 + .4 * Math.sin(T_ * .11 * u.sp + u.ph)) } }
     for (let i = 1; i < lvM.length; i++) { const a = st.al[i] || 0, m = lvM[i]; m.visible = a > 0;
       m.material.opacity = a }
-    { const O = st.op == null ? 99 : st.op, li = ss((O - 1.5) / 2.3), hal = iscene.getObjectByName("halo"); /* prima il controluce, poi la luce sulla mollica */
-      topM.color.setScalar(li); for (const m of lvM) if (m) m.material.color.setScalar(li); sun.intensity = 1.9 * (.12 * ss(O / 1.4) + .88 * li); amb.intensity = 1.5 * (.05 * ss(O / 1.4) + .95 * li);
-      if (hal) hal.material.opacity = ss((O + .1) / 1.6); if (flour) { flour.dust.material.opacity = li; flour.sheet.material.opacity *= .35 + .65 * li; for (const f of flour.fall) { f.visible = O < 5.6; f.material.uniforms.uO.value = O } } }
+    { const O = st.op == null ? 99 : st.op, li = ss((O - 1.1) / 3.7); LU.uL.value = O; const hal = iscene.getObjectByName("halo"); /* prima il controluce, poi la luce sulla mollica */
+      for (const m of lvM) if (m) m.material.color.setScalar(li); sun.intensity = 1.9 * (.12 * ss(O / 1.4) + .88 * li); amb.intensity = 1.5 * (.05 * ss(O / 1.4) + .95 * li);
+      if (hal) hal.material.opacity = .72 * ss((O + .2) / 3); if (flour) { flour.dust.material.opacity = li * .35; for (const m of flour.puffs) m.material.opacity *= .3 + .3 * ss((O - 3) / 4); flour.sheet.material.opacity *= .35 + .65 * li; for (const f of flour.fall) { f.visible = O < 7.4; f.material.uniforms.uO.value = O } } }
     r.render(iscene, icam); return r.domElement }
   /* ================= film dal passaggio in poi: foto → cavità 3D → lieviti e batteri → molecole ================= */
   const env = makeEnv(r); scene.environment = env;
@@ -337,7 +341,7 @@ c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
   let dpr_ = 1, lastMM = 0;
   function film(W, H, dpr, t, st) {
     dpr_ = dpr; const k2 = W + "x" + H + "f" + dpr; if (fkey !== k2) { fkey = k2; key = ""; ikey = ""; r.setPixelRatio(dpr); r.setSize(W, H, false);
-      for (const rt of [rtA, rtB]) { const sm = dpr >= 1.75 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); }
+      for (const rt of [rtA, rtB]) { const sm = W * H * dpr * dpr > 5.2e6 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); }
     cam.aspect = W / H; cam.updateProjectionMatrix();
     /* niente dissolvenze: la scena successiva è già lì, piccola, oltre un'apertura che si allarga mentre la camera ci entra */
     const P1 = 18.5, P2 = 20.8, P3 = 24.2, P4 = 26.4, wP = t < P2 ? 1 : 0, wY = t > P1 && t < P4 ? 1 : 0, wM = t > P3 ? 1 : 0;

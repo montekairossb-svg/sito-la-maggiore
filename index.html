@@ -2094,7 +2094,7 @@ const CC={2:{k:"1 millimetro",t:"Dentro un alveolo",p:"Entriamo nell'alveolo: er
  3:{k:"Un decimo di millimetro",t:"Glutine e amido",p:"La parete della bolla, da vicino. Quando la semola incontra l'acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#b8793a","rete di glutine"],["#f3e3bf","granulo di amido"]]},
  4:{k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. Gli enzimi della farina spezzano l'amido in zuccheri: i lieviti li mangiano, si moltiplicano per gemmazione e liberano anidride carbonica, che gonfia l'impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#e2b062","lievito"],["#c8705c","batterio lattico"],["#bfe8ff","zuccheri"],["ring","CO₂"],["#ff9a3a","acido lattico"],["#56c27a","acido acetico"]]}};
 function size(){hh=document.querySelector("header.site")?.offsetHeight||64;document.documentElement.style.setProperty("--hh",hh+"px");
-  dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  dpr=Math.min(ZS&&ZS.cov&&Math.min(innerWidth,innerHeight)<700?DPM:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
 /* ---- foto a strati ---- */
 /* zoom costante che, poco prima del passaggio, rallenta fino alla stessa velocità dell'animazione: l'alveolo arriva al centro con il raggio della bolla */
 let PSc=null;
@@ -2118,7 +2118,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=14")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=15")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -2130,6 +2130,7 @@ function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if
 /* serie c: la camera punta dritta all'alveolo e ci entra: l'alveolo scivola con continuità verso il centro dello schermo, una sola direzione */
 /* mentre il 3D si prepara: buio e polvere di farina già in movimento nel fascio di luce, mai un'immagine ferma */
 const PF=Array.from({length:150},(_,i)=>({x:Math.random(),y:Math.random(),z:.3+.7*Math.random(),p:Math.random()*7,r:Math.pow(Math.random(),3)}));
+var DPM=3,SLOW=.016;
 function preFlour(){const T_=performance.now()/1000;g.fillStyle="#070403";g.fillRect(0,0,W,H);
   const L=g.createRadialGradient(W*.55,H*.5,0,W*.55,H*.5,Math.max(W,H)*.5);L.addColorStop(0,"rgba(190,110,45,.16)");L.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=L;g.fillRect(0,0,W,H);
   for(const m of PF){const y=((m.y+T_*.018*m.z)%1)*1.1-.05,x=((m.x+T_*.008*m.z+.02*Math.sin(T_*.4+m.p))%1),b=Math.exp(-Math.pow((x-.1-y*.7)*2.4,2));g.globalAlpha=(.06+.5*b)*(.6+.4*Math.sin(T_*.9+m.p))*m.z;g.fillStyle="#fff1dc";g.beginPath();g.arc(x*W,y*H,.5+1.5*m.r,0,6.283);g.fill()}
@@ -2149,7 +2150,7 @@ function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high
   else if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
   const ga=g.globalAlpha;
   /* apertura e zoom in un.unica scena WebGL: mezzo pane in piedi sul tavolo, camera sempre dritta */
-  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al,op:window.__op!=null?window.__op:t<.04?V3.op:Math.max(V3.op,3.6+2*t)});show3D(c);return SLICE_MM/(FW*s)}}
+  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al,op:window.__op!=null?window.__op:t<.04?V3.op:Math.max(V3.op,4.8+2*t)});show3D(c);return SLICE_MM/(FW*s)}}
   if(ZS.cov&&D3OK()&&V3.st<2&&location.hash!=="#viaggio3-legno"){preFlour();return SLICE_MM/(FW*s)}
   if(ZS.wood&&st===0&&D3OK()){if(!WOOD){WOOD=new Image();WOOD.src=ZS.wood}if(WOOD.complete&&WOOD.naturalWidth){const [x,y,w,h]=ZS.woodR;g.drawImage(WOOD,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}}
   for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
@@ -2321,9 +2322,12 @@ function loop(now){if(!vis)return;const s=now/1000,dt=Math.min(.05,last?s-last:0
   /* e che tutti gli scatti siano scaricati (al massimo 8 s): nessun dettaglio che arriva a metà zoom */
   const wI=ZS&&ZS.cov&&t<.04&&imgs&&imgs.some(i=>!(i.complete&&i.naturalWidth))&&(V3.wi=(V3.wi||0)+dt)<8;
   if(V3.st===2&&!wI&&!V3.wm&&V3.api.warm){V3.wm=1;V3.api.warm()}
-  /* apertura con la farina: 3,6 s prima che il viaggio parta */
-  const wO=ZS&&ZS.d3&&D3OK()&&V3.st===2&&t<.04&&!wI&&V3.op<3.6;if(t<.04&&V3.lt>=.04)V3.op=0;V3.lt=t;if(wO&&playing)V3.op+=dt;
-  if(playing&&!w3&&!wI&&!wO){t+=dt/2;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);requestAnimationFrame(loop)}
+  /* apertura con la farina: 4,8 s prima che il viaggio parta */
+  const wO=ZS&&ZS.d3&&D3OK()&&V3.st===2&&t<.04&&!wI&&V3.op<4.8;if(t<.04&&V3.lt>=.04)V3.op=0;V3.lt=t;if(wO&&playing)V3.op+=dt;
+  if(playing&&!w3&&!wI&&!wO){t+=dt/2;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);
+  /* telefono che non regge la definizione piena: un gradino in meno, mai scatti */
+  if(playing&&DPM>2&&V3.st===2&&t>.5&&dt>0){SLOW=SLOW*.96+dt*.04;if(SLOW>.03){DPM=DPM>2.5?2.5:2;SLOW=.016;size()}}
+  requestAnimationFrame(loop)}
 function check(){const on=!sec.closest("[data-view]").hidden;
   if(on&&!$("zfBuy").innerHTML&&window.__bridge)$("zfBuy").innerHTML=__bridge("altamura-dop","Il pane di questo viaggio: mollica gialla e alveoli irregolari.");
   if(on){const k=/^#viaggio3/.test(location.hash)?"c":"a";if(ZS!==ZSET[k]){useSet(k);t=0;cur=-1;BUB=[];DOTS=[];HP=[]}}
