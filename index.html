@@ -646,6 +646,12 @@ input,select,textarea{font-size:16px}
 .zf-ctl .tm{font:500 .74rem var(--mono);color:rgba(247,242,232,.85);white-space:nowrap}
 @media (max-width:640px){.zf-scale{bottom:auto;top:46px}.zf-cap{bottom:64px;padding:10px 12px}.zf-cap p{font-size:.78rem}}
 @media (min-width:900px){.zf-cap{width:min(520px,40vw);padding:18px 22px;bottom:84px;border-radius:18px}.zf-cap .k{font-size:.78rem}.zf-cap h2{font-size:1.65rem}.zf-cap p{font-size:1.06rem;line-height:1.55}.zf-cap .lg{gap:6px 14px;margin-top:10px}.zf-cap .lg span{font-size:.86rem}.zf-cap .lg i{width:12px;height:12px}.zf-scale{font-size:.9rem;bottom:96px}.zf-mag{font-size:1.9rem}.zf-ctl .tm{font-size:.86rem}.zf-top a{font-size:.95rem}.zf-intro .k{font-size:.9rem}}
+/* telefono: niente riquadro, la frase poggia su un velo leggero dello stesso colore della scena */
+@media (max-width:899px){.zf-cap{left:0;right:0;bottom:0;width:auto;padding:54px 20px 66px;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff8ea;background:linear-gradient(to top,rgba(38,20,6,.80),rgba(38,20,6,.62) 58%,rgba(38,20,6,.28) 82%,rgba(38,20,6,0));transition:color .5s;pointer-events:none}
+.zf-cap::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:linear-gradient(to top,rgba(253,244,224,.94),rgba(253,244,224,.80) 58%,rgba(253,244,224,.36) 82%,rgba(253,244,224,0))}
+.zf-ctl{z-index:4}.zf-cap .k{color:#ffc877;font-size:.66rem;letter-spacing:.07em}.zf-cap h2{font-size:1.32rem;line-height:1.15;margin:.2em 0 .22em}.zf-cap p{font-size:.92rem;line-height:1.4;max-width:34rem}
+.zf-cap .lg{margin-top:6px;gap:3px 12px}.zf-cap .lg span{color:inherit;font-size:.74rem}
+.zf.lab .zf-cap{color:#1d2752;background:none}.zf.lab .zf-cap::before{opacity:1}.zf.lab .zf-cap .k{color:#8a4c0c}}
 /* prova C: schermata iniziale con il tasto e invito finale */
 .zf-start{display:none;flex-direction:column;align-items:inherit;gap:14px;margin-top:10px;max-width:min(30rem,100%);transition:opacity .7s}
 .zf.zc .zf-start{display:flex;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
@@ -2140,18 +2146,22 @@ function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t
 let W=0,H=0,dpr=1,hh=64,imgs=null,t=0,playing=false,vis=false,last=0,cur=-1,ended=false;
 /* tappe: [inizio, fine] in secondi */
 const SEG={photo:[0,13.4],glu:[11.2,20.6],mic:[19.4,26],mol:[24.8,30]},XF=1.2,RATE=Math.log(1.5)/6;
-const C=[
- {k:"A occhio nudo",t:"Pane di Altamura DOP",p:"Semola rimacinata di grano duro, acqua, sale e lievito madre. Basta tagliarlo: la sua storia è scritta nella mollica."},
- {k:"1 centimetro",t:"Gli alveoli",p:"Ogni cavità è una bolla di anidride carbonica rimasta intrappolata durante la lievitazione. Alveoli irregolari e di tante misure sono il segno di una fermentazione lenta, con lievito madre."},
- {k:"1 millimetro",t:"La parete di un alveolo",p:"Le pareti degli alveoli sono sottili come un foglio di carta: una trama di semola cotta, lucida e compatta, che ha trattenuto il gas fino all’ultimo minuto in forno."},
- {k:"Un decimo di millimetro",t:"Glutine e amido",p:"Quando la semola incontra l’acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#b07a3a","rete di glutine"],["#f3e4c0","granulo di amido"],["ring","bolla di CO₂"]]},
- {k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. I lieviti si nutrono degli zuccheri della farina e liberano anidride carbonica, che fa crescere l’impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#d9a35c","lievito"],["#c46a5a","batterio lattico"],["ring","CO₂"],["#e8873a","acido lattico"],["#3f9a5a","acido acetico"]]},
- {k:"Un milionesimo di millimetro",t:"Gli acidi che proteggono il pane",p:"Gli acidi liberano ioni idrogeno (H⁺) e portano la mollica intorno a pH 4. L’acido lattico dà un’acidità morbida e aroma; l’acido acetico, quello dell’aceto, frena le muffe. Così il pane dura giorni, senza conservanti.",lg:[["#e0483c","ossigeno"],["#3a3f4b","carbonio"],["#f4f1ea","idrogeno"],["h","H⁺ ione idrogeno"]]}];
 const CT=[0,4.6,8.9,13,20,25.4];
-/* prova C in 3D: i capitoli dentro la mollica raccontano quello che la scena mostra (ingresso nella bolla, gemmazione, zuccheri) */
-const CC={2:{k:"1 millimetro",t:"Dentro un alveolo",p:"Entriamo nell’alveolo: era una bolla di anidride carbonica. Le sue pareti sono sottili come un foglio di carta, una trama di semola cotta, lucida e compatta, che ha trattenuto il gas fino all’ultimo minuto in forno."},
- 3:{k:"Un decimo di millimetro",t:"Glutine e amido",p:"La parete della bolla, da vicino. Quando la semola incontra l’acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#a85a1c","rete di glutine"],["#f3dfb4","granulo di amido"]]},
- 4:{k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre vive qui, tra le maglie del glutine. Gli enzimi della farina spezzano l’amido in zuccheri: i lieviti li mangiano, si moltiplicano per gemmazione e liberano anidride carbonica, che gonfia l’impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#d8c080","lievito"],["#b05a3c","batterio lattico"],["#7fa6bf","zuccheri"],["ring","CO₂"],["#e08a2e","acido lattico"],["#6f9a4a","acido acetico"]]}};
+/* didascalie: una frase per ogni momento, mai la stessa sotto due inquadrature diverse. k = dove siamo e quanto è piccolo quello che si vede */
+const L_Y=["#d8c080","lievito"],L_B=["#b05a3c","batterio lattico"],L_L=["#e08a2e","acido lattico"],L_A=["#6f9a4a","acido acetico"];
+const MC=[
+ {at:0,k:"A occhio nudo",t:"Pane di Altamura DOP",p:"Semola rimacinata di grano duro, acqua, sale e lievito madre. Ecco com’è fatto dentro."},
+ {at:3.7,k:"La mollica · centimetri",t:"Gli alveoli",p:"Ogni cavità è una bolla di anidride carbonica, rimasta intrappolata mentre l’impasto lievitava."},
+ {at:6.1,k:"Un solo alveolo · circa 1 centimetro",t:"Puntiamo a questo",p:"Alveoli irregolari e di tante misure sono il segno di una fermentazione lenta, con lievito madre."},
+ {at:8.5,k:"Sul bordo · pochi millimetri",t:"Entriamo nell’alveolo",p:"Qui dentro c’era il gas che ha fatto crescere il pane."},
+ {at:10.8,k:"Dentro la bolla · 1 millimetro",t:"La sua parete",p:"Sottile come un foglio di carta: semola cotta, lucida e compatta, che ha trattenuto il gas in forno."},
+ {at:13.1,k:"Sulla parete · un decimo di millimetro",t:"I granuli di amido",p:"Siamo alla misura di un capello. L’amido è la riserva di energia del grano.",lg:[["#f3dfb4","granulo di amido"]]},
+ {at:15.4,k:"Tra un granulo e l’altro · centesimi di millimetro",t:"Passiamo nel glutine",p:"Due proteine della semola, gliadine e glutenine, si legano con l’acqua e tengono insieme i granuli.",lg:[["#a85a1c","glutine"],["#f3dfb4","granulo di amido"]]},
+ {at:17.7,k:"Dentro la rete · un centesimo di millimetro",t:"Una rete elastica",p:"Il glutine trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#a85a1c","filo di glutine"]]},
+ {at:20,k:"Tra le maglie · millesimi di millimetro",t:"I lieviti",p:"Mangiano gli zuccheri dell’amido, si moltiplicano per gemmazione e liberano il gas che gonfia l’impasto.",lg:[L_Y,["#7fa6bf","zuccheri"],["ring","CO₂"]]},
+ {at:22.7,k:"Accanto ai lieviti · un millesimo di millimetro",t:"I batteri lattici",p:"Molto più numerosi dei lieviti, producono acido lattico e acido acetico.",lg:[L_B,L_L,L_A]},
+ {at:25.2,k:"Le molecole · un milionesimo di millimetro",t:"Gli acidi del lievito madre",p:"Liberano ioni idrogeno (H⁺) e portano la mollica intorno a pH 4.",lg:[["#e0483c","ossigeno"],["#3a3f4b","carbonio"],["#f4f1ea","idrogeno"],["h","ione idrogeno"]]},
+ {at:27.5,k:"Le molecole · un milionesimo di millimetro",t:"Un pane che dura",p:"L’acido lattico dà aroma, l’acido acetico frena le muffe: così dura giorni, senza conservanti."}];
 function size(){hh=document.querySelector("header.site")?.offsetHeight||64;document.documentElement.style.setProperty("--hh",hh+"px");
   dpr=Math.min(ZS&&ZS.cov&&Math.min(innerWidth,innerHeight)<700?DPM:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
 /* ---- foto a strati ---- */
@@ -2177,7 +2187,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=24")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=27")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -2360,12 +2370,12 @@ function frame(dt){
   if(!FM&&t>=SEG.mic[0]-.5&&t<=SEG.mic[1]+.2)stepMic(playing?dt:0);
   if(!FM)order.forEach(([k,fn])=>{const s=SEG[k];if(t<s[0]||t>s[1])return;const w=k==="photo"?1:k==="glu"?cl((t-s[0])/.6):cl((t-s[0])/XF);if(w<=0)return;g.globalAlpha=k==="glu"?1:w;const mm=fn(t);g.globalAlpha=1;add(k==="glu"?ss(cl((t-s[0])/4)):w,mm)});
   if(!ZS.cov){const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.78);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.32)");g.fillStyle=v;g.fillRect(0,0,W,H);}
-  if(lm!==null){const mm=Math.exp(lm);sc.querySelector("span").textContent=fmt(72*mm);mag.textContent=fmtM(PXMM/mm)}
+  if(lm!==null){const mm=Math.exp(lm);sc.querySelector("span").textContent=fmt(72*mm);mag.textContent=PXMM/mm<1?"":fmtM(PXMM/mm)}
   if(V3.cvs!==V3.shown){if(V3.cvs)V3.cvs.style.visibility="hidden";V3.cvs=V3.shown}if(V3.shown)V3.shown.style.visibility="visible";
   const io=1-($("zf").classList.contains("zside")?cl((t-.45)/.5):cl((t-1.7)/.8));intro.style.opacity=io;intro.style.visibility=io>0?"visible":"hidden";
-  const ca=cl((t-2.7)/.6);cap.style.opacity=ca;sc.style.opacity=ca;
-  let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
-  if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=(ZS===ZSET.c&&D3OK()&&CC[cur])||C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector(".n").textContent="Capitolo "+(cur+1)+" di 6 · ";cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
+  const ca=cl((t-1.3)/.5);cap.style.opacity=ca;sc.style.opacity=ca;
+  let idx=0;MC.forEach((c,i)=>{if(t>=c.at)idx=i});
+  if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=MC[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
     cap.querySelector(".lg").innerHTML=(c.lg||[]).map(([col,l])=>`<span><i class="${col==="ring"?"rg":col==="h"?"hp":""}" ${col.startsWith("#")?`style="background:${col}"`:""}>${col==="h"?"H⁺":""}</i>${l}</span>`).join("");cap.classList.remove("out")},cap.querySelector("h2").textContent?260:0)}
   {const c=$("zf").classList,w=WAIT&&t<.04,d=ZS===ZSET.c&&t>=T;c.toggle("wait",w);c.toggle("flat",w&&!D3OK());$("zfStart").inert=!w;if(c.contains("done")!==d){c.toggle("done",d);zEnd.inert=!d}}
   $("zf").classList.toggle("lab",ZS===ZSET.c&&V3.st===2&&t>16.2);
