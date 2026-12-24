@@ -474,7 +474,7 @@ input,select,textarea{font-size:16px}
   #fReset{display:none}
   .modal{padding:0;place-items:end stretch}
   .modal .box{border-radius:22px 22px 0 0;max-height:92dvh;grid-template-columns:1fr;padding-bottom:env(safe-area-inset-bottom,0px)}
-  .modal .box .frame{aspect-ratio:1/1!important;max-height:46dvh}
+  .modal .box .frame{aspect-ratio:auto!important;width:100%;height:min(100vw,46dvh)}
   .modal .txt{padding:18px 16px 0}
   .modal .txt .row{position:sticky;bottom:0;background:var(--surface);padding:12px 0 16px;margin-top:4px;border-top:1px solid var(--line)}
   .modal .add{padding:12px 20px;min-height:46px}
@@ -1262,7 +1262,7 @@ sub,sup{font-size:.7em;line-height:0}
       <div class="zf-start" id="zfStart"><p>In un minuto entrerai nel nostro pane: dalla crosta alla mollica, fino a ciò che si vede solo al microscopio.</p><p>Lo mostriamo perché chi mangia ha il diritto di sapere cosa c’è nel pane e come nasce. Per noi la trasparenza è una responsabilità verso le persone e verso la nostra terra.</p><button type="button" class="btn" id="zfGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Inizia il viaggio dentro il Pane di Altamura DOP</span></button></div></div>
     <div class="zf-end" id="zfEnd" inert><h2>Assaggia il pane che hai appena visto</h2><p>Semola rimacinata di grano duro, acqua, sale e lievito madre: il Pane di Altamura DOP che hai attraversato esce dal nostro forno.</p><div class="btns"><a class="btn primary" id="zfShop" href="#negozio">Vai al Pane di Altamura DOP</a><button type="button" class="btn" id="zfAgain">Rivedi il viaggio</button></div></div>
     <div class="zf-scale" id="zfScale"><b class="zf-mag" id="zfMag"></b><i></i><span></span></div>
-    <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:16.00%"></b><b style="left:32.67%"></b><b style="left:47.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 1:00</span></div>
+    <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:15.33%"></b><b style="left:29.67%"></b><b style="left:43.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 1:00</span></div>
     </div>
     <div class="zf-cap" id="zfCap" aria-live="polite"><div class="kk"><span class="n"></span><span class="k"></span></div><h2></h2><p></p><div class="lg"></div><div class="zf-buy" id="zfBuy"></div></div>
   </section>
@@ -2139,7 +2139,7 @@ const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lerp=(a,b,k)=>a+(b-a)*k;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let W=0,H=0,dpr=1,hh=64,imgs=null,t=0,playing=false,vis=false,last=0,cur=-1,ended=false;
 /* tappe: [inizio, fine] in secondi */
-const SEG={photo:[0,14.6],glu:[12.4,20.6],mic:[19.4,26],mol:[24.8,30]},XF=1.2,RATE=Math.log(1.5)/6;
+const SEG={photo:[0,13.4],glu:[11.2,20.6],mic:[19.4,26],mol:[24.8,30]},XF=1.2,RATE=Math.log(1.5)/6;
 const C=[
  {k:"A occhio nudo",t:"Pane di Altamura DOP",p:"Semola rimacinata di grano duro, acqua, sale e lievito madre. Basta tagliarlo: la sua storia è scritta nella mollica."},
  {k:"1 centimetro",t:"Gli alveoli",p:"Ogni cavità è una bolla di anidride carbonica rimasta intrappolata durante la lievitazione. Alveoli irregolari e di tante misure sono il segno di una fermentazione lenta, con lievito madre."},
@@ -2147,7 +2147,7 @@ const C=[
  {k:"Un decimo di millimetro",t:"Glutine e amido",p:"Quando la semola incontra l’acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#b07a3a","rete di glutine"],["#f3e4c0","granulo di amido"],["ring","bolla di CO₂"]]},
  {k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. I lieviti si nutrono degli zuccheri della farina e liberano anidride carbonica, che fa crescere l’impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#d9a35c","lievito"],["#c46a5a","batterio lattico"],["ring","CO₂"],["#e8873a","acido lattico"],["#3f9a5a","acido acetico"]]},
  {k:"Un milionesimo di millimetro",t:"Gli acidi che proteggono il pane",p:"Gli acidi liberano ioni idrogeno (H⁺) e portano la mollica intorno a pH 4. L’acido lattico dà un’acidità morbida e aroma; l’acido acetico, quello dell’aceto, frena le muffe. Così il pane dura giorni, senza conservanti.",lg:[["#e0483c","ossigeno"],["#3a3f4b","carbonio"],["#f4f1ea","idrogeno"],["h","H⁺ ione idrogeno"]]}];
-const CT=[0,4.8,9.8,14.2,20,25.4];
+const CT=[0,4.6,8.9,13,20,25.4];
 /* prova C in 3D: i capitoli dentro la mollica raccontano quello che la scena mostra (ingresso nella bolla, gemmazione, zuccheri) */
 const CC={2:{k:"1 millimetro",t:"Dentro un alveolo",p:"Entriamo nell’alveolo: era una bolla di anidride carbonica. Le sue pareti sono sottili come un foglio di carta, una trama di semola cotta, lucida e compatta, che ha trattenuto il gas fino all’ultimo minuto in forno."},
  3:{k:"Un decimo di millimetro",t:"Glutine e amido",p:"La parete della bolla, da vicino. Quando la semola incontra l’acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#a85a1c","rete di glutine"],["#f3dfb4","granulo di amido"]]},
@@ -2161,14 +2161,14 @@ let PSc=null;
 /* serie c: zoom a velocità costante, che rallenta dolcemente solo negli ultimi istanti fino al passo dell'animazione */
 /* serie c: zoom a velocità costante; con il 3D, da T3 (quando lo scatto 105 mm copre lo schermo) la stessa inquadratura prende rilievo */
 function s3C(){const r=PY[ZS.d3.lv-1],m=.9,hx=Math.min(F[0]-r[0],r[0]+r[2]-F[0]),hy=Math.min(F[1]-r[1],r[1]+r[3]-F[1]);return Math.max(W/(2*m*hx),H/(2*m*hy))}
-function photoScaleC(tt){const key="c"+W+"x"+H;if(!PSc||PSc.k!==key){const sF=ZS.SB?Math.min(W/ZS.SB[2],H/ZS.SB[3])*(ZS.d3&&D3OK()?.72:.86):Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],E=1.2,D=3,T0=t1-D;
-    /* partenza dolce (accelera nei primi E istanti), poi zoom a velocità costante, infine rallenta fino al passo dell'animazione */
-    const sEnd=(ZS.hf||.27)*Math.min(W,H)/HRM,a=(Math.log(sEnd/sF)-D*RATE/2)/(T0-E/2+D/2);
-    PSc={k:key,sF,sEnd,t1,D,a,T0,E,L1:Math.log(sF)+a*(T0-E/2)};
+function photoScaleC(tt){const key="c"+W+"x"+H+(ZS.d3&&D3OK()?"d":"");if(!PSc||PSc.k!==key){const sF=ZS.SB?Math.min(W/ZS.SB[2],H/ZS.SB[3])*(ZS.d3&&D3OK()?.72:.86):Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],E=1.2,D=3,T0=t1-D;
+    /* partenza dolce (accelera nei primi E istanti), poi zoom a velocità costante. Con il 3D arriva all'alveolo a velocità piena e la camera prosegue senza soste; solo in 2D rallenta fino al passo dell'animazione */
+    const sEnd=(ZS.hf||.27)*Math.min(W,H)/HRM,d3=ZS.d3&&D3OK(),a=d3?Math.log(sEnd/sF)/(t1-E/2):(Math.log(sEnd/sF)-D*RATE/2)/(T0-E/2+D/2),RF=d3?a:RATE;
+    PSc={k:key,RF,sF,sEnd,t1,D,a,T0,E,L1:Math.log(sF)+a*(T0-E/2)};
     if(ZS.d3){const s3=s3C();let lo=0,hi=t1;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(photoScaleC(m)<s3)lo=m;else hi=m}PSc.T3=hi}}
-  const {sF,t1,D,a,T0,E,L1}=PSc;if(tt<=T0)return sF*Math.exp(a*(tt<E?tt*tt/(2*E):tt-E/2));
-  if(tt<=t1){const x=(tt-T0)/D;return Math.exp(L1+D*(a*x+(RATE-a)*(x*x*x-x*x*x*x/2)))}
-  return Math.exp(L1+D*(a+(RATE-a)*.5)+RATE*(tt-t1))}
+  const {sF,t1,D,a,T0,E,L1,RF}=PSc;if(tt<=T0)return sF*Math.exp(a*(tt<E?tt*tt/(2*E):tt-E/2));
+  if(tt<=t1){const x=(tt-T0)/D;return Math.exp(L1+D*(a*x+(RF-a)*(x*x*x-x*x*x*x/2)))}
+  return Math.exp(L1+D*(a+(RF-a)*.5)+RF*(tt-t1))}
 /* volo 3D: caricato solo per la prova C */
 const V3={st:0,op:0,api:null};
 /* il canvas WebGL si mostra direttamente sotto quello 2D (niente copia a ogni fotogramma); si copia solo quando sopra si disegna l'animazione */
@@ -2177,7 +2177,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=20")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open2.webp",wall:"img/fc-wall2.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=22")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -2352,7 +2352,7 @@ function frame(dt){
   const FM=ZS.cov&&ZS.holes&&D3OK()&&V3.st===2&&V3.api.film&&(photoScale(0),t>=PSc.T3);
   if(FM){const D=Math.max(W,H),u0=z=>D/1000*z,mmF={photo:tt=>SLICE_MM/(FW*photoScale(tt)),glu:tt=>.25/(1000*u0(Math.exp((tt-SEG.glu[0])*RATE))),mic:tt=>.06/(1000*u0(Math.exp((tt-SEG.mic[0])*RATE))),mol:tt=>(W>H?620:400)/Math.exp((tt-SEG.mol[0])*RATE)*1.4e-8/D};
     const s=photoScale(t),[qx,qy]=pathC(s),sh=photoScale(SEG.glu[0]),[hx,hy]=pathC(sh);
-    show3D(V3.api.film(W,H,dpr,t,{s,cx:qx,cy:qy,T3:PSc.T3,MM:SLICE_MM/FW,h:{s:sh,cx:hx,cy:hy}}),true);
+    show3D(V3.api.film(W,H,dpr,t,{s,cx:qx,cy:qy,T3:PSc.T3,MM:SLICE_MM/FW,h:{s:sh,cx:hx,cy:hy,a:PSc.RF}}),true);
     /* ingrandimento continuo: quello vero della camera fino all'ingresso, poi a ritmo costante fino alle tappe di ogni capitolo */
     const AN=[[22.5,mmF.mic(22.5)],[28.5,mmF.mol(28.5)],[30,mmF.mol(30)]],T4=19.4,cam_=(tt,m)=>Math.log(m)-Math.log(8)*ss(cl((tt-SEG.glu[0]-1)/5));
     if(t<=T4){const m=V3.api.mm();if(m>0)lm=cam_(t,m)}

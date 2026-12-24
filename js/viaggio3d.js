@@ -3,7 +3,7 @@
    2) ingresso nell'alveolo: gli scatti macro prendono rilievo (profondità ricavata da luce e ombra) e la camera scende
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
-import { makeEnv, makeCell } from "./micro3d.js?v=13";
+import { makeEnv, makeCell } from "./micro3d.js?v=15";
 import { makeScope } from "./scope.js?v=4";
 const SMS = 2048;
 
@@ -331,8 +331,8 @@ c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu
     if (t <= o.tH) { const d = (H / st.s) / (2 * TAN); cam.position.set(st.cx, -st.cy, d) }
     else {
       const kk = W + "x" + H + ":" + h.s.toFixed(5);
-      if (!KT || KT.k !== kk) { C0.set(h.cx, -h.cy, d0); Bt.copy(cell.c); const L0 = C0.distanceTo(Bt), k0 = RATE * d0 / L0, Ke = Math.log(L0 / (.2 * cell.Rm)), dt = .01;
-        const bump = x => ss((x - o.tH) / 1.6) * (1 - .35 * ss((x - (T2 - 2.4)) / 2.4)); let ib = 0; for (let x = o.tH; x < T2; x += dt) ib += bump(x + dt / 2) * dt;
+      if (!KT || KT.k !== kk) { C0.set(h.cx, -h.cy, d0); Bt.copy(cell.c); const L0 = C0.distanceTo(Bt), k0 = (h.a || RATE) * d0 / L0, Ke = Math.log(L0 / (.2 * cell.Rm)), dt = .01;
+        const bump = x => ss((x - o.tH) / 2) * (1 - .8 * ss((x - 14.6) / 2.8)); let ib = 0; for (let x = o.tH; x < T2; x += dt) ib += bump(x + dt / 2) * dt;
         const A = k0 + (Ke - k0 * (T2 - o.tH)) / ib, tab = [0]; for (let x = o.tH; x < 31; x += dt) tab.push(tab[tab.length - 1] + (k0 + (A - k0) * bump(x + dt / 2)) * dt);
         KT = { k: kk, tab, dt } }
       const f = (t - o.tH) / KT.dt, i = Math.min(KT.tab.length - 2, Math.floor(f)), K = KT.tab[i] + (KT.tab[i + 1] - KT.tab[i]) * (f - i);
@@ -352,16 +352,16 @@ c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu
       for (const rt of [rtM, rtN]) rt.setSize(Math.round(W * dpr), Math.round(H * dpr)); for (const rt of [rtA]) { const sm = W * H * dpr * dpr > 5.2e6 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); }
     cam.aspect = W / H; cam.updateProjectionMatrix();
     /* niente stacchi: dalla parete alla rete la luce cambia da sola, poi la messa a fuoco scende da uno strato all'altro */
-    const E0 = 15, E1 = 17.3, X0 = 18.5, X1 = 20.7, wP = t < X1, mic = !!cell && t > 13.7, inA = mic && t < E1, inB = t > 17.7 && t < X1; let R_ = 0, mL = 1; if (mic) ensure();
+    const E0 = 14.7, E1 = 17.3, X0 = 18.5, X1 = 20.7, wP = t < X1, mic = !!cell && t > 13.7, inA = mic && t < E1, inB = t > 17.7 && t < X1; let R_ = 0, mL = 1; if (mic) ensure();
     if (wP) {
       if (cell && t > o.tH) cell.U.uC0.value.set(st.h.cx, -st.h.cy, (H / st.h.s) / (2 * TAN)); /* punto di vista da cui la parete coincide con la foto */
       poseP(t, st, W, H);
       const on = !!cell && t > o.tH; MKU.uMaskOn.value = on ? 1 : 0;
-      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - 1.7) / 2.8), t) }
+      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - 1.9) / 3.1), t) }
       /* tuffo nel granulo: la camera della parete (o della rete) accelera dritta verso il suo centro, finché il cerchio copre lo schermo */
       const zP = cam.position.z; if (mic) { camG.copy(cam); const B = bub.set(cell.net.B.X, cell.net.B.Y, cell.zF), far = Math.hypot(W / H, 1) * .5 * 1.25, dive = (e, rb, c) => { const D = c.position.z - B.z, De = rb / (2 * TAN * far), k = Math.exp(lerp_(0, Math.log(De / D), e)); c.position.set(B.x + (c.position.x - B.x) * k, B.y + (c.position.y - B.y) * k, B.z + D * k); c.near = Math.max(.02, D * k * .02); c.updateProjectionMatrix(); c.updateMatrixWorld(); pv.copy(B).project(c); post.uniforms.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5); R_ = rb / (2 * TAN * (c.position.z - B.z)) };
         const shift = () => { const k = 1 - ss((R_ - .25) / .8), C = post.uniforms.uC.value; sh.set((C.x * 2 - 1) * k, (C.y * 2 - 1) * k) }, es = x => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10) };
-        if (inA) { const e = es((t - E0) / (E1 - E0)); dive(e, 1.55, cam); camG.position.z = B.z + (camG.position.z - B.z) * (1 + .5 * (1 - e)); camG.position.x = lerp_(B.x, camG.position.x, e); camG.position.y = lerp_(B.y, camG.position.y, e); camG.updateMatrixWorld(); shift(); camG.projectionMatrix.elements[8] = -sh.x; camG.projectionMatrix.elements[9] = -sh.y }
+        if (inA) { const e = ss((t - E0) / (E1 - E0)); dive(e, 1.55, cam); camG.position.z = B.z + (camG.position.z - B.z) * (1 + .5 * (1 - e)); camG.position.x = lerp_(B.x, camG.position.x, e); camG.position.y = lerp_(B.y, camG.position.y, e); camG.updateMatrixWorld(); shift(); camG.projectionMatrix.elements[8] = -sh.x; camG.projectionMatrix.elements[9] = -sh.y }
         else if (inB) { const e = es((t - X0) / (X1 - X0)); dive(e, 1.25 * .985, camG); mL = 1 + .9 * (1 - e); shift() } }
       /* luci della cavità: una lampada sulla camera e una luce radente che gira piano, così il rilievo si legge */
       head.position.copy(cam.position);
