@@ -3,8 +3,8 @@
    2) ingresso nell'alveolo: gli scatti macro prendono rilievo (profondità ricavata da luce e ombra) e la camera scende
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
-import { makeEnv, makeCell } from "./micro3d.js?v=15";
-import { makeScope } from "./scope.js?v=4";
+import { makeEnv, makeCell } from "./micro3d.js?v=16";
+import { makeScope } from "./scope.js?v=5";
 const SMS = 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
@@ -286,7 +286,7 @@ vA*=1.-step(0.,p.z)*(.35+.6*smoothstep(1.2,3.,uO));vC=mix(vec3(1.,.70,.42),vec3(
   const mkRT = () => { const t = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }); t.texture.colorSpace = THREE.SRGBColorSpace; return t };
   const rtA = mkRT(), mkM = () => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }), rtM = mkM(), rtN = mkM();
   const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
-    uniforms: { tA: { value: rtA.texture }, tM: { value: rtM.texture }, tN: { value: rtN.texture }, uR: { value: 0 }, uIn: { value: 0 }, uG2: { value: 0 }, uTA: { value: 0 }, uT: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() }, uM: { value: 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uAsp: { value: 1 }, uB: { value: 0 }, uG: { value: 0 } },
+    uniforms: { tA: { value: rtA.texture }, tM: { value: rtM.texture }, tN: { value: rtN.texture }, uR: { value: 0 }, uIn: { value: 0 }, uG2: { value: 0 }, uTA: { value: 0 }, uT: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() }, uM: { value: 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uAsp: { value: 1 }, uB: { value: 0 }, uG: { value: 0 }, uOp: { value: 0 }, uRb: { value: 1 }, uMe: { value: Array.from({ length: 6 }, (_, i) => { const e = cell ? cell.net.mesh[i] : null; return e ? new THREE.Vector4(e.nx, e.ny, e.d, e.r) : new THREE.Vector4() }) }, uMc: { value: cell ? cell.net.mesh.map(e => e.c) : [0, 0, 0, 0, 0, 0] } },
     vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}",
     fragmentShader: `uniform sampler2D tA,tM,tN;uniform float uSh,uTA,uT,uM,uR,uIn,uG2,uAsp,uB,uG;uniform vec2 uPx,uC;varying vec2 vU;
 #include <tonemapping_pars_fragment>
@@ -305,20 +305,18 @@ if(uSh>0.){float s=0.;for(int i=0;i<8;i++){float an=float(i)*.785398+.3927;s+=lu
 float s2=0.;for(int i=0;i<8;i++){float an=float(i)*.785398;s2+=lu(texture2D(tA,u+vec2(cos(an),sin(an))*uPx*2.2).rgb);}
 float l=lu(a),bl=(s/8.)*.6+(s2/8.)*.4,dl=clamp((l-bl)*uSh,-.09,.09);a*=max(0.,1.+dl/max(l,.02));}
 return mix(a,ACESFilmicToneMapping(a*1.05),uTA);}
-/* uM: 0 = parete del pane, 1 = vetrino. uR > 0: granulo d'amido in cui si entra. Il suo contorno resta netto; avvicinandosi diventa trasparente (uIn) e dentro c'è già il livello successivo */
-void main(){vec3 c=vec3(0.);float lb=uM;vec2 p=(vU-uC)*vec2(uAsp,1.);float rr=length(p),an=atan(p.y,p.x),wb=mix(1.,1.+.035*sin(an*2.)+.02*sin(an*3.)+.012*sin(an*5.),uM);
-float q=uR>0.?rr/(uR*wb):9.,aa=uR>0.?uPx.y*1.3/uR:0.;vec2 dr=p/max(rr,1e-5);
-if(q>1.-aa*2.||uIn<1.)c=uM>.5?film(lamp(vU,uG)*texture2D(tM,vU).rgb):wall(vU);
-if(q>1.&&uR>0.){float e=q-1.;c*=1.-.34*uIn*exp(-e*e*70.)*(.7-.5*dot(dr,vec2(-.55,.8)));}
-if(q<1.+aa*2.&&uIn>0.){float k=min(q,1.),big=smoothstep(.4,1.1,uR);
-/* il granulo fa da lente: al centro l'immagine è dritta, verso il bordo si comprime */
-vec2 u=vU+dr/vec2(uAsp,1.)*uR*.26*pow(k,5.)*(1.-big);vec3 T=uM>.5?texture2D(tN,u).rgb:texture2D(tM,u).rgb,b=film(lamp(u,uG2)*T);
-float ed=(1.-k)*uR,w=max(uR*.05,uPx.y*2.5),li=dot(dr,normalize(vec2(-.55,.8)));
-/* guscio d'amido: crema traslucida più spessa verso il bordo, con gli anelli di crescita */
-b*=exp(-vec3(.10,.26,.62)*(1.5*pow(k,5.)+.12)*(1.-big));b*=1.-.05*(1.-big)*smoothstep(.5,.9,k)*sin(k*60.);
-b*=1.-.72*exp(-ed*ed/(w*w*.5))*(1.-.55*big);
-b+=vec3(1.,.92,.74)*(.34*pow(max(li,0.),3.)+.12*pow(max(-li,0.),5.))*exp(-pow((ed-w*2.4)/(w*1.1),2.))*(1.-big);
-float m=(1.-smoothstep(1.-aa,1.+aa,q))*uIn;c=mix(c,b,m);lb=mix(lb,1.,m);}
+/* uM: 0 = parete del pane, 1 = vetrino. uR > 0: varco in cui si entra, al centro uC. Sulla parete è la pasta tra i granuli (alfa di tA), nella rete è una maglia tra sei fili (uMe).
+   Granuli e fili restano interi davanti; nel varco c'è già il livello successivo, che si apre dal centro (uOp) */
+uniform vec4 uMe[6];uniform float uOp,uRb,uMc[6];
+void main(){vec3 c=vec3(0.);float lb=uM,m=0.,sh=1.;vec2 p=(vU-uC)*vec2(uAsp,1.);
+if(uR>0.&&uIn>0.){vec2 w=p*uRb/uR;float px=uPx.y*uRb/uR,rr=length(w),op=uIn*(1.-smoothstep(uOp,uOp*1.3+.4,rr));
+if(uM>.5){float d=9.;for(int i=0;i<6;i++){vec4 e=uMe[i];float s=dot(w,vec2(-e.y,e.x)),a=e.z-uMc[i]*s*s/(1.+s*s/8.)-e.w*1.12-dot(w,e.xy);d=min(d,a);}
+m=smoothstep(-px,px*1.5,d)*op;sh=1.-.42*exp(-max(d,0.)/.09);}
+else{float a=texture2D(tA,vU).a;m=smoothstep(.02,.16,a)*op;sh=mix(.5,1.,smoothstep(0.,.9,a));}}
+if(m<.999)c=uM>.5?film(lamp(vU,uG)*texture2D(tM,vU).rgb):wall(vU);
+if(m>0.){vec3 T=uM>.5?texture2D(tN,vU).rgb:texture2D(tM,vU).rgb,b=film(lamp(vU,uG2)*T);
+/* ombra calda dei bordi del varco: si guarda dentro uno spessore */
+b*=mix(vec3(1.),vec3(sh,sh*sh,sh*sh*sh),1.-smoothstep(.7,1.6,uR));c=mix(c,b,m);lb=mix(lb,1.,m);}
 vec2 gp=floor(gl_FragCoord.xy)+fract(uT*7.13)*vec2(417.,231.);float gr=fract(sin(dot(gp,vec2(12.9898,78.233)))*43758.5453)-.5,g2=n2(gl_FragCoord.xy*.55+fract(uT*3.7)*vec2(911.,377.))-.5;
 c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu(c),0.));gl_FragColor=vec4(max(c,0.),1.);
 #include <colorspace_fragment>
@@ -358,11 +356,11 @@ c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu
       poseP(t, st, W, H);
       const on = !!cell && t > o.tH; MKU.uMaskOn.value = on ? 1 : 0;
       if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - 1.9) / 3.1), t) }
-      /* tuffo nel granulo: la camera della parete (o della rete) accelera dritta verso il suo centro, finché il cerchio copre lo schermo */
-      const zP = cam.position.z; if (mic) { camG.copy(cam); const B = bub.set(cell.net.B.X, cell.net.B.Y, cell.zF), far = Math.hypot(W / H, 1) * .5 * 1.25, dive = (e, rb, c) => { const D = c.position.z - B.z, De = rb / (2 * TAN * far), k = Math.exp(lerp_(0, Math.log(De / D), e)); c.position.set(B.x + (c.position.x - B.x) * k, B.y + (c.position.y - B.y) * k, B.z + D * k); c.near = Math.max(.02, D * k * .02); c.updateProjectionMatrix(); c.updateMatrixWorld(); pv.copy(B).project(c); post.uniforms.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5); R_ = rb / (2 * TAN * (c.position.z - B.z)) };
+      /* tuffo nella pasta: la camera accelera dritta nel varco tra i granuli (poi nella maglia tra i fili), finché il varco copre lo schermo */
+      const zP = cam.position.z; if (mic) { camG.copy(cam); const B = bub.set(cell.net.B.X, cell.net.B.Y, inA ? cell.zW : cell.zF), far = Math.hypot(W / H, 1) * .5 * 1.25, dive = (e, rb, c) => { const D = c.position.z - B.z, De = rb / (2 * TAN * far), k = Math.exp(lerp_(0, Math.log(De / D), e)); c.position.set(B.x + (c.position.x - B.x) * k, B.y + (c.position.y - B.y) * k, B.z + D * k); c.near = Math.max(.02, D * k * .02); c.updateProjectionMatrix(); c.updateMatrixWorld(); pv.copy(B).project(c); post.uniforms.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5); R_ = rb / (2 * TAN * (c.position.z - B.z)); post.uniforms.uRb.value = rb; post.uniforms.uOp.value = 9 * e * e + 2.4 * ss((R_ - .05) / .22) };
         const shift = () => { const k = 1 - ss((R_ - .25) / .8), C = post.uniforms.uC.value; sh.set((C.x * 2 - 1) * k, (C.y * 2 - 1) * k) }, es = x => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10) };
-        if (inA) { const e = ss((t - E0) / (E1 - E0)); dive(e, 1.55, cam); camG.position.z = B.z + (camG.position.z - B.z) * (1 + .5 * (1 - e)); camG.position.x = lerp_(B.x, camG.position.x, e); camG.position.y = lerp_(B.y, camG.position.y, e); camG.updateMatrixWorld(); shift(); camG.projectionMatrix.elements[8] = -sh.x; camG.projectionMatrix.elements[9] = -sh.y }
-        else if (inB) { const e = es((t - X0) / (X1 - X0)); dive(e, 1.25 * .985, camG); mL = 1 + .9 * (1 - e); shift() } }
+        if (inA) { const e = ss((t - E0) / (E1 - E0)); dive(e, 1.0, cam); B.z = cell.zF; camG.position.z = B.z + (camG.position.z - B.z) * (1 + .5 * (1 - e)); camG.position.x = lerp_(B.x, camG.position.x, e); camG.position.y = lerp_(B.y, camG.position.y, e); camG.updateMatrixWorld(); shift(); camG.projectionMatrix.elements[8] = -sh.x; camG.projectionMatrix.elements[9] = -sh.y }
+        else if (inB) { const e = es((t - X0) / (X1 - X0)); dive(e, .86, camG); mL = 1 + .9 * (1 - e); shift() } }
       /* luci della cavità: una lampada sulla camera e una luce radente che gira piano, così il rilievo si legge */
       head.position.copy(cam.position);
       if (cell) { const an = t * .3, dir = new THREE.Vector3(-.55 + .25 * Math.cos(an), .62 + .15 * Math.sin(an), .62).normalize(), dist = Math.max(1, cam.position.z - cell.c.z), hs = Math.min(70, Math.max(4, dist * .95));
