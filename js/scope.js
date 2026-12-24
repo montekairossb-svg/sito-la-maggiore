@@ -10,6 +10,9 @@ float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h1(i)
 const OPT = `vec3 cov(vec3 d,float r,float s){return 1./(1.+exp(clamp(1.7*(d-r)/s,-30.,30.)));}
 vec3 line(vec3 d,float c,float w){vec3 q=(d-c)/w;return exp(-.5*q*q);}`;
 const BL = { transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
+/* corrente lenta che muove insieme fili e granuli: i nodi della rete restano uniti */
+const FLOW = `vec3 flow(vec3 p,float t){return vec3(sin(p.y*.31+t*1.15)+.5*sin(p.x*.23-t*.8+p.z*.2),sin(p.x*.27-t*1.0+1.7)+.5*sin(p.y*.36+t*.7),.5*sin(p.x*.21+p.y*.17+t*.9));}`;
+const flow = (x, y, z, t) => [Math.sin(y * .31 + t * 1.15) + .5 * Math.sin(x * .23 - t * .8 + z * .2), Math.sin(x * .27 - t + 1.7) + .5 * Math.sin(y * .36 + t * .7), .5 * Math.sin(x * .21 + y * .17 + t * .9)];
 const FOC = `uniform float uDf,uAp,uDe,uPx,uK;
 float coc(float D){return min(abs(D-uDf)*uAp+uDe,D*.055)+D*uPx*.55;}`;
 const focU = () => ({ uDf: { value: 10 }, uAp: { value: .1 }, uDe: { value: 0 }, uPx: { value: .001 }, uK: { value: 1 } });
@@ -44,7 +47,7 @@ if(K==2&&fo>.02){ /* amido: anelli di crescita appena visibili e ilo */
 vec2 o=r*.12*vec2(cos(sd*50.),sin(sd*50.));float dh=length((p-o)*vec2(1.,1.1))/r;A+=vec3(1.)*.05*fo*cv.g*(.5+.5*sin(dh*34.+n2(p/r*3.+sd*9.)*3.))*smoothstep(.1,.3,dh);
 A+=vec3(1.)*.35*fo*exp(-pow(length((p-o)/r*vec2(1.,2.6))/.07,2.));}
 if(K!=4)A*=.82+.36*n2(p/r*2.2+sd*60.);
-vec3 T=exp(-(A+E*(vec3(.9,1.,.86)+vC.rgb*.35))*uK)*(1.+min(Hh*vec3(1.02,1.,1.06)*en+lens*en,.9)*uK);gl_FragColor=vec4(T,1.);}` });
+vec3 T=exp(-(A+E*(vec3(.72,.98,1.30)+vC.rgb*.35))*uK)*(1.+min(Hh*vec3(1.02,1.,1.06)*en+lens*en,.9)*uK);gl_FragColor=vec4(T,1.);}` });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; let n = 0;
   return { o, U, begin() { n = 0 }, end() { g.instanceCount = n; for (const x of [a, b, c, e]) { x.clearUpdateRanges(); x.addUpdateRange(0, n * 4); x.needsUpdate = true } },
     /* centro, raggio, mezzo asse, seme, assorbimento (rgb, quantità), bordo, frangia, lente, tipo */
@@ -59,10 +62,10 @@ function ribbons(list) {
       for (let k = 0; k < 2; k++) { P.set([c.x, c.y, c.z], v * 3); Tn.set([b.x - a.x, b.y - a.y, b.z - a.z], v * 3); A.set([k ? 1 : -1, l.r(i / (n - 1)), len, l.k * (l.br ? ss(Math.min(i, n - 1 - i) / (n * .14)) : 1) + Math.floor(l.sd * 50) * 4], v * 4); v++ }
       if (i < n - 1) { const s = v - 2; I[q++] = s; I[q++] = s + 1; I[q++] = s + 2; I[q++] = s + 1; I[q++] = s + 3; I[q++] = s + 2 } } }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("aT", new THREE.BufferAttribute(Tn, 3)); g.setAttribute("aR", new THREE.BufferAttribute(A, 4)); g.setIndex(new THREE.BufferAttribute(I, 1));
-  const U = { ...focU(), uC: { value: new THREE.Vector3() }, uBk: { value: 1 } };
+  const U = { ...focU(), uT: { value: 0 }, uAm: { value: 0 }, uO0: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector3() }, uBk: { value: 1 } };
   const m = new THREE.ShaderMaterial({ ...BL, side: THREE.DoubleSide, uniforms: U,
-    vertexShader: `attribute vec3 aT;attribute vec4 aR;varying vec4 vA;varying float vS,vSd,vKk;uniform float uBk;${FOC}
-void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float D=max(-mv.z,.01);vec2 t=(modelViewMatrix*vec4(aT,0.)).xy;t=normalize(t+1e-6);float s=coc(D),R=aR.y+3.2*s,k=mod(aR.w,4.);
+    vertexShader: `attribute vec3 aT;attribute vec4 aR;varying vec4 vA;varying float vS,vSd,vKk;uniform float uBk,uT,uAm;uniform vec3 uO0;${FOC}${FLOW}
+void main(){vec3 p0=position-uO0;vec3 p1=position+uAm*flow(p0,uT)+uAm*.10*vec3(sin(p0.y*1.9+uT*3.1),sin(p0.x*2.1-uT*2.7),0.);vec4 mv=modelViewMatrix*vec4(p1,1.);float D=max(-mv.z,.01);vec2 t=(modelViewMatrix*vec4(aT,0.)).xy;t=normalize(t+1e-6);float s=coc(D),R=aR.y+3.2*s,k=mod(aR.w,4.);
 vA=vec4(aR.x*R,aR.y,aR.z,D);vS=s;vSd=floor(aR.w/4.);vKk=k>=2.?(k-2.)*uBk:k;mv.xy+=vec2(-t.y,t.x)*aR.x*R;gl_Position=projectionMatrix*mv;}`,
     fragmentShader: `varying vec4 vA;varying float vS,vSd,vKk;uniform vec3 uC;${FOC}${NOISE}${OPT}
 void main(){float r=vA.y,s=vS,l=vA.z/r,y=vA.x/r;vec3 d=vec3(abs(vA.x))+vec3(-1.,0.,1.)*min(r*.02+s*.04,r*.10);float q=abs(y),fo=exp(-s/r*3.);
@@ -79,10 +82,17 @@ export function makeScope(net, F, zF) {
   const S1 = new THREE.Scene(), S2 = new THREE.Scene(), S3 = new THREE.Scene();
   /* ===== glutine e amido: stesse posizioni della parete dell'alveolo ===== */
   const fil = ribbons(net.lines); S1.add(fil.o);
-  const st = shapes(net.GR.length); { const R = rng(3); st.begin(); for (const g of net.GR) { const keep = R(); if (keep > .5) continue; st.add(g.X, g.Y, g.Z, g.r * .97, 0, 0, 0, R(), [.35, .62, 1.15], .22 + .15 * R(), .55 + .35 * R(), .22, .16, 2) } st.end() } S1.add(st.o);
+  const O0 = new THREE.Vector3(net.B.X, net.B.Y, zF), st = shapes(net.GR.length + 80), SG_ = []; fil.U.uO0.value.copy(O0);
+  { const R = rng(3); for (const g of net.GR) { const keep = R(); if (g.pin) { SG_.push({ pin: 1, x: 0, y: 0, z: 0, r: 1.25, sd: 0, k: .30, e: .85 }); continue } if (keep > .5) continue; SG_.push({ x: g.X - O0.x, y: g.Y - O0.y, z: g.Z - O0.z, r: g.r * .97, sd: R(), k: .22 + .15 * R(), e: .55 + .35 * R(), ph: R() * 6.283, w: lerp(.5, 1.2, R()), dr: lerp(.35, 1.1, R()) }) } }
+  const GB = []; { const R = rng(23); for (let i = 0; i < 26; i++) GB.push({ x: lerp(-20, 20, R()), y: lerp(-14, 14, R()), z: lerp(-2, 2.5, R()), r: lerp(.25, .75, R()), ph: R(), per: lerp(3.5, 6, R()), sd: R() }) }
+  /* i granuli dondolano ognuno per conto suo dentro la corrente comune; bollicine di gas nascono, crescono e salgono */
+  const grains = t => { st.begin(); const am = .55; for (const g of SG_) { if (g.pin) { st.add(O0.x, O0.y, O0.z, g.r, 0, 0, 0, 0, [.35, .62, 1.15], g.k, g.e, .22, .16, 2); continue } const f = flow(g.x, g.y, g.z, t), x = g.x + f[0] * am + Math.sin(t * g.w + g.ph) * g.dr * .55, y = g.y + f[1] * am + Math.cos(t * g.w * .8 + g.ph * 2) * g.dr * .55, z = g.z + f[2] * am, a = g.ph + t * .25 * g.w, q = g.r * .13;
+      st.add(O0.x + x, O0.y + y, O0.z + z, g.r, Math.cos(a) * q, Math.sin(a) * q, 0, g.sd, [.35, .62, 1.15], g.k, g.e, .22, .16, 2) }
+    for (const b of GB) { const c = ((t / b.per + b.ph) % 1 + 1) % 1, f = ss(c / .12) * (1 - ss((c - .86) / .14)), w = flow(b.x, b.y, b.z, t); st.add(O0.x + b.x + w[0] * am + Math.sin(t * 2 + b.ph * 9) * .2, O0.y + b.y + w[1] * am + c * 5, O0.z + b.z, b.r * (.35 + .75 * c), 0, 0, 0, b.sd, [.3, .5, .9], .08 * f, 1.5 * f, .4 * f, .45 * f, 3) } st.end() };
+S1.add(st.o);
   /* ===== lieviti, batteri lattici, zuccheri, CO2, acidi ===== */
   const lf = shapes(2200); S2.add(lf.o); const camL = new THREE.PerspectiveCamera(36, 1, .1, 900);
-  const R = rng(41), CE = [], BA = [], HB = new THREE.Vector3(8.5, -5, 10), YC = [.46, .24, .40];
+  const R = rng(41), CE = [], BA = [], HB = new THREE.Vector3(8.5, -5, 10), YC = [.24, .40, .86];
   const cell = (x, y, z, r, k, main) => CE.push({ x, y, z, r, k, sd: R(), e: lerp(0, .24, R() * R()), a: R() * 6.283, den: lerp(.35, 1.05, R()), le: R() < .45 ? lerp(.35, 1, R()) : .1, bud: main || R() < .16, ph: R(), per: lerp(6, 9, R()), ba: R() * 6.283 });
   const free = (x, y, z, r) => !CE.some(o => Math.hypot(o.x - x, o.y - y, (o.z - z)) < (o.r + r) * .93) && !(z > -16 && Math.hypot(x - HB.x, y - HB.y) < 6.5);
   for (const [x, y, z, r] of [[-3, 3.5, 0, 5.2], [-21, 11, -10, 4.4], [21, 9, -7, 4.7], [-15, -14, -5, 4], [26, -13, -12, 4.5]]) cell(x, y, z, r, CE.length, 1);
@@ -94,12 +104,12 @@ export function makeScope(net, F, zF) {
   for (let i = 0; i < 150; i++) { const z = lerp(-60, 14, Math.pow(R(), .7)), w = 20 + (60 - z) * .42, a = R() * 6.283, n = R() < .3 ? 1 : R() < .7 ? 2 : 3 + Math.floor(R() * 3); BA.push({ x: lerp(-w, w, R()), y: lerp(-w * .7, w * .7, R()), z, a, n, bend: lerp(-.35, .35, R()), l: lerp(.95, 1.5, R()), r: lerp(.40, .52, R()), ph: R() * 9, sd: R(), tl: lerp(-.5, .5, R()) }) }
   const DO = []; for (let i = 0; i < 620; i++) { const ac = i % 3, src = ac ? BA[Math.floor(R() * BA.length)] : CE[Math.floor(R() * 90)], a = R() * 6.283, e = R() - .5; DO.push({ ac, src, dx: Math.cos(a), dy: Math.sin(a), dz: e, ph: R(), per: lerp(4, 7, R()), k: R(), R0: lerp(7, 16, R()) }) }
   const BU = []; for (let i = 0; i < 26; i++) BU.push({ src: CE[i % 14], a: R() * 6.283, ph: R(), per: lerp(5, 8, R()), r: lerp(.7, 1.7, R()) });
-  const BC = [1.25, .95, .30], OR = [.25, 1.1, 2.6], GN = [1.9, .35, 1.3], SG = [.9, .45, .12];
+  const BC = [.42, 1.30, 1.55], OR = [.10, 1.0, 2.6], GN = [1.5, .45, 1.6], SG = [.75, .40, .12];
   const jit = (t, p, k) => Math.sin(t * 5.1 * k + p * 7) * .5 + Math.sin(t * 8.7 * k + p * 13) * .3 + Math.sin(t * 13.3 * k + p * 5) * .2;
-  function life(t, W, H) {
-    camL.aspect = W / H; camL.updateProjectionMatrix(); const wide = W > H ? 1 : .2;
+  function life(t, W, H, mL = 1, sh) {
+    camL.aspect = W / H; camL.updateProjectionMatrix(); if (sh) { camL.projectionMatrix.elements[8] = -sh.x; camL.projectionMatrix.elements[9] = -sh.y } const wide = W > H ? 1 : .2;
     /* discesa: prima la colonia, poi dritti su un batterio fino a entrarci */
-    const e = ss((t - 22.6) / 3.6), d0 = (W > H ? 58 : 76) * Math.exp(-(t - 20.8) * .15), d = Math.exp(lerp(Math.log(d0), Math.log(.75), e * e * (3 - 2 * e) * .55 + e * .45)), k = ss((t - 22.2) / 2.2);
+    const e = ss((t - 22.6) / 3.6), d0 = (W > H ? 58 : 76) * mL * Math.exp(-(t - 20.8) * .15), d = Math.exp(lerp(Math.log(d0), Math.log(.75), e * e * (3 - 2 * e) * .55 + e * .45)), k = ss((t - 22.2) / 2.2);
     camL.position.set(lerp(-3.5 * wide, HB.x, k), lerp(-.5, HB.y, k), lerp(0, HB.z, k) + d); camL.rotation.set(0, 0, (t - 21) * .012); camL.updateMatrixWorld();
     lf.begin();
     for (const o of CE) { const x = o.x + Math.sin(t * .23 + o.k * 1.7) * .7, y = o.y + Math.cos(t * .19 + o.k * 2.3) * .7, a = o.a + t * .02, b = o.e * o.r;
@@ -123,8 +133,8 @@ export function makeScope(net, F, zF) {
   const addM = (T, n, gap) => { for (let i = 0; i < n; i++) { let p, tr = 0; do { p = new THREE.Vector3(lerp(-32, 32, Rm()), lerp(-24, 24, Rm()), lerp(-42, 14, Rm())) } while (tr++ < 200 && (mols.some(m => m.p.distanceTo(p) < gap) || (p.z > -4 && Math.hypot(p.x - 1, p.y) < 7)));
     mols.push({ T, p, ax: new THREE.Vector3(Rm() - .5, Rm() - .5, Rm() - .5).normalize(), w: lerp(.12, .35, Rm()) * (Rm() < .5 ? -1 : 1), q0: eul(), ph: Rm() * 6, td: 25.8 + Rm() * 3 }) } };
   addM(LAC, 10, 5.5); addM(ACE, 9, 5.5); addM(H2O, 70, 3.4);
-  const EL = { O: [[.22, 1.7, 1.9], .60, 1.0], C: [[1.5, 1.35, .95], .64, 1.25], H: [[.55, .42, .26], .42, .95] };
-  const ltex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const q = c.getContext("2d"); q.fillStyle = "#fff"; q.fillRect(0, 0, 256, 128); q.font = "700 78px Outfit, system-ui, sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillStyle = "#1c2350"; q.fillText("H⁺", 128, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t })();
+  const EL = { O: [[.22, 1.7, 1.9], .60, 1.0], C: [[1.05, 1.2, 1.3], .64, 1.2], H: [[.10, .24, .55], .42, .9] };
+  const ltex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 128; const q = c.getContext("2d"); q.fillStyle = "#fff"; q.fillRect(0, 0, 256, 128); q.font = "700 78px 'Averia Libre', Outfit, system-ui, sans-serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.fillStyle = "#5a3012"; q.fillText("H⁺", 128, 68); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t })();
   const labs = mols.filter(m => m.T.acid != null).map(m => { const s = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.ShaderMaterial({ ...BL, uniforms: { uM: { value: ltex }, uO: { value: 0 } }, vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "uniform sampler2D uM;uniform float uO;varying vec2 vU;void main(){gl_FragColor=vec4(mix(vec3(1.),texture2D(uM,vU).rgb,uO),1.);}" })); s.frustumCulled = false; S3.add(s); m.lab = s; return s });
   const Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), V = new THREE.Vector3();
   function molec(t, W, H) {
@@ -133,27 +143,25 @@ export function makeScope(net, F, zF) {
     for (const m of mols) { Q2.setFromAxisAngle(m.ax, t * m.w + m.ph); Q.copy(m.q0).multiply(Q2); const px = m.p.x + Math.sin(t * .3 + m.ph) * .8 + jit(t, m.ph, .5) * .1, py = m.p.y + Math.cos(t * .26 + m.ph * 2) * .8 + jit(t, m.ph + 2, .5) * .1, pz = m.p.z + Math.sin(t * .15 + m.ph * 3) * .6;
       const A = m.T.a.map(a => new THREE.Vector3(a[1], a[2], a[3]).applyQuaternion(Q).add(V.set(px, py, pz))), ai = m.T.acid, rel = ai != null ? ss((t - m.td) / 1.6) : 0;
       if (ai != null) { const oi = m.T.b.find(b => b[1] === ai)[0], dr = A[ai].clone().sub(A[oi]).normalize(); A[ai].addScaledVector(dr, rel * 4.2).add(V.set(0, rel * 1.1, 0)) }
-      m.T.a.forEach((a, i) => { const e = EL[a[0]], p = A[i]; if (i === ai) mo.add(p.x, p.y, p.z, e[1] * (1 + rel * .35), 0, 0, 0, .5, [lerp(.55, .05, rel), lerp(.42, .42, rel), lerp(.26, 2.6, rel)], .8 + rel * .5, .5 + rel * .5, .3 + rel * .5, .3 + rel * .5, 4); else mo.add(p.x, p.y, p.z, e[1], 0, 0, 0, .5, e[0], .95, e[2], .26, .3, 4) });
-      const bd = (i, j, k, off) => { const a = A[i], b = A[j], f = off || 0; mo.add((a.x + b.x) / 2 + f, (a.y + b.y) / 2 + f, (a.z + b.z) / 2, .11, (b.x - a.x) * .32, (b.y - a.y) * .32, (b.z - a.z) * .32, .5, [1., .9, .7], 1.1 * k, .7 * k, .1 * k, 0, 4) };
+      m.T.a.forEach((a, i) => { const e = EL[a[0]], p = A[i]; if (i === ai) mo.add(p.x, p.y, p.z, e[1] * (1 + rel * .35), 0, 0, 0, .5, [lerp(.10, .04, rel), lerp(.24, .38, rel), lerp(.55, 2.6, rel)], .8 + rel * .5, .5 + rel * .5, .3 + rel * .5, .3 + rel * .5, 4); else mo.add(p.x, p.y, p.z, e[1], 0, 0, 0, .5, e[0], .95, e[2], .26, .3, 4) });
+      const bd = (i, j, k, off) => { const a = A[i], b = A[j], f = off || 0; mo.add((a.x + b.x) / 2 + f, (a.y + b.y) / 2 + f, (a.z + b.z) / 2, .11, (b.x - a.x) * .32, (b.y - a.y) * .32, (b.z - a.z) * .32, .5, [.75, .9, 1.05], 1.1 * k, .7 * k, .1 * k, 0, 4) };
       for (const [i, j] of m.T.b) { const k = j === ai ? 1 - ss(rel / .3) : 1; if (k > .02) bd(i, j, k, m.T.dbl && m.T.dbl.some(x => x[0] === i && x[1] === j) ? .13 : 0) } if (m.T.dbl) for (const [i, j] of m.T.dbl) bd(i, j, 1, -.13);
       if (m.lab) { m.lab.visible = rel > .4 && Math.abs(pz) < 12; m.lab.position.copy(A[ai]).add(V.set(0, 1.25, 0)); m.lab.quaternion.copy(camM.quaternion); m.lab.material.uniforms.uO.value = ss((rel - .4) / .4) } }
     mo.end(); return d;
   }
   const set = (U, D, ap, de, k, px) => { U.uDf.value = D; U.uAp.value = ap; U.uDe.value = de; U.uK.value = k; U.uPx.value = px };
-  const BR = new THREE.Vector3(.10, .55, 1.5), AMB = new THREE.Vector3(.56, 1.22, 2.15), white = new THREE.Color(1, 1, 1), old = new THREE.Color();
+  const AMB = new THREE.Vector3(.56, 1.22, 2.15), white = new THREE.Color(1, 1, 1), old = new THREE.Color();
   /* fuoco: respira appena, come una mano sulla vite micrometrica */
   const br = t => Math.sin(t * 1.1) * .5 + Math.sin(t * 2.3 + 1) * .3;
   return {
-    /* t del film, tL inizio della luce da laboratorio, cam = camera della parete */
-    lab: (t) => cl((t - 15.0) / 2.1), blue: t => ss((t - 24.4) / 1.8),
-    render(r, rt, t, W, H, cam, prep) {
+    /* rt: livello che si guarda; rt2: livello già visibile dentro la bollicina (solo durante il passaggio). mL = quanto da lontano si vede la colonia mentre ci si entra */
+    render(r, rt, t, W, H, cam, prep, rt2, mL, sh) {
       const px = 2 * Math.tan(18 * Math.PI / 180) / rt.height; r.getClearColor(old); const oa = r.getClearAlpha(), ac = r.autoClear; r.setRenderTarget(rt); r.setClearColor(white, 1); r.clear(); r.autoClear = false;
-      if (t < 21.2 && cam) { const lb = ss((t - 15.2) / 1.9), D = Math.max(.5, cam.position.z - zF), out = ss((t - 18.7) / 2.2), pxc = 2 * Math.tan(cam.fov * Math.PI / 360) / rt.height;
-        const Df = D * (1 + .03 * br(t)) + 3.2 * (1 - ss((t - 15.4) / 2)) * 0 - 2.6 * (1 - ss((t - 16.1) / 1.5)) * lb + out * D * .35;
-        fil.U.uC.value.lerpVectors(BR, AMB, lb); fil.U.uBk.value = lb; const ko = ss((t - 14.7) / 1.3) * (1 - ss((t - 18.9) / 1.35));
-        set(fil.U, Df, .062, out * D * .02, ko, pxc); set(st.U, Df, .062, out * D * .02, lb * (1 - ss((t - 18.9) / 1.35)), pxc); if (ko > .004) r.render(S1, cam) }
-      if (t > 18.5 && t < 26.6 || prep) { const d = life(t, W, H), i = ss((t - 18.9) / 2.1), z0 = lerp(0, HB.z, ss((t - 22.2) / 1.6)), D = camL.position.z - z0 + 3.5 * (1 - ss((t - 22.2) / 1.6)) + br(t) * .035 * d;
-        set(lf.U, D, lerp(.05, .05, ss((t - 23) / 2)), d * .028 * (1 - i), prep ? 1 : ss((t - 19.1) / 1.5) * (1 - ss((t - 25.6) / 1)), px); r.render(S2, camL) }
+      if (cam) { const D = Math.max(.3, cam.position.z - zF), pxc = 2 * Math.tan(cam.fov * Math.PI / 360) / rt.height, Df = D * (1 + .03 * br(t));
+        fil.U.uC.value.copy(AMB); fil.U.uT.value = t; fil.U.uAm.value = .55; grains(t); set(fil.U, Df, .062, 0, 1, pxc); set(st.U, Df, .062, 0, 1, pxc); r.render(S1, cam) }
+      if (rt2) { r.setRenderTarget(rt2); r.clear() }
+      if (rt2 || !cam && t < 26.6 || prep) { const d = life(t, W, H, rt2 ? mL : 1, rt2 && sh), z0 = lerp(0, HB.z, ss((t - 22.2) / 1.6)), D = camL.position.z - z0 + 3.5 * (1 - ss((t - 22.2) / 1.6)) + br(t) * .035 * d;
+        set(lf.U, D, .05, 0, prep ? 1 : 1 - ss((t - 25.6) / 1), px); r.render(S2, camL) }
       if (t > 24.6 || prep) { const d = molec(t, W, H), i = ss((t - 24.8) / 2); set(mo.U, d * (1 + .02 * br(t)), .012, d * .03 * (1 - i), prep ? 1 : ss((t - 24.8) / 1.5), px); r.render(S3, camM) }
       r.autoClear = ac; r.setClearColor(old, oa); r.setRenderTarget(null);
     }
