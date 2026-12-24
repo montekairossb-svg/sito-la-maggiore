@@ -3,7 +3,8 @@
    2) ingresso nell'alveolo: gli scatti macro prendono rilievo (profondità ricavata da luce e ombra) e la camera scende
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
-import { makeEnv, makeCell, makeLife, makeMolecules } from "./micro3d.js?v=10";
+import { makeEnv, makeCell } from "./micro3d.js?v=11";
+import { makeScope } from "./scope.js?v=1";
 const SMS = 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
@@ -281,38 +282,35 @@ vA*=1.-step(0.,p.z)*(.35+.6*smoothstep(1.2,3.,uO));vC=mix(vec3(1.,.70,.42),vec3(
   const head = new THREE.PointLight(0xfff2e0, .7, 0, 0); scene.add(head);
   const cell = o.holes ? makeCell(scene, { F: o.F, holes: o.holes, mob: Math.min(innerWidth, innerHeight) < 700 }) : null; if (cell) cell.U.uPhoto.value = wallT;
   const pv = new THREE.Vector3();
-  let life = null, mol = null;
-  const ensure = () => { if (!life) { life = makeLife(env); mol = makeMolecules(env) } };
+  let scope = null; const ensure = () => { if (!scope && cell) scope = makeScope(cell.net, o.F, cell.zF) };
   const mkRT = () => { const t = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }); t.texture.colorSpace = THREE.SRGBColorSpace; return t };
-  const rtA = mkRT(), rtB = mkRT();
+  const rtA = mkRT(), rtM = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
   const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
-    uniforms: { tA: { value: rtA.texture }, tB: { value: rtB.texture }, uTA: { value: 0 }, uTB: { value: 0 }, uT: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() },
-      uR: { value: 0 }, uC: { value: new THREE.Vector2() }, uAsp: { value: 1 }, uZ: { value: 1 }, uSeed: { value: 0 }, uRim: { value: new THREE.Color() } },
+    uniforms: { tA: { value: rtA.texture }, tM: { value: rtM.texture }, uTA: { value: 0 }, uT: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() }, uM: { value: 0 }, uL: { value: 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uAsp: { value: 1 }, uB: { value: 0 }, uG: { value: 0 } },
     vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}",
-    fragmentShader: `uniform sampler2D tA,tB;uniform float uSh,uTA,uTB,uT,uR,uAsp,uZ,uSeed;uniform vec2 uPx,uC;uniform vec3 uRim;varying vec2 vU;
+    fragmentShader: `uniform sampler2D tA,tM;uniform float uSh,uTA,uT,uM,uL,uAsp,uB,uG;uniform vec2 uPx,uC;varying vec2 vU;
 #include <tonemapping_pars_fragment>
 float lu(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
-vec3 grade(vec3 c,float tm){return mix(c,ACESFilmicToneMapping(c*1.05),tm);}
-void main(){vec3 c;float tg=uTA;
-if(uR>0.){ /* la pellicola si apre: il suo bordo si tende verso l'esterno e oltre si vede già la scena successiva */
-vec2 p=(vU-uC)*vec2(uAsp,1.);float r=max(length(p),1e-5),a=atan(p.y,p.x),s=uSeed;
-float f=1.+.11*sin(2.*a+s)+.075*sin(3.*a+s*2.7)+.045*sin(5.*a+s*4.1)+.022*sin(9.*a+s*7.)+.012*sin(17.*a+s*3.);
-float q=r/f,aa=fwidth(q)*1.2;
-float rs=q>uR?mix(q,pow(max(pow(q,2.4)-pow(uR,2.4),0.),1./2.4),.62):0.;
-vec2 dir=p/r;vec3 A=grade(texture2D(tA,uC+dir*rs*f*uZ/vec2(uAsp,1.)).rgb,uTA);
-float w=.035*uR+.004,e=(q-uR)/w,li=.55+.45*dot(dir,normalize(vec2(-.55,.8)));
-A*=1.-.35*exp(-e*e*.12);A+=uRim*(.55*li*exp(-(e-1.1)*(e-1.1)*1.6));
-float k=q/max(uR,1e-5),big=smoothstep(.0,.9,uR);
-vec2 qb=vU+dir*uR*.10*pow(min(k,1.),7.)*(1.-big)/vec2(uAsp,1.);
-vec3 B=grade(texture2D(tB,qb).rgb,uTB);float dk=(1.-.7*smoothstep(.55,1.,k)*(1.-big))*mix(.6,1.,smoothstep(0.,.45,uR));B*=pow(vec3(dk),vec3(.8,1.05,1.5));
-float m=smoothstep(uR-aa,uR+aa,q);c=mix(B,A,m);tg=mix(uTB,uTA,m);}
-else{vec3 a=texture2D(tA,vU).rgb;
+float h1(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*17.);}
+float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n2(p)*.5+n2(p*2.1+3.7)*.3+n2(p*4.3+9.1)*.2;}
+/* campo luminoso del microscopio: luce fredda della lampada, mai perfettamente uniforme, con residui fuori fuoco che scorrono piano */
+vec3 lamp(vec2 u){vec2 p=(u-.5)*vec2(uAsp,1.);float a=fb(p*1.5+vec2(uT*.035,-uT*.022)),b=fb(p*3.1+vec2(-uT*.05,uT*.03)+7.);
+vec3 blu=mix(vec3(.50,.58,.86),vec3(.80,.84,.98),smoothstep(.25,.75,a)),gri=mix(vec3(.47,.45,.53),vec3(.76,.74,.80),smoothstep(.25,.75,a)),aci=mix(vec3(.50,.62,.86),vec3(.82,.90,.99),smoothstep(.25,.75,a));
+vec3 c=mix(mix(blu,gri,uG),aci,uB);c*=.93+.14*b;c*=1.10-.16*dot(p-vec2(-.12,.1),p-vec2(-.12,.1));return c*(1.+.008*sin(uT*9.)+.006*sin(uT*23.));}
+void main(){vec3 a=vec3(0.),c;float lb=0.;
+if(uL>0.){ /* si accende la lampada sotto il vetrino e il colorante si diffonde dal centro, con un fronte irregolare */
+vec2 p=(vU-uC)*vec2(uAsp,1.);float r=length(p)*(1.+.0)+.34*(fb(p*3.+4.)-.5)+.10*(fb(p*9.)-.5),R=uL*uL*2.1;lb=1.-smoothstep(R-.55*uL-.05,R,r);lb=mix(lb,1.,smoothstep(.85,1.,uL));}
+if(lb<1.){a=texture2D(tA,vU).rgb;
 if(uSh>0.){float s=0.;for(int i=0;i<8;i++){float an=float(i)*.785398+.3927;s+=lu(texture2D(tA,vU+vec2(cos(an),sin(an))*uPx).rgb);}
 float s2=0.;for(int i=0;i<8;i++){float an=float(i)*.785398;s2+=lu(texture2D(tA,vU+vec2(cos(an),sin(an))*uPx*2.2).rgb);}
 float l=lu(a),bl=(s/8.)*.6+(s2/8.)*.4,dl=clamp((l-bl)*uSh,-.09,.09);a*=max(0.,1.+dl/max(l,.02));}
-c=grade(a,uTA);}
-vec2 gp=floor(gl_FragCoord.xy)+fract(uT*7.13)*vec2(417.,231.);float gr=fract(sin(dot(gp,vec2(12.9898,78.233)))*43758.5453)-.5;
-c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
+a=mix(a,ACESFilmicToneMapping(a*1.05),uTA);}
+c=a;if(uM>0.){vec3 T=texture2D(tM,vU).rgb;c=mix(a,lamp(vU),lb)*T;
+/* risposta della pellicola: alte luci morbide, neri appena blu */
+vec3 f=c/pow(1.+pow(c,vec3(6.)),vec3(1./6.));f=min(f*1.02,1.);f=mix(vec3(lu(f)),f,1.12);f=f*.985+vec3(.004,.005,.010);c=mix(c,max(f,0.),lb);}
+vec2 gp=floor(gl_FragCoord.xy)+fract(uT*7.13)*vec2(417.,231.);float gr=fract(sin(dot(gp,vec2(12.9898,78.233)))*43758.5453)-.5,g2=n2(gl_FragCoord.xy*.55+fract(uT*3.7)*vec2(911.,377.))-.5;
+c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu(c),0.));gl_FragColor=vec4(max(c,0.),1.);
 #include <colorspace_fragment>
 }` });
   const pq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); pq.frustumCulled = false; const pScene = new THREE.Scene(); pScene.add(pq); const pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -341,16 +339,15 @@ c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
   let dpr_ = 1, lastMM = 0;
   function film(W, H, dpr, t, st) {
     dpr_ = dpr; const k2 = W + "x" + H + "f" + dpr; if (fkey !== k2) { fkey = k2; key = ""; ikey = ""; r.setPixelRatio(dpr); r.setSize(W, H, false);
-      for (const rt of [rtA, rtB]) { const sm = W * H * dpr * dpr > 5.2e6 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); }
+      rtM.setSize(Math.round(W * dpr), Math.round(H * dpr)); for (const rt of [rtA]) { const sm = W * H * dpr * dpr > 5.2e6 ? 2 : 4; if (rt.samples !== sm) { rt.dispose(); rt.samples = sm } rt.setSize(Math.round(W * dpr), Math.round(H * dpr)) } post.uniforms.uPx.value.set(1 / (W * dpr), 1 / (H * dpr)); }
     cam.aspect = W / H; cam.updateProjectionMatrix();
-    /* niente dissolvenze: la scena successiva è già lì, piccola, oltre un'apertura che si allarga mentre la camera ci entra */
-    const P1 = 18.5, P2 = 20.8, P3 = 24.2, P4 = 26.4, wP = t < P2 ? 1 : 0, wY = t > P1 && t < P4 ? 1 : 0, wM = t > P3 ? 1 : 0;
-    const list = [];
-    if (wP > 0) {
+    /* niente stacchi: dalla parete alla rete la luce cambia da sola, poi la messa a fuoco scende da uno strato all'altro */
+    const wP = t < 21.2;
+    if (wP) {
       if (cell && t > o.tH) cell.U.uC0.value.set(st.h.cx, -st.h.cy, (H / st.h.s) / (2 * TAN)); /* punto di vista da cui la parete coincide con la foto */
       poseP(t, st, W, H);
       const on = !!cell && t > o.tH; MKU.uMaskOn.value = on ? 1 : 0;
-      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - .7) / 3.6), ss((t - o.tH - 2.5) / 1.8)) }
+      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - .7) / 3.6)) }
       /* luci della cavità: una lampada sulla camera e una luce radente che gira piano, così il rilievo si legge */
       head.position.copy(cam.position);
       if (cell) { const an = t * .3, dir = new THREE.Vector3(-.55 + .25 * Math.cos(an), .62 + .15 * Math.sin(an), .62).normalize(), dist = Math.max(1, cam.position.z - cell.c.z), hs = Math.min(70, Math.max(4, dist * .95));
@@ -358,25 +355,17 @@ c+=gr*.016*tg*(.4+sqrt(max(lu(c),0.)));gl_FragColor=vec4(max(c,0.),1.);
         const sc_ = keyL.shadow.camera; sc_.left = sc_.bottom = -hs; sc_.right = sc_.top = hs; sc_.near = 1; sc_.far = hs * 6 + 60; sc_.updateProjectionMatrix(); keyL.shadow.normalBias = hs * .015; keyL.shadow.bias = -.0008; keyL.castShadow = t > o.tH + .6 }
       /* ingrandimento reale della camera: distanza dalla parete che si sta guardando */
       if (cell && st.MM) { const dE = cam.position.z + cell.D * ss((t - o.tH) / 2.5), sE = H / (2 * TAN * Math.max(dE, 1e-3)); lastMM = st.MM / sE }
-      list.push([scene, cam, wP, 1]) }
-    if (wY > 0 || wM > 0) ensure();
-    if (wY > 0) list.push([life.scene, life.update(t, W, H, dpr, (t - 19.4) * .17 - 1.5 * (1 - ss((t - P1) / 3.4))), wY, 0]);
-    if (wM > 0) list.push([mol.scene, mol.update(t, W, H, dpr, (t - 24.8) * .15 - 1.3 * (1 - ss((t - P3) / 3.4))), wM, 0]);
-    const A = list[0], B = list[1];
-    r.setRenderTarget(rtA); r.render(A[0], A[1]);
-    const kA = A[3] ? ss((t - 15.6) / 2.4) : 1;
-    if (B) { r.setRenderTarget(rtB); r.render(B[0], B[1]); }
-    r.setRenderTarget(null);
-    const u = post.uniforms; u.uTA.value = kA; u.uTB.value = 1; u.uT.value = t; u.uR.value = 0;
-    if (B) { const cellP = !!A[3], x = cl(cellP ? (t - P1) / (P2 - P1) : (t - P3) / (P4 - P3)), asp = W / H, c = u.uC.value;
-      pv.copy(cellP ? cell.c : life.hero).project(A[1]); c.set(pv.x * .5 + .5, pv.y * .5 + .5);
-      const far = Math.hypot(Math.max(c.x, 1 - c.x) * asp, Math.max(c.y, 1 - c.y)) * 1.5;
-      u.uR.value = far * (Math.exp(4.6 * x) - 1) / (Math.exp(4.6) - 1); u.uAsp.value = asp; u.uZ.value = Math.exp(-.9 * x * x); u.uSeed.value = cellP ? .4 : 2.3; u.uRim.value.setRGB(1, cellP ? .8 : .5, cellP ? .48 : .36) }
-    post.uniforms.uSh.value = (window.__nosh ? 0 : 1) * (A[3] ? 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .5) / 2.6)) : 0);
+}
+    const u = post.uniforms, L = cell ? cl((t - 15) / 2.1) : 0, mic = !!cell && t > 14.6; if (mic) ensure();
+    if (L < 1) { r.setRenderTarget(rtA); r.render(scene, cam); r.setRenderTarget(null) }
+    if (mic) scope.render(r, rtM, t, W, H, wP ? cam : null);
+    u.uTA.value = ss((t - 15.6) / 2.4); u.uT.value = t; u.uM.value = mic ? 1 : 0; u.uL.value = L; u.uAsp.value = W / H; u.uG.value = ss((t - 18.8) / 2); u.uB.value = ss((t - 24.4) / 1.8);
+    if (cell && L > 0 && L < 1) { pv.copy(cell.c).project(cam); u.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5) }
+    u.uSh.value = (window.__nosh ? 0 : 1) * 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .5) / 2.6));
     r.render(pScene, pCam); return r.domElement;
   }
   const warm0 = warm;
-  const warmAll = () => { warm0(); ensure(); try { r.compile(scene, cam); r.compile(life.scene, life.update(20, 16, 9, 1, 0)); r.compile(mol.scene, mol.update(25, 16, 9, 1, 0)); r.compile(pScene, pCam) } catch (e) { } };
+  const warmAll = () => { warm0(); ensure(); try { r.compile(scene, cam); if (scope) scope.render(r, rtM, 25.5, 16, 9, cam, 1); r.compile(pScene, pCam) } catch (e) { } };
   const mmAt = (tt, H, MM) => { if (!KT || !cell || tt <= o.tH) return lastMM; const f = (tt - o.tH) / KT.dt, i = Math.min(KT.tab.length - 2, Math.floor(f)), K = KT.tab[i] + (KT.tab[i + 1] - KT.tab[i]) * (f - i);
     const z = Bt.z + (C0.z - Bt.z) * Math.exp(-K), dE = z + cell.D * ss((tt - o.tH) / 2.5); return MM / (H / (2 * TAN * Math.max(dE, 1e-3))) };
   return { render, intro, warm: warmAll, film, mm: () => lastMM, mmAt };

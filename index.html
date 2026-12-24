@@ -633,6 +633,9 @@ input,select,textarea{font-size:16px}
 .zf-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,3vw,32px) calc(14px + env(safe-area-inset-bottom,0px));z-index:3;background:linear-gradient(rgba(10,6,3,0),rgba(10,6,3,.6))}
 .zf-ctl button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#f7f2e8;color:#1d2752;display:grid;place-items:center;cursor:pointer}
 .zf-ctl button svg{width:18px;height:18px;fill:currentColor}
+.zf .zf-scale,.zf .zf-top a,.zf .zf-ctl .tm{transition:color .8s,text-shadow .8s}
+.zf.lab .zf-scale,.zf.lab .zf-top a,.zf.lab .zf-ctl .tm{color:#141b45;text-shadow:0 0 10px rgba(240,243,255,.75)}
+.zf.lab .zf-scale i{background:#141b45}.zf.lab .zf-bar::before{background:rgba(20,27,69,.28)}.zf.lab .zf-bar b{background:rgba(20,27,69,.65)}.zf.lab .zf-ctl button{background:#1d2752;color:#f7f2e8}
 .zf-bar{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
 .zf-bar::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:rgba(247,242,232,.28)}
 .zf-bar .fill{position:absolute;left:0;top:9px;height:4px;border-radius:2px;background:#e39a3b;width:0}
@@ -2091,8 +2094,8 @@ const C=[
 const CT=[0,4.8,9.8,14.2,20,25.4];
 /* prova C in 3D: i capitoli dentro la mollica raccontano quello che la scena mostra (ingresso nella bolla, gemmazione, zuccheri) */
 const CC={2:{k:"1 millimetro",t:"Dentro un alveolo",p:"Entriamo nell'alveolo: era una bolla di anidride carbonica. Le sue pareti sono sottili come un foglio di carta, una trama di semola cotta, lucida e compatta, che ha trattenuto il gas fino all'ultimo minuto in forno."},
- 3:{k:"Un decimo di millimetro",t:"Glutine e amido",p:"La parete della bolla, da vicino. Quando la semola incontra l'acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#b8793a","rete di glutine"],["#f3e3bf","granulo di amido"]]},
- 4:{k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. Gli enzimi della farina spezzano l'amido in zuccheri: i lieviti li mangiano, si moltiplicano per gemmazione e liberano anidride carbonica, che gonfia l'impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#e2b062","lievito"],["#c8705c","batterio lattico"],["#bfe8ff","zuccheri"],["ring","CO₂"],["#ff9a3a","acido lattico"],["#56c27a","acido acetico"]]}};
+ 3:{k:"Un decimo di millimetro",t:"Glutine e amido",p:"La parete della bolla, da vicino. Quando la semola incontra l'acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#3f5fc4","rete di glutine"],["#d9dcec","granulo di amido"]]},
+ 4:{k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. Gli enzimi della farina spezzano l'amido in zuccheri: i lieviti li mangiano, si moltiplicano per gemmazione e liberano anidride carbonica, che gonfia l'impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#7f9a83","lievito"],["#4a5c9c","batterio lattico"],["#5b9bd0","zuccheri"],["ring","CO₂"],["#e08a2e","acido lattico"],["#4f9d62","acido acetico"]]}};
 function size(){hh=document.querySelector("header.site")?.offsetHeight||64;document.documentElement.style.setProperty("--hh",hh+"px");
   dpr=Math.min(ZS&&ZS.cov&&Math.min(innerWidth,innerHeight)<700?DPM:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
 /* ---- foto a strati ---- */
@@ -2118,7 +2121,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=16")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=17")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -2308,6 +2311,7 @@ function frame(dt){
   let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
   if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=(ZS===ZSET.c&&D3OK()&&CC[cur])||C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector(".n").textContent="Capitolo "+(cur+1)+" di 6 · ";tabs.forEach((b,i)=>{b.classList.toggle("on",i===cur);b.setAttribute("aria-selected",String(i===cur))});cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
     cap.querySelector(".lg").innerHTML=(c.lg||[]).map(([col,l])=>`<span><i class="${col==="ring"?"rg":col==="h"?"hp":""}" ${col.startsWith("#")?`style="background:${col}"`:""}>${col==="h"?"H⁺":""}</i>${l}</span>`).join("");cap.classList.remove("out")},cap.querySelector("h2").textContent?260:0)}
+  $("zf").classList.toggle("lab",ZS===ZSET.c&&V3.st===2&&t>16.2);
   fill.style.width=(t/T*100)+"%";{const r=Math.floor(t*2);tm.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0")+" / 1:00"}}
 function setPlay(o){playing=o;if(o&&t>=T){t=0;cur=-1}btn.innerHTML=o?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':(t>=T?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>');btn.setAttribute("aria-label",o?"Pausa":t>=T?"Rivedi":"Riproduci")}
 btn.onclick=()=>setPlay(!playing);
