@@ -113,59 +113,14 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 .vctrl{position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right,0px));top:16px;font:400 0.84rem var(--mono);border:1.5px solid rgba(247,242,232,.5);background:rgba(29,39,82,.5);color:#f7f2e8;border-radius:999px;padding:6px 12px;cursor:pointer}
 .vnote{font:400 0.84rem var(--mono);color:rgba(247,242,232,.7)}
 @media (max-width:700px){.vhero{min-height:min(70vh,560px)}}
-/* pagnotta didattica: esploratore a zoom */
 .zhead{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
 .zhead > *{min-width:0}
 .zhead .lead{font-size:1.08rem;color:rgba(247,242,232,.85)}
 @media (max-width:860px){.zhead{grid-template-columns:1fr}}
-.zcrumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.zcrumbs button{font:700 0.88rem var(--body);border:1.5px solid rgba(247,242,232,.3);background:transparent;color:#f7f2e8;border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.zcrumbs button small{font:400 0.84rem var(--mono);opacity:.7}
-.zcrumbs button[aria-current="step"]{background:#e39a3b;border-color:#e39a3b;color:#1d2752}
-.zcrumbs button:disabled{opacity:.35;cursor:default}
-.zgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
-@media (max-width:960px){.zgrid{grid-template-columns:1fr}}
-.zstage{position:relative;border-radius:22px;overflow:hidden;background:#141b3d;box-shadow:0 30px 60px rgba(0,0,0,.25)}
-.zstage canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:pointer;touch-action:manipulation}
-.zscale{position:absolute;left:16px;top:48px;display:flex;flex-direction:column;gap:4px;font:400 0.84rem var(--mono);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.zscale i{display:block;height:4px;background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.5)}
-.zlevel{position:absolute;left:16px;top:14px;font:400 0.84rem var(--mono);color:#fff;background:rgba(20,27,61,.65);padding:5px 10px;border-radius:999px}
-.zback{position:absolute;right:14px;top:12px;font:700 0.88rem var(--body);border:0;background:#f7f2e8;color:#1d2752;border-radius:999px;padding:7px 13px;cursor:pointer}
-.zpanel{background:#f7f2e8;color:#1d2752;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.zpanel .k{font:400 0.84rem var(--mono);color:#9a5a12}
-.zpanel h3{font-size:1.55rem}
-.zpanel p{font-size:.96rem}
-.zpanel .secret{background:#fbe7c9;border-radius:12px;padding:10px 14px;font-size:.93rem}
-.zpanel .go{display:flex;flex-wrap:wrap;gap:8px}
-.zpanel .go button{font:700 0.88rem var(--body);border:0;background:#283c80;color:#f7f2e8;border-radius:999px;padding:9px 14px;cursor:pointer}
-.zctl{display:flex;flex-direction:column;gap:10px;border-top:1px solid #e3dccb;padding-top:12px}
-.zctl label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:700 0.88rem var(--body);color:#1d2752}
-.zctl label input{grid-column:1/-1;width:100%;accent-color:#283c80;padding:0;border:0;background:transparent}
-.zctl output{font:400 0.91rem var(--mono)}
-.zread{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.zread div{background:#fff;border:1px solid #e3dccb;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-.zread b{font:700 1.25rem var(--display);font-variant-numeric:tabular-nums}
-.zread span{font:400 0.84rem var(--mono);color:#5b6283}
-.zmeter{height:10px;border-radius:999px;background:#e3dccb;overflow:hidden}
-.zmeter i{display:block;height:100%;border-radius:999px;transition:width .2s}
-.zrun{align-self:flex-start;font:700 0.88rem var(--body);border:1.5px solid #283c80;background:transparent;color:#283c80;border-radius:999px;padding:6px 12px;cursor:pointer}
-
-
 /* struttura scuola e ponti al negozio */
 .teaser .wrap.two{align-items:center}
-.teaser .tlens{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#2a180c;user-select:none;-webkit-user-select:none}
-.teaser .tlens .ph{object-position:50% 50%}
-.teaser .lens{position:absolute;left:0;top:0;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--blue);box-shadow:0 22px 44px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.35);cursor:grab;touch-action:none;will-change:transform;background:#1d2752}
-.teaser .lens:active{cursor:grabbing}
-.teaser .lens:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
-.teaser .lens canvas{width:100%;height:100%;display:block}
-.teaser .lhint{position:absolute;right:14px;top:14px;font:400 0.84rem var(--mono);background:rgba(29,39,82,.8);color:#fff;border-radius:999px;padding:4px 10px;pointer-events:none}
-.teaser .tbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
-.teaser .lcap{font:700 0.88rem var(--body);background:rgba(247,242,232,.92);color:#1d2752;border-radius:10px;padding:5px 10px}
-.teaser .tchips{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
-.teaser .tchips button{font:400 0.84rem var(--mono);background:rgba(29,39,82,.85);color:#fff;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:34px}
-.teaser .tchips button[aria-pressed="true"]{background:#e39a3b;color:#1d2752}
-@media (max-width:760px){.teaser .tlens{aspect-ratio:4/5}.teaser .lens{width:62%}}
+.teaser .frame{aspect-ratio:16/10}
+@media (max-width:760px){.teaser .frame{aspect-ratio:4/3}}
 .goal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
 .goal b{font:700 1.1rem var(--display)}
 .goal ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
@@ -192,27 +147,12 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 .bridge .bb .price{font:700 1.15rem var(--display);margin-right:4px}
 .bridge .bb button{border:0;border-radius:999px;padding:9px 14px;font:700 0.88rem var(--body);cursor:pointer;background:#1d2752;color:#f7f2e8}
 .bridge .bb button.ghost{background:transparent;border:1.5px solid #1d2752;color:#1d2752}
-.zpanel .bridge{padding:10px;gap:10px}
-.zpanel .bridge img{width:56px;height:56px}
 /* hero + pagnotta didattica */
 .hero{background:#283c80;color:#f7f2e8;padding-block:40px 64px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(227,154,59,.14) 0 2px,transparent 2px 14px);pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
-.hgrid{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-areas:"text loaf" "lesson loaf";gap:24px 40px;align-items:center}
-.htext{grid-area:text}.hlesson{grid-area:lesson;align-self:start}.loafbox{grid-area:loaf}
-.hs:focus{outline:none}.hs:focus-visible circle.dot{stroke:#fff;stroke-width:4}
-.hgrid > *{min-width:0}
 .hero h1 em{font-family:var(--serif);font-weight:400;color:#e39a3b}
 .hero p.lead{font-size:1.12rem;color:rgba(247,242,232,.85)}
-.loafbox{position:relative}
-.loafbox svg{width:100%;height:auto;display:block}
-.hs{cursor:pointer}
-.hs circle.dot{fill:#e39a3b;stroke:#1d2752;stroke-width:3}
-.hs text{font:700 15px var(--display);fill:#1d2752;pointer-events:none}
-.hs .pulse{fill:none;stroke:#e39a3b;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
-.hs[aria-pressed="true"] circle.dot{fill:#f7f2e8}
-@keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
-@media (prefers-reduced-motion:reduce){.hs .pulse{animation:none;opacity:.5}}
 .lesson{background:#f7f2e8;color:#1d2752;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;min-height:300px}
 .lesson .k{font:400 0.84rem var(--mono);color:#9a5a12}
 .lesson h3{font-size:1.6rem}
@@ -228,7 +168,6 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 .steps{display:flex;gap:6px;flex-wrap:wrap}
 .steps button{font:700 0.88rem var(--body);border:1.5px solid rgba(247,242,232,.35);background:transparent;color:#f7f2e8;border-radius:999px;padding:6px 12px;cursor:pointer}
 .steps button[aria-pressed="true"]{background:#e39a3b;border-color:#e39a3b;color:#1d2752}
-@media (max-width:900px){.hgrid{grid-template-columns:1fr;grid-template-areas:"text" "loaf" "lesson"}}
 .pill-btn,.cartbtn{white-space:nowrap}
 @media (max-width:520px){.logo img{height:30px}.hbar{gap:8px}.pill-btn{padding:6px 8px}.cartbtn{padding:8px 11px}}
 
@@ -366,8 +305,6 @@ footer.site{background:#283c80;color:#f7f2e8;padding-block:52px calc(env(safe-ar
 /* ===== v6: catalogo completo + esperienza smartphone ===== */
 html.locked,html.locked body{overflow:hidden}
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
-.zstage,.zgrid,.zpanel,.zcrumbs{max-width:100%;min-width:0}
-.zstage canvas{max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 button,a,.chip,.cb{-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-size:16px}
@@ -537,16 +474,6 @@ input,select,textarea{font-size:16px}
 @media (max-width:760px){.htools #langBtn{display:none}.burger{width:44px;height:44px}.burger .bl{left:12px;right:12px}.burger .bl:nth-child(1){top:15px}.burger .bl:nth-child(2){top:21px;right:18px}.burger .bl:nth-child(3){top:27px}.burger[aria-expanded="true"] .bl:nth-child(1),.burger[aria-expanded="true"] .bl:nth-child(3){top:21px}}
 @media (min-width:1061px){.mnav{display:none}}
 @media (max-width:760px){
-  .zstage{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding-bottom:12px}
-  .zstage canvas{grid-column:1/-1;grid-row:1}
-  .zstage .zlevel{position:static;grid-row:2;grid-column:1;margin-left:12px;white-space:nowrap}
-  .zstage .zscale{position:static;grid-row:2;grid-column:2;flex-direction:row;align-items:center;gap:8px;text-shadow:none;min-width:0}
-  .zstage .zscale i{flex:none;max-width:90px}
-  .zstage .zscale span{white-space:nowrap}
-  .zstage .zback{position:static;grid-row:2;grid-column:3;margin-right:12px;white-space:nowrap}
-  .zcrumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x proximity}
-  .zcrumbs::-webkit-scrollbar{display:none}
-  .zcrumbs button{flex:none;scroll-snap-align:start;min-height:40px}
 }
 
 /* ===== contatti ===== */
@@ -743,8 +670,6 @@ input,select,textarea{font-size:16px}
 #gres{scroll-margin-top:96px}
 .shop.guided{grid-template-columns:1fr}
 @media (min-width:821px){.shop.guided .filters{display:none}.shop.guided .grid-p{grid-template-columns:repeat(4,1fr)}}
-.zleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;font-size:.95rem}
-.zleg li{display:flex;align-items:center;gap:6px}.zleg i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(29,39,82,.35)}
 .card .why{font-size:.95rem;line-height:1.4;color:var(--muted);margin:0}
 .card .img svg{width:100%;height:100%;padding:14px;display:block}
 @media (max-width:900px){.guide{grid-template-columns:1fr 1fr;gap:10px}.guide button{padding:14px}.guide b{font-size:1.08rem}}
@@ -853,17 +778,11 @@ sub,sup{font-size:.7em;line-height:0}
 
   <section class="band teaser">
     <div class="wrap two">
-      <div class="tlens" id="tlens">
-        <img class="ph" id="lensBase" src="img/fetta-calda-v2.jpg" alt="Fetta di pane con crosta bruna e mollica ad alveoli irregolari">
-        <div class="lens" id="lens" tabindex="0" role="img" aria-label="Lente d'ingrandimento: trascinala o usa le frecce"><canvas id="lensCv"></canvas></div>
-        <span class="lhint">Trascina la lente</span>
-        <div class="tbar"><span class="lcap" id="lcap" aria-live="polite"></span>
-          <div class="tchips" role="group" aria-label="Ingrandimento"><button data-lz="photo">5 mm</button><button data-lz="wall">100 µm</button><button data-lz="microbes">10 µm</button><button data-lz="molecules">0,3 nm</button></div></div>
-      </div>
+      <div class="frame"><img class="ph" src="img/pane.jpg" alt="Pane di Altamura DOP tagliato, con il bollino" loading="lazy"></div>
       <div class="stack">
         <span class="spaced">La scuola del pane</span>
         <h2>Perché il nostro pane dura giorni senza conservanti?</h2>
-        <p class="muted" style="font-size:1.08rem">La risposta è nella crosta, negli alveoli e in due acidi prodotti dal lievito madre. Trascina la lente sulla mollica e scegli l’ingrandimento per vederli.</p>
+        <p class="muted" style="font-size:1.08rem">La risposta è nella crosta, negli alveoli e in due acidi prodotti dal lievito madre. Te la mostriamo in un viaggio di un minuto, dalla crosta alle molecole.</p>
         <div class="btns"><a class="btn primary" href="#viaggio">Guarda il viaggio nel pane</a><a class="btn" href="#scuola">Vai alla scuola del pane</a></div>
       </div>
     </div>
@@ -992,7 +911,7 @@ sub,sup{font-size:.7em;line-height:0}
         </div>
       </div>
       <div class="lidx">
-        <button data-scroll="lez1"><span>Lezione 1</span><b>Dentro la pagnotta</b><small>Il film e sei ingrandimenti da esplorare</small></button>
+        <button data-scroll="lez1"><span>Lezione 1</span><b>Dentro la pagnotta</b><small>Un viaggio di un minuto, fino alle molecole</small></button>
         <button data-scroll="lez2"><span>Lezione 2</span><b>I segreti del lievito madre</b><small>Due acidi, tanti piccoli gesti</small></button>
         <button data-scroll="lez3"><span>Lezione 3</span><b>Un minuto con Giuseppe</b><small>Le domande che gli faremo</small></button>
         <button data-scroll="lez4"><span>Lezione 4</span><b>Riconoscere un buon pane</b><small>Sette controlli da fare a casa</small></button>
@@ -1004,22 +923,11 @@ sub,sup{font-size:.7em;line-height:0}
       <div class="zhead">
         <div class="stack" style="gap:14px">
           <span class="spaced" data-i="h_eyebrow">Lezione 1 · Dentro la pagnotta</span>
-          <h2 style="font-size:clamp(2rem,5vw,3.4rem)"><span data-i="h_t1">Tocca la pagnotta.</span> <em data-i="h_t2" style="font-family:var(--serif);font-weight:400;color:#e39a3b">Scendi fino alle molecole.</em></h2>
+          <h2 style="font-size:clamp(2rem,5vw,3.4rem)"><span data-i="h_t1">Un minuto dentro il pane.</span> <em data-i="h_t2" style="font-family:var(--serif);font-weight:400;color:#e39a3b">Dalla crosta alle molecole.</em></h2>
         </div>
-        <p class="lead" data-i="h_lead">Guarda il film, poi esplora al tuo ritmo: sei ingrandimenti, dalla pagnotta intera a meno di un milionesimo di millimetro.</p>
+        <p class="lead" data-i="h_lead">Entriamo in una nostra pagnotta e scendiamo sempre più vicino: gli alveoli, il glutine, i lieviti e i batteri, fino agli acidi che la conservano.</p>
       </div>
-      <div class="film"><div class="ftxt"><h3>Viaggio al centro del Pane La Maggiore</h3><p>Un minuto dalla crosta alle molecole, dentro una nostra pagnotta fotografata da vicino.</p><a class="btn primary" href="#viaggio">Guarda il viaggio</a></div><img src="img/fetta-calda-v2.jpg" alt="La mollica del nostro pane, da vicino" loading="lazy"></div>
-      <nav class="zcrumbs" id="zcrumbs" aria-label="Livelli di zoom"></nav>
-      <div class="zgrid">
-        <div class="zstage">
-          <canvas id="zcan" width="800" height="600" aria-describedby="zpanel"></canvas>
-          <div class="zscale" id="zscale"><i></i><span></span></div>
-          <div class="zlevel" id="zlevel"></div>
-          <button class="zback" id="zback" hidden>← Torna su</button>
-        </div>
-        <div class="zpanel" id="zpanel" aria-live="polite"></div>
-      </div>
-      <p class="note" style="color:rgba(247,242,232,.6)">Tocca i cerchi arancioni per avvicinarti. Il disegno è semplificato: colori e numero di cellule sono scelti perché si vedano bene.</p>
+      <div class="film"><div class="ftxt"><h3>Viaggio al centro del Pane La Maggiore</h3><p>Un minuto dalla crosta alle molecole, dentro una nostra pagnotta fotografata da vicino.</p><a class="btn primary" href="#viaggio">Guarda il viaggio</a></div><img src="img/viaggio-copertina.jpg" alt="La nostra pagnotta tagliata, in controluce tra la farina sospesa: l’inizio del viaggio" loading="lazy"></div>
     </div>
   </section>
   <section class="band lesson-sec" id="lez2">
@@ -1097,7 +1005,7 @@ sub,sup{font-size:.7em;line-height:0}
     <div class="wrap stack" style="gap:26px">
       <div class="two" style="align-items:end">
         <div class="stack" style="gap:10px"><span class="spaced">Lezione 4 · Riconoscere un buon pane</span><h2>Sette controlli da fare a casa</h2></div>
-        <p class="muted">Quello che hai visto al microscopio si riconosce anche con occhi, naso e mani.</p>
+        <p class="muted">Quello che hai visto nel viaggio si riconosce anche con occhi, naso e mani.</p>
       </div>
       <ol class="checks">
         <li><b>L’etichetta</b><span>Solo semola rimacinata di grano duro, acqua, sale e lievito madre. Nessun conservante.</span></li>
@@ -1491,378 +1399,8 @@ sub,sup{font-size:.7em;line-height:0}
   v.addEventListener("error",()=>{v.remove()},{once:true});
 })();
 
-/* ---------- pagnotta didattica: esploratore a zoom ---------- */
-(function(){
-const cv=document.getElementById("zcan");let ctx=cv.getContext("2d");
-const W=800,H=600;
-/* scala delle scritte: il disegno è largo 800, su telefono si riduce a meno della metà */
-let LF=1;const px=n=>(n*LF).toFixed(1)+"px";
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function mix(c1,c2,t){const a=c1.match(/\w\w/g).map(h=>parseInt(h,16)),b=c2.match(/\w\w/g).map(h=>parseInt(h,16));return"rgb("+a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(",")+")"}
-
-/* ---------- stato condiviso ---------- */
-const S={T:28,hyd:60,h:0,running:true,pH:6.1,mpH:4.0,ovenT:190};
-function qf(){return clamp(2+0.3*(S.T-20)+3*(S.hyd-50)/50,1.5,9)}
-function phAt(h){const tau=5*(28/S.T);return 3.85+(6.1-3.85)*Math.exp(-h/tau)}
-const undiss=(pH,pKa)=>1/(1+Math.pow(10,pH-pKa));
-
-/* ---------- texture realistiche di mollica e crosta (generate una volta, poi riusate) ---------- */
-function mkC(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
-function gauss(R){let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
-function blob(g,x,y,r,e,a,R,irr,nb){const ph=[R()*6.3,R()*6.3,R()*6.3,R()*6.3],am=[.16,.1,.06,.035].map(v=>v*irr*(.6+R()*.8));
-  if(!nb)g.beginPath();for(let i=0;i<=56;i++){const t=i/56*Math.PI*2;let k=1;for(let j=0;j<4;j++)k+=am[j]*Math.sin(t*(j+2)+ph[j]);
-    const px=Math.cos(t)*r*k,py=Math.sin(t)*r*k*e;const X=x+px*Math.cos(a)-py*Math.sin(a),Y=y+px*Math.sin(a)+py*Math.cos(a);i?g.lineTo(X,Y):g.moveTo(X,Y)}g.closePath()}
-function grain(g,w,h,amt,R){const d=g.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const n=(R()-.5)*amt;p[i]+=n;p[i+1]+=n;p[i+2]+=n*.8}g.putImageData(d,0,0)}
-/* mollica: alveoli irregolari a distribuzione log-normale, pareti lucide, ombre interne, membrane */
-function makeCrumb(w,h,seed,o){
-  o=Object.assign({scale:1,mu:2.6,pack:.6,count:260,crust:false,blur:true,base:["#f4e2b4","#ead09a"]},o);
-  const c=mkC(w,h),g=c.getContext("2d"),R=rng(seed),s=w/800*o.scale;
-  const bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,o.base[0]);bg.addColorStop(1,o.base[1]);g.fillStyle=bg;g.fillRect(0,0,w,h);
-  for(let i=0;i<26;i++){const x=R()*w,y=R()*h,r=(60+R()*220)*s,m=g.createRadialGradient(x,y,0,x,y,r);const d=R()<.5;m.addColorStop(0,d?"rgba(196,150,80,.10)":"rgba(255,248,225,.16)");m.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=m;g.fillRect(0,0,w,h)}
-  // micro-pori nelle pareti
-  for(let i=0;i<w*h/260;i++){const x=R()*w,y=R()*h,r=(.6+R()*R()*2.6)*s;g.fillStyle=`rgba(150,105,50,${.10+R()*.22})`;g.beginPath();g.ellipse(x,y,r,r*(.6+R()*.4),R()*3,0,7);g.fill();g.fillStyle="rgba(255,250,232,.35)";g.beginPath();g.arc(x+r*.5,y+r*.6,r*.5,0,7);g.fill()}
-  const dir=-.5+gauss(R)*.15,holes=[];
-  for(let n=0;n<o.count*30&&holes.length<o.count;n++){
-    const r=Math.min(95,Math.max(2.5,Math.exp(o.mu+.78*gauss(R))))*s,x=R()*w,y=R()*h;
-    if(o.crust&&o.crust.inside(x,y,r))continue;
-    if(holes.every(q=>Math.hypot(q.x-x,q.y-y)>(q.r+r)*o.pack+2*s))holes.push({x,y,r,e:.55+R()*.4,a:dir+gauss(R)*.35});
-  }
-  holes.sort((a,b)=>b.r-a.r);
-  holes.forEach(q=>{
-    const {x,y,r,e,a}=q,irr=r>20*s?1.25:.8;
-    const rs=rng(Math.floor(x*13+y*7));
-    // bordo lucido della parete
-    g.save();g.shadowColor="rgba(255,250,235,.8)";g.shadowBlur=Math.max(2,r*.12);blob(g,x,y,r*1.06,e,a,rng(Math.floor(x+y*3)),irr);g.fillStyle="rgba(255,246,222,.55)";g.fill();g.restore();
-    // cavità: fondo più chiaro, ombra sotto il bordo superiore
-    blob(g,x,y,r,e,a,rng(Math.floor(x+y*3)),irr);
-    const ig=g.createRadialGradient(x+r*.25,y+r*.3,r*.05,x,y,r*1.05);ig.addColorStop(0,"#f1dfb2");ig.addColorStop(.55,"#e0c18a");ig.addColorStop(1,"#bf9256");
-    g.fillStyle=ig;g.fill();
-    g.save();g.clip();
-    const FAR=20000;g.shadowColor="rgba(105,62,20,.62)";g.shadowBlur=r*.5;g.shadowOffsetX=FAR+r*.16;g.shadowOffsetY=r*.24;
-    g.beginPath();g.rect(x-FAR-r*3,y-r*3,r*6,r*6);blob(g,x-FAR,y,r,e,a,rng(Math.floor(x+y*3)),irr,1);g.fillStyle="#000";g.fill("evenodd");g.shadowColor="transparent";
-    // alveoli più profondi visti attraverso
-    if(r>14*s){for(let k=0;k<Math.min(9,r/(5*s));k++){const rr=r*(.12+rs()*.28),xx=x+(rs()-.5)*r*1.1,yy=y+(rs()-.3)*r*e*1.1;
-      blob(g,xx,yy,rr,.6+rs()*.3,a,rs,1);const dg=g.createRadialGradient(xx+rr*.2,yy+rr*.3,0,xx,yy,rr);dg.addColorStop(0,"rgba(226,196,140,.6)");dg.addColorStop(1,"rgba(170,125,70,.5)");g.fillStyle=dg;g.fill();
-      g.strokeStyle="rgba(255,245,220,.45)";g.lineWidth=Math.max(.6,rr*.08);g.stroke()}}
-    // membrane di glutine tese attraverso i buchi grandi
-    if(r>26*s&&r<70*s){const m=1+Math.floor(rs()*2);for(let k=0;k<m;k++){const t0=rs()*6.3,t1=t0+2+rs()*1.6;
-      g.beginPath();g.moveTo(x+Math.cos(t0)*r,y+Math.sin(t0)*r*e);g.quadraticCurveTo(x+(rs()-.5)*r*.6,y+(rs()-.5)*r*.6,x+Math.cos(t1)*r,y+Math.sin(t1)*r*e);
-      g.strokeStyle=`rgba(255,246,224,${.1+rs()*.18})`;g.lineWidth=(.6+rs()*1.6)*s;g.stroke()}
-      for(let k=0;k<6;k++){const t0=rs()*6.3;g.beginPath();g.moveTo(x+Math.cos(t0)*r*.98,y+Math.sin(t0)*r*e*.98);g.lineTo(x+Math.cos(t0)*r*(.75+rs()*.2)+(rs()-.5)*6*s,y+Math.sin(t0)*r*e*(.75+rs()*.2));g.strokeStyle="rgba(255,240,210,.4)";g.lineWidth=.6*s;g.stroke()}}
-    g.restore();
-    // riflesso lucido sul labbro inferiore
-    g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(0,0,r*.98,r*e*.98,0,.35,1.9);g.strokeStyle="rgba(255,250,236,.55)";g.lineWidth=Math.max(.8,r*.05);g.stroke();g.restore();
-  });
-  if(o.crust)o.crust.draw(g,w,h,R,s);
-  grain(g,w,h,14,R);
-  if(o.blur&&"filter" in g){const b=mkC(w,h),bg2=b.getContext("2d");bg2.filter=`blur(${3*s}px)`;bg2.drawImage(c,0,0);
-    const m=mkC(w,h),mg=m.getContext("2d");const lg=mg.createLinearGradient(0,h,w*.55,h*.2);lg.addColorStop(0,"rgba(0,0,0,1)");lg.addColorStop(.45,"rgba(0,0,0,0)");mg.fillStyle=lg;mg.fillRect(0,0,w,h);
-    mg.globalCompositeOperation="source-in";mg.drawImage(b,0,0);g.drawImage(m,0,0)}
-  return c;
-}
-/* crosta porosa lungo una diagonale, come nella foto */
-function diagCrust(x0,y0,x1,y1,th){
-  const L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,nx=-uy,ny=ux;
-  const side=(x,y)=>(x-x0)*nx+(y-y0)*ny;
-  return{inside:(x,y,r)=>side(x,y)<th+r*.6,
-  draw(g,w,h,R,s){const ph=[R()*6,R()*6,R()*6];const off=t=>th*(1+.22*Math.sin(t*.011+ph[0])+.12*Math.sin(t*.037+ph[1])+.07*Math.sin(t*.093+ph[2])+.04*Math.sin(t*.27+ph[0]*2));const jit=t=>th*(.08*Math.sin(t*.023+ph[1])+.05*Math.sin(t*.061+ph[0])+.03*Math.sin(t*.19+ph[2]));
-    const P=[];for(let t=-200;t<=L+200;t+=6)P.push([x0+ux*t+nx*off(t),y0+uy*t+ny*off(t)]);
-    const far=[[x0-ux*200-nx*2000,y0-uy*200-ny*2000],[x1+ux*200-nx*2000,y1+uy*200-ny*2000]];
-    const bk=g.createLinearGradient(x0-nx*600,y0-ny*600,x1,y1);bk.addColorStop(0,"#b98f7c");bk.addColorStop(.45,"#dcc3ae");bk.addColorStop(.7,"#c98a4a");bk.addColorStop(1,"#e9d8c8");
-    g.save();g.beginPath();g.moveTo(far[0][0],far[0][1]);for(let t=-200;t<=L+200;t+=8){const j=jit(t);g.lineTo(x0+ux*t+nx*j,y0+uy*t+ny*j)}g.lineTo(far[1][0],far[1][1]);g.closePath();g.fillStyle=bk;g.fill();
-    for(let i=0;i<7;i++){const t=R()*L,d=-(80+R()*400),x=x0+ux*t+nx*d,y=y0+uy*t+ny*d,r=(60+R()*140)*s,m=g.createRadialGradient(x,y,0,x,y,r);m.addColorStop(0,R()<.5?"rgba(230,140,50,.35)":"rgba(250,240,230,.35)");m.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=m;g.fill()}
-    g.restore();
-    g.save();g.beginPath();for(let t=-200;t<=L+200;t+=8){const j=jit(t);t===-200?g.moveTo(x0+ux*t+nx*j,y0+uy*t+ny*j):g.lineTo(x0+ux*t+nx*j,y0+uy*t+ny*j)}for(let i=P.length-1;i>=0;i--)g.lineTo(P[i][0],P[i][1]);g.closePath();
-    g.save();g.shadowColor="rgba(150,80,20,.45)";g.shadowBlur=10*s;const cg=g.createLinearGradient(x0+nx*th,y0+ny*th,x0,y0);cg.addColorStop(0,"#d39a55");cg.addColorStop(.3,"#b06a2c");cg.addColorStop(.75,"#7c3c15");cg.addColorStop(1,"#4a200a");g.fillStyle=cg;g.fill();g.restore();
-    g.clip();
-    for(let i=0;i<L*th/22;i++){const t=R()*L,d=R()*th*1.1,x=x0+ux*t+nx*d,y=y0+uy*t+ny*d,r=(.6+R()*R()*5)*s;
-      g.fillStyle=R()<.55?`rgba(50,20,5,${.3+R()*.4})`:`rgba(240,180,110,${.15+R()*.3})`;g.beginPath();g.ellipse(x,y,r,r*.7,Math.atan2(uy,ux),0,7);g.fill()}
-    for(let i=0;i<L/30;i++){const t=R()*L,d=th*(.3+R()*.6),x=x0+ux*t+nx*d,y=y0+uy*t+ny*d,r=(3+R()*9)*s;blob(g,x,y,r,.55,Math.atan2(uy,ux),R,1.2);g.fillStyle="rgba(45,18,4,.55)";g.fill();g.strokeStyle="rgba(230,160,90,.35)";g.lineWidth=1;g.stroke()}
-    g.restore();
-    g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle="rgba(255,236,190,.35)";g.lineWidth=2*s;g.stroke();
-  }}
-}
-const TEX={};function tex(k,f){return TEX[k]||(TEX[k]=f())}
-const TS=Math.min(2,Math.max(1,window.devicePixelRatio||1));
-
-/* ---------- livello 1: pagnotta tagliata ---------- */
-const loafP=new Path2D("M60 360 C40 270 90 200 170 180 C175 120 230 70 305 70 C390 70 440 125 450 175 C540 185 600 250 585 345 C580 385 555 400 520 402 L110 402 C80 402 64 390 60 360 Z");
-function loafTex(){return tex("loaf",()=>{const w=Math.round(640*TS),h=Math.round(440*TS);
-  const crumb=makeCrumb(w,h,11,{scale:.4,mu:2.5,pack:.62,count:900,blur:false,base:["#f6e4b0","#ecd092"]});
-  const c=mkC(w,h),g=c.getContext("2d");g.scale(TS,TS);
-  const cg=g.createLinearGradient(0,70,0,402);cg.addColorStop(0,"#5e2a0d");cg.addColorStop(.5,"#a85d24");cg.addColorStop(1,"#5a2a0c");g.fillStyle=cg;g.fill(loafP);
-  g.save();g.clip(loafP);const R=rng(5);
-  for(let i=0;i<2600;i++){const x=R()*640,y=R()*440,r=.5+R()*R()*3;g.fillStyle=R()<.5?`rgba(40,15,3,${.2+R()*.4})`:`rgba(235,170,95,${.15+R()*.3})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
-  for(let i=0;i<70;i++){const x=R()*640,y=60+R()*120,r=6+R()*20;g.fillStyle="rgba(250,240,220,.08)";g.beginPath();g.ellipse(x,y,r*2,r*.5,R()*.4,0,7);g.fill()}
-  g.restore();
-  const inner=new Path2D();inner.addPath(loafP,new DOMMatrix().translate(30,26).scale(.905));
-  g.save();g.shadowColor="rgba(60,25,5,.8)";g.shadowBlur=10;g.fillStyle="#efd394";g.fill(inner);g.restore();
-  g.save();g.clip(inner);g.setTransform(1,0,0,1,0,0);g.drawImage(crumb,0,0);g.setTransform(TS,0,0,TS,0,0);
-  const sh=g.createRadialGradient(320,260,60,320,250,330);sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(110,60,15,.32)");g.fillStyle=sh;g.fillRect(0,0,640,440);
-  g.restore();
-  g.lineWidth=2;g.strokeStyle="rgba(255,225,170,.35)";g.stroke(inner);
-  return c})}
-function drawLoaf(t){
-  const g=ctx.createRadialGradient(400,330,40,400,330,520);g.addColorStop(0,"#2a3a7a");g.addColorStop(1,"#121839");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.translate(80,72);
-  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(322,412,300,20,0,0,7);ctx.fill();
-  ctx.drawImage(loafTex(),0,0,640,440);
-  ctx.restore();
-}
-
-/* ---------- livello 2: alveoli (macro realistica) ---------- */
-function crumbTex(){return tex("crumb",()=>makeCrumb(Math.round(W*TS),Math.round(H*TS),21,{count:420,mu:2.75,pack:.58,crust:diagCrust(10*TS,H*TS+40,400*TS,-40,36*TS)}))}
-/* le texture pesanti si preparano solo quando si apre la scuola */
-{const prep=()=>{if(/^#(scuola|pillole)/.test(location.hash))(window.requestIdleCallback||setTimeout)(()=>{try{loafTex();crumbTex()}catch(e){}})};addEventListener("hashchange",prep);prep()}
-function drawCrumb(t){
-  const k=RM?1:1+.006*Math.sin(t*.5);
-  ctx.save();ctx.translate(W/2,H/2);ctx.scale(k,k);ctx.drawImage(crumbTex(),-W/2,-H/2,W,H);ctx.restore();
-  const v=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.85);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(60,30,8,.35)");ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
-}
-
-/* ---------- livello 3: parete (glutine + amido) ---------- */
-const R2=rng(33),strands=[],granA=[],granB=[];
-for(let i=0;i<30;i++)strands.push({y:lerp(-40,H+40,R2()),A:lerp(10,40,R2()),f:lerp(.006,.018,R2()),p:R2()*6,w:lerp(2,6,R2()),s:lerp(-.6,.6,R2())});
-for(let n=0;n<600&&granA.length<16;n++){const r=lerp(16,30,R2()),x=lerp(40,W-40,R2()),y=lerp(40,H-40,R2());if(Math.hypot(x-420,y-300)<70)continue;if(granA.every(g=>Math.hypot(g.x-x,g.y-y)>g.r+r+10))granA.push({x,y,r,a:R2()*Math.PI,sw:R2()<.6})}
-for(let i=0;i<55;i++)granB.push({x:R2()*W,y:R2()*H,r:lerp(2.5,7,R2())});
-function drawWall(t){
-  ctx.fillStyle="#f4e2b6";ctx.fillRect(0,0,W,H);
-  const ag=ctx.createRadialGradient(-40,-40,10,-40,-40,260);ag.addColorStop(0,"rgba(120,70,20,.55)");ag.addColorStop(.8,"rgba(160,100,40,.18)");ag.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=ag;ctx.fillRect(0,0,W,H);
-  const bg=ctx.createRadialGradient(W+60,H+40,10,W+60,H+40,240);bg.addColorStop(0,"rgba(120,70,20,.5)");bg.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-  const d=RM?0:t*.15;
-  strands.forEach(s=>{ctx.strokeStyle="rgba(190,140,70,.42)";ctx.lineWidth=s.w;ctx.beginPath();for(let x=-20;x<=W+20;x+=12){const y=s.y+s.s*x*.3+s.A*Math.sin(x*s.f+s.p+d)+s.A*.35*Math.sin(x*s.f*2.7+s.p*1.3-d*.7);x<0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()});
-  granB.forEach(g=>{ctx.fillStyle="rgba(255,252,240,.85)";ctx.strokeStyle="rgba(150,110,55,.5)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,7);ctx.fill();ctx.stroke()});
-  granA.forEach((g,i)=>{ctx.save();ctx.translate(g.x,g.y);ctx.rotate(g.a+(RM?0:.03*Math.sin(t*.5+i)));
-    if(g.sw){ctx.fillStyle="rgba(255,250,235,.35)";ctx.beginPath();ctx.ellipse(0,0,g.r*1.35,g.r*.95,0,0,7);ctx.fill()}
-    const gg=ctx.createRadialGradient(-g.r*.3,-g.r*.2,1,0,0,g.r);gg.addColorStop(0,"#fffdf6");gg.addColorStop(1,"#f0e1bd");
-    ctx.fillStyle=gg;ctx.strokeStyle="rgba(140,100,50,.6)";ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,g.r,g.r*.68,0,0,7);ctx.fill();ctx.stroke();
-    ctx.strokeStyle="rgba(140,100,50,.35)";ctx.beginPath();ctx.moveTo(-g.r*.85,0);ctx.lineTo(g.r*.85,0);ctx.stroke();ctx.restore()});
-  label(70,560,"rete di glutine","#7a4a14");label(560,80,"granuli di amido",'#7a4a14');label(30,140,"alveolo","#5a3008");
-}
-function label(x,y,txt,col){ctx.font="400 "+px(14.0)+" 'Averia Libre', serif";const w=ctx.measureText(txt).width+16;x=Math.max(10,Math.min(x,W-w));ctx.fillStyle="rgba(255,252,242,.88)";rr(x-8,y-9-6*LF,w,11+11*LF,11);ctx.fill();ctx.fillStyle=col;ctx.textAlign="left";ctx.fillText(txt,x,y)}
-function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-
-/* ---------- livello 4: microbi ---------- */
-const R3=rng(55),yeasts=[],bact=[];let parts=[],co2=[];
-[[180,170],[600,150],[640,430],[220,450],[470,300]].forEach(([x,y],i)=>yeasts.push({x,y,rx:lerp(24,30,R3()),ry:lerp(19,23,R3()),a:R3()*3,bud:i%2===0,ph:R3()*8}));
-for(let i=0;i<64;i++){let x,y;do{x=R3()*W;y=R3()*H}while(yeasts.some(q=>Math.hypot(q.x-x,q.y-y)<48));
-  bact.push({x,y,l:lerp(16,30,R3()),a:R3()*Math.PI,het:R3()<.45,pair:R3()<.35,vx:0,vy:0})}
-for(let i=0;i<6;i++){const a=i*1.05;bact.push({x:395+Math.cos(a)*28,y:300+Math.sin(a)*22,l:22,a:a+1.2,het:i%2===0,pair:false,vx:0,vy:0,fixed:true})}
-function cap(x,y,l,w,a,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=col;rr(-l/2,-w/2,l,w,w/2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.35)";rr(-l/2+3,-w/2+1,l-6,w*.35,w*.2);ctx.fill();ctx.restore()}
-let lastT=0;
-function stepMicro(t,dt){
-  if(S.running&&S.h<14){S.h=Math.min(14,S.h+dt*.9)}
-  S.pH=phAt(S.h);
-  const act=Math.exp((S.T-28)/9)*(S.h<14?1:.25);
-  if(!RM){
-    yeasts.forEach(q=>{if(Math.random()<dt*1.6*act)co2.push({x:q.x+lerp(-q.rx,q.rx,Math.random()),y:q.y-q.ry,r:2,vy:-lerp(12,26,Math.random()),life:0})});
-    const Q=qf(),pAc=1/(1+Q);
-    bact.forEach(b=>{if(Math.random()<dt*.9*act){const ac=b.het&&Math.random()<pAc*2.2;parts.push({x:b.x,y:b.y,vx:lerp(-14,14,Math.random()),vy:lerp(-14,14,Math.random()),c:ac?"#2f8f46":"#e04b3a",life:0})}
-      if(!b.fixed){b.vx+=lerp(-20,20,Math.random())*dt;b.vy+=lerp(-20,20,Math.random())*dt;b.vx*=.96;b.vy*=.96;b.x=(b.x+b.vx*dt+W)%W;b.y=(b.y+b.vy*dt+H)%H;b.a+=lerp(-.3,.3,Math.random())*dt}});
-    parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life+=dt});parts=parts.filter(p=>p.life<7).slice(-420);
-    co2.forEach(c=>{c.y+=c.vy*dt;c.r+=dt*2.2;c.life+=dt});co2=co2.filter(c=>c.life<5&&c.y>-20).slice(-90);
-  }
-  updateMicroReadout();
-}
-function drawMicro(t){
-  const g=ctx.createRadialGradient(400,300,60,400,300,480);g.addColorStop(0,"#fdf6e4");g.addColorStop(1,"#e9d6ab");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  parts.forEach(p=>{ctx.globalAlpha=clamp(1-p.life/7,0,1)*.85;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill()});ctx.globalAlpha=1;
-  bact.forEach(b=>{const col=b.het?"#3d8b55":"#c9564a";cap(b.x,b.y,b.l,7,b.a,col);if(b.pair)cap(b.x+Math.cos(b.a)*(b.l+2),b.y+Math.sin(b.a)*(b.l+2),b.l,7,b.a,col)});
-  yeasts.forEach((q,i)=>{ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.a);
-    const yg=ctx.createRadialGradient(-q.rx*.3,-q.ry*.3,2,0,0,q.rx);yg.addColorStop(0,"#fff1d2");yg.addColorStop(1,"#d9a35c");
-    ctx.fillStyle=yg;ctx.strokeStyle="#9b6a2e";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,q.rx,q.ry,0,0,7);ctx.fill();ctx.stroke();
-    ctx.fillStyle="rgba(155,106,46,.25)";ctx.beginPath();ctx.ellipse(q.rx*.15,-q.ry*.1,q.rx*.38,q.ry*.38,0,0,7);ctx.fill();
-    if(q.bud){const b=RM?.6:(((t+q.ph)%8)/8);const br=lerp(4,q.ry*.75,b);ctx.fillStyle=yg;ctx.beginPath();ctx.ellipse(q.rx+br*.7,0,br,br*.85,0,0,7);ctx.fill();ctx.stroke()}
-    ctx.restore()});
-  co2.forEach(c=>{ctx.globalAlpha=clamp(1-c.life/5,0,1);ctx.strokeStyle="rgba(80,110,170,.8)";ctx.fillStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fill();ctx.stroke()});ctx.globalAlpha=1;
-  const vg=ctx.createRadialGradient(400,300,250,400,300,520);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(20,27,61,.55)");ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
-  legend([["#d9a35c","lievito"],["#c9564a","batterio omofermentante"],["#3d8b55","batterio eterofermentante"],["#e04b3a","acido lattico"],["#2f8f46","acido acetico"],["#ffffff","bolla di CO₂"]]);
-}
-function legend(items){if(LF>1)return;ctx.font="400 "+px(13.0)+" 'Averia Libre', serif";let x=W-12;const y=H-16;ctx.textAlign="left";
-  const ws=items.map(i=>ctx.measureText(i[1]).width+26);const tot=ws.reduce((a,b)=>a+b,0);x=W-14-Math.min(tot,W-200);
-  let cx=x,cy=y;ctx.fillStyle="rgba(20,27,61,.7)";const rows=tot>W-200?2:1;rr(x-10,y-14-(rows-1)*20,Math.min(tot,W-200)+16,22+(rows-1)*20,11);ctx.fill();
-  cy=y-(rows-1)*20;items.forEach((it,i)=>{if(cx+ws[i]>W-8){cx=x;cy+=20}ctx.fillStyle=it[0];ctx.beginPath();ctx.arc(cx+5,cy-4,5,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.fillText(it[1],cx+14,cy);cx+=ws[i]})}
-
-/* ---------- livello 5: molecole ---------- */
-const AT={C:["#3a3f4b",17],O:["#e0483c",16],H:["#f4f4f4",10]};
-const acetic={atoms:[["C",-60,15],["C",0,-15],["O",0,-78],["O",60,15],["H",100,-6],["H",-100,-2],["H",-74,58],["H",-62,-28]],bonds:[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[0,5,1],[0,6,1],[0,7,1]]};
-const lactic={atoms:[["C",-120,15],["C",-60,-15],["O",-60,-78],["H",-24,-98],["H",-44,32],["C",0,15],["O",0,78],["O",60,-15],["H",100,4],["H",-160,0],["H",-134,58],["H",-140,-24]],bonds:[[0,1,1],[1,2,1],[2,3,1],[1,4,1],[1,5,1],[5,6,2],[5,7,1],[7,8,1],[0,9,1],[0,10,1],[0,11,1]]};
-function mol(m,cx,cy,a){ctx.save();ctx.translate(cx,cy);ctx.rotate(a);
-  m.bonds.forEach(([i,j,o])=>{const A=m.atoms[i],B=m.atoms[j];const dx=B[1]-A[1],dy=B[2]-A[2],L=Math.hypot(dx,dy),nx=-dy/L*5,ny=dx/L*5;ctx.strokeStyle="#c9cfe6";ctx.lineWidth=5;ctx.lineCap="round";
-    if(o===2){[1,-1].forEach(s=>{ctx.beginPath();ctx.moveTo(A[1]+nx*s,A[2]+ny*s);ctx.lineTo(B[1]+nx*s,B[2]+ny*s);ctx.stroke()})}else{ctx.beginPath();ctx.moveTo(A[1],A[2]);ctx.lineTo(B[1],B[2]);ctx.stroke()}});
-  m.atoms.forEach(([e,x,y])=>{const [c,r]=AT[e];const g=ctx.createRadialGradient(x-r*.35,y-r*.35,1,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.35,c);g.addColorStop(1,c);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
-    if(e!=="H"){ctx.fillStyle="#fff";ctx.font="700 "+px(14.0)+" 'Averia Libre', serif";ctx.textAlign="center";ctx.fillText(e,x,y+4.5)}});
-  ctx.restore()}
-let mparts=[];const hypha={grow:0};
-function stepMol(dt){
-  const fa=undiss(S.mpH,4.76);
-  if(!RM){if(Math.random()<dt*14)mparts.push({x:lerp(330,560,Math.random()),y:lerp(60,560,Math.random()),vx:lerp(10,30,Math.random()),vy:lerp(-12,12,Math.random()),ha:Math.random()<fa,life:0});
-    mparts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life+=dt});mparts=mparts.filter(p=>p.life<6&&p.x<W).slice(-160)}
-  const target=1-fa*.85;hypha.grow+= (target-hypha.grow)*Math.min(1,dt*1.5);
-}
-function drawMol(t){
-  const g=ctx.createRadialGradient(300,300,30,300,300,560);g.addColorStop(0,"#243575");g.addColorStop(1,"#0e1430");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const w=RM?0:Math.sin(t*.6)*.06;
-  mol(lactic,210,175,w);mol(acetic,200,440,-w);
-  ctx.textAlign="left";ctx.fillStyle="#f7f2e8";ctx.font="700 "+px(18.0)+" 'Averia Libre', serif";ctx.fillText("Acido lattico · C₃H₆O₃",36,302);ctx.fillText("Acido acetico · C₂H₄O₂",36,560);
-  ctx.font="400 "+px(13.5)+" 'Averia Libre', serif";ctx.fillStyle="#e39a3b";ctx.fillText(`pKa 3,86 · non dissociato ${Math.round(undiss(S.mpH,3.86)*100)}%`,36,322);ctx.fillText(`pKa 4,76 · non dissociato ${Math.round(undiss(S.mpH,4.76)*100)}%`,36,580);
-  // muffa
-  const sx=650,sy=520;ctx.strokeStyle="#9fb0d9";ctx.lineWidth=5;ctx.lineCap="round";
-  const L=lerp(60,330,hypha.grow);
-  ctx.beginPath();ctx.moveTo(sx,sy);ctx.bezierCurveTo(sx-10,sy-L*.35,sx+18,sy-L*.7,sx+4,sy-L);ctx.stroke();
-  if(L>140){ctx.beginPath();ctx.moveTo(sx+2,sy-L*.45);ctx.quadraticCurveTo(sx+50,sy-L*.55,sx+70,sy-L*.75);ctx.stroke()}
-  if(L>220){ctx.beginPath();ctx.moveTo(sx+8,sy-L*.75);ctx.quadraticCurveTo(sx-40,sy-L*.85,sx-60,sy-L*.98);ctx.stroke()}
-  ctx.fillStyle="#9fb0d9";ctx.beginPath();ctx.arc(sx,sy,14,0,7);ctx.fill();
-  ctx.fillStyle="#f7f2e8";ctx.font="400 "+px(13.5)+" 'Averia Libre', serif";ctx.textAlign="center";ctx.fillText("ifa di muffa",sx,sy+34);
-  mparts.forEach(p=>{ctx.globalAlpha=clamp(1-p.life/6,0,1);ctx.fillStyle=p.ha?"#58c26c":"rgba(88,194,108,.35)";ctx.beginPath();ctx.arc(p.x,p.y,p.ha?4:2.5,0,7);ctx.fill()});ctx.globalAlpha=1;
-  ctx.textAlign="left";ctx.font="400 "+px(13.0)+" 'Averia Libre', serif";ctx.fillStyle="#58c26c";ctx.fillText("● acetico intero: entra nella muffa",330,84);ctx.fillStyle="rgba(88,194,108,.7)";ctx.fillText("• acetico dissociato: resta fuori",330,102);
-}
-
-/* ---------- livello crosta ---------- */
-const R5=rng(91);let cparts=[],aroma=[];
-for(let i=0;i<70;i++)cparts.push({x:lerp(130,780,R5()),y:lerp(140,320,R5()),k:R5()<.5?"s":"a",m:false});
-function crustColor(T){if(T<110)return"#f1d9a0";if(T<150)return mix("f1d9a0","e0a453",(T-110)/40);if(T<190)return mix("e0a453","a8571f",(T-150)/40);if(T<215)return mix("a8571f","5e2b0c",(T-190)/25);return mix("5e2b0c","2a160a",Math.min(1,(T-215)/15))}
-function stepCrust(dt){const T=S.ovenT;const rate=T<120?0:Math.pow((T-120)/100,2)*3;
-  if(!RM){if(Math.random()<dt*rate){const s=cparts.find(p=>!p.m&&p.k==="s"&&p.y<230+Math.random()*60);if(s){s.m=true;aroma.push({x:s.x,y:130,life:0})}}
-    if(Math.random()<dt*.6){const m=cparts.find(p=>p.m);if(m&&rate<.05)m.m=false}
-    aroma.forEach(a=>{a.y-=dt*30;a.life+=dt});aroma=aroma.filter(a=>a.life<3.5)}
-}
-function drawCrust(t){
-  const T=S.ovenT;
-  const ag=ctx.createLinearGradient(0,0,0,130);ag.addColorStop(0,"#3a1f12");ag.addColorStop(1,mix("6a3a1a","c46a2a",clamp((T-100)/130,0,1)));ctx.fillStyle=ag;ctx.fillRect(0,0,W,130);
-  const surf=crustColor(T),inner=crustColor(lerp(100,T,.55));
-  const cg=ctx.createLinearGradient(0,130,0,330);cg.addColorStop(0,surf);cg.addColorStop(.55,inner);cg.addColorStop(1,"#f3d99c");ctx.fillStyle=cg;ctx.fillRect(0,130,W,200);
-  ctx.fillStyle="#f6e0a8";ctx.fillRect(0,330,W,H-330);
-  const R=rng(5);for(let i=0;i<26;i++){const x=R()*W,y=lerp(350,580,R()),r=lerp(6,28,R());ctx.fillStyle="#e2b86a";ctx.beginPath();ctx.ellipse(x,y,r,r*.6,0,0,7);ctx.fill()}
-  for(let i=0;i<12;i++){const x=R()*W,y=lerp(160,320,R()),r=lerp(3,9,R());ctx.fillStyle="rgba(0,0,0,.18)";ctx.beginPath();ctx.ellipse(x,y,r,r*.5,0,0,7);ctx.fill()}
-  cparts.forEach(p=>{ctx.save();ctx.translate(p.x,p.y);if(p.m){ctx.fillStyle="#4a2208";ctx.beginPath();ctx.arc(0,0,6,0,7);ctx.fill()}else if(p.k==="s"){ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1.6;ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx[k?"lineTo":"moveTo"](Math.cos(a)*6,Math.sin(a)*6)}ctx.closePath();ctx.stroke()}else{ctx.strokeStyle="rgba(170,230,255,.9)";ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(-7,3);ctx.lineTo(-2,-3);ctx.lineTo(2,3);ctx.lineTo(7,-3);ctx.stroke()}ctx.restore()});
-  aroma.forEach(a=>{ctx.globalAlpha=clamp(1-a.life/3.5,0,1);ctx.strokeStyle="#ffd9a0";ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<20;k++){const y=a.y-k*3;ctx[k?"lineTo":"moveTo"](a.x+Math.sin(y*.15+t*3)*5,y)}ctx.stroke()});ctx.globalAlpha=1;
-  // righello
-  ctx.fillStyle="rgba(20,27,61,.75)";ctx.fillRect(0,120,92,230);ctx.strokeStyle="#fff";ctx.fillStyle="#fff";ctx.lineWidth=1.5;ctx.font="400 "+px(13.0)+" 'Averia Libre', serif";ctx.textAlign="left";
-  for(let mm=0;mm<=3.5;mm+=.5){const y=130+mm*60;ctx.beginPath();ctx.moveTo(70,y);ctx.lineTo(mm%1?80:88,y);ctx.stroke();if(!(mm%1))ctx.fillText(mm+" mm",14,y+4)}
-  ctx.strokeStyle="#e39a3b";ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(92,310);ctx.lineTo(W,310);ctx.stroke();ctx.setLineDash([]);
-  label(560,302,"3 mm · minimo del disciplinare DOP","#9a5a12");
-  label(110,108,`superficie ${T} °C`,"#5a3008");label(110,372,"mollica: resta sotto i 100 °C","#5a3008");
-  legendAt([["#ffffff","zucchero"],["#aae6ff","aminoacido"],["#4a2208","melanoidina"],["#ffd9a0","aroma"]],W-14,H-16);
-}
-function legendAt(items,xr,y){if(LF>1)return;ctx.font="400 "+px(13.0)+" 'Averia Libre', serif";const ws=items.map(i=>ctx.measureText(i[1]).width+26);const tot=ws.reduce((a,b)=>a+b,0);let x=xr-tot;ctx.fillStyle="rgba(20,27,61,.7)";rr(x-10,y-14,tot+16,22,11);ctx.fill();items.forEach((it,i)=>{ctx.fillStyle=it[0];ctx.beginPath();ctx.arc(x+5,y-4,5,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="left";ctx.fillText(it[1],x+14,y);x+=ws[i]})}
-
-/* ---------- definizione livelli ---------- */
-const LV={
- loaf:{n:1,name:"Pagnotta",sc:[100,"5 cm"],draw:drawLoaf,parent:null,
-  hs:[{x:530,y:330,to:"crumb",l:"Alveoli"},{x:385,y:150,to:"crust",l:"Crosta"}],
-  k:"Livello 1 di 6 · a occhio nudo",t:"La pagnotta",
-  p:["Un Pane di Altamura DOP: semola rimacinata di grano duro, acqua, sale e lievito madre. La forma accavallata, detta “a cappello di prete”, nasce dalla piega fatta a mano.","Già a occhio nudo si leggono due cose: una crosta spessa e scura, e una mollica gialla piena di alveoli irregolari."],
-  s:"Il giallo della mollica non viene da additivi: sono i carotenoidi naturali del grano duro."},
- crumb:{n:2,name:"Alveoli",sc:[160,"5 mm"],draw:drawCrumb,parent:"loaf",
-  hs:[{x:400,y:300,to:"wall",l:"Parete"}],
-  k:"Livello 2 di 6 · 1 centimetro",t:"Gli alveoli",
-  p:["Ogni buco è una bolla di anidride carbonica prodotta dai lieviti e trattenuta dalla rete di glutine durante la lievitazione. In forno il gas si espande, poi la struttura si fissa.","Alveoli irregolari, di tante misure diverse, sono il segno di una lievitazione lunga con lievito madre. Una mollica a buchi piccoli e tutti uguali di solito indica tempi brevi."],
-  s:"Premi la mollica con un dito: se torna su lentamente, l’impasto ha lievitato bene."},
- wall:{n:3,name:"Parete",sc:[160,"100 µm"],draw:drawWall,parent:"crumb",
-  hs:[{x:420,y:300,to:"microbes",l:"Prima del forno"}],
-  k:"Livello 3 di 6 · un decimo di millimetro",t:"La parete dell’alveolo",
-  p:["Al microscopio la parete è una rete di glutine, le proteine della semola, in cui sono immersi i granuli di amido. I più grandi hanno la forma di una lente, i più piccoli sono quasi sferici.","In forno l’amido assorbe acqua e si gonfia (gelatinizzazione): è questo che rende la mollica morbida. Nei giorni seguenti l’amido si riorganizza e il pane diventa raffermo. Il lievito madre rallenta questo processo."],
-  s:"Il frigorifero accelera il raffermamento: vicino ai 4 °C l’amido si riorganizza più in fretta che a temperatura ambiente."},
- microbes:{n:4,name:"Microbi",sc:[80,"10 µm"],draw:drawMicro,parent:"wall",
-  hs:[{x:395,y:300,to:"molecules",l:"Molecole"}],
-  k:"Livello 4 di 6 · 10 micron · prima della cottura",t:"Il lievito madre vivo",
-  p:["Lieviti (le cellule ovali di 5–8 µm, che si riproducono per gemmazione) e batteri lattici (i bastoncini di pochi micron). Nel lievito madre i batteri sono di solito circa 100 volte più numerosi dei lieviti: qui ne disegniamo meno, per leggibilità.","I lieviti producono anidride carbonica e fanno crescere l’impasto. I batteri lattici producono acido lattico; quelli eterofermentanti anche acido acetico. In cottura lieviti e batteri muoiono: nel pane restano alveoli, aromi e acidi."],
-  s:"Prova i comandi: un lievito più caldo e morbido spinge verso l’acido lattico (gusto rotondo), uno più fresco e sodo verso l’acetico (gusto deciso, più protezione dalle muffe).",ctl:"micro"},
- molecules:{n:5,name:"Molecole",sc:[120,"0,3 nm"],draw:drawMol,parent:"microbes",hs:[],
-  k:"Livello 5 di 6 · meno di un nanometro",t:"Acido lattico e acido acetico",
-  p:["Due piccole molecole con lo stesso gruppo acido (–COOH). L’acido lattico ha in più un gruppo –OH; l’acido acetico è quello dell’aceto.","Contro le muffe conta la parte di acido che resta intera, non dissociata: è quella che attraversa la membrana della muffa e ne acidifica l’interno. L’acido acetico (pKa 4,76) resta intero molto più del lattico (pKa 3,86): per questo, a parità di quantità, protegge di più."],
-  s:"A pH 4, tipico di un pane a lievito madre, circa l'85% dell’acido acetico è non dissociato, contro circa il 40% dell’acido lattico.",ctl:"mol"},
- crust:{n:6,name:"Crosta",sc:[120,"2 mm"],draw:drawCrust,parent:"loaf",hs:[],
-  k:"Livello 6 di 6 · 1 millimetro",t:"La crosta e la reazione di Maillard",
-  p:["In forno la superficie perde acqua e supera i 100 °C, mentre la mollica resta sotto i 100 °C. Sopra i 140 °C circa zuccheri e aminoacidi reagiscono in fretta (reazione di Maillard): si formano le melanoidine, che danno il colore, e centinaia di molecole aromatiche.","Il disciplinare del Pane di Altamura DOP chiede una crosta spessa almeno 3 mm. Fa da corazza: trattiene l’umidità della mollica e la protegge."],
-  s:"Il lievito madre lascia nell’impasto più zuccheri e aminoacidi liberi: per questo la crosta si colora e profuma di più.",ctl:"crust"}
-};
-const ORDER=["loaf","crumb","wall","microbes","molecules","crust"];
-
-/* ---------- pannello e comandi ---------- */
-const panel=document.getElementById("zpanel");
-const LEG={micro:[["#d9a35c","lievito"],["#c9564a","batterio omofermentante"],["#3d8b55","batterio eterofermentante"],["#e04b3a","acido lattico"],["#2f8f46","acido acetico"],["#ffffff","bolla di CO<sub>2</sub>"]],crust:[["#ffffff","zucchero"],["#aae6ff","aminoacido"],["#4a2208","melanoidina"],["#ffd9a0","aroma"]]};
-function ctlHTML(c){
-  if(c==="micro")return `<div class="zctl"><label for="zT">Temperatura del lievito <output id="zTo">${S.T} °C</output><input type="range" id="zT" min="20" max="34" step="1" value="${S.T}"></label><label for="zH">Consistenza <output id="zHo"></output><input type="range" id="zH" min="50" max="100" step="5" value="${S.hyd}"></label>
-   <div class="zread"><div><b id="zRh">0</b><span>ore di fermentazione</span></div><div><b id="zRp">6,1</b><span>pH dell'impasto</span></div><div><b id="zRq">3:1</b><span>lattico : acetico</span></div></div>
-   <button class="zrun" id="zRun">Ricomincia la fermentazione</button></div>`;
-  if(c==="mol")return `<div class="zctl"><label for="zP">pH del pane <output id="zPo"></output><input type="range" id="zP" min="3.5" max="6.5" step="0.1" value="${S.mpH.toFixed(1)}"></label>
-   <div class="zread"><div><b id="zFa"></b><span>acetico intero</span></div><div><b id="zFl"></b><span>lattico intero</span></div><div><b id="zFm"></b><span>freno alle muffe</span></div></div><div class="zmeter"><i id="zFmB" style="background:#4d8a4a"></i></div></div>`;
-  if(c==="crust")return `<div class="zctl"><label for="zO">Temperatura della superficie <output id="zOo">${S.ovenT} °C</output><input type="range" id="zO" min="100" max="230" step="5" value="${S.ovenT}"></label><p id="zOs" style="font-size:.9rem"></p></div>`;
-  return "";
-}
-function hydLabel(v){return v<=60?"soda":v<=80?"media":"morbida, quasi liquida"}
-function updateMicroReadout(){const h=document.getElementById("zRh");if(!h)return;h.textContent=S.h.toFixed(1).replace(".",",");document.getElementById("zRp").textContent=S.pH.toFixed(1).replace(".",",");document.getElementById("zRq").textContent=qf().toFixed(1).replace(".",",")+" : 1"}
-function updateMol(){const o=document.getElementById("zPo");if(!o)return;const fa=undiss(S.mpH,4.76),fl=undiss(S.mpH,3.86);o.textContent=S.mpH.toFixed(1).replace(".",",");document.getElementById("zFa").textContent=Math.round(fa*100)+"%";document.getElementById("zFl").textContent=Math.round(fl*100)+"%";const m=Math.round(fa*100);document.getElementById("zFm").textContent=m>70?"forte":m>35?"medio":"debole";document.getElementById("zFmB").style.width=m+"%"}
-function crustPhase(T){if(T<=100)return"Sotto i 100 °C l'acqua evapora e la superficie resta chiara: niente colore, niente crosta.";if(T<140)return"Tra 100 e 140 °C la superficie si asciuga e si indurisce. La reazione di Maillard è ancora lenta.";if(T<165)return"Sopra i 140 °C circa parte la reazione di Maillard: la crosta diventa dorata e nascono gli aromi di pane tostato.";if(T<205)return"Maillard piena, e sopra i 160 °C anche la caramellizzazione degli zuccheri: crosta bruna, spessa, profumata. È la zona del Pane di Altamura.";return"Oltre i 200 °C di superficie a lungo si va verso il bruciato: compaiono note amare."}
-const ZB={loaf:["altamura-dop","Crosta spessa e mollica gialla: assaggia l’originale."],crumb:["altamura-dop","Alveoli irregolari da lievitazione lunga."],wall:["cappelli","Una semola di grano duro antico, il Senatore Cappelli."],microbes:["ciambella","Il lievito sviluppato con l’Università di Bari."],molecules:["frise-gd","Lievito madre e doppia cottura: ecco le frise."],crust:["altamura-dop","Una crosta spessa e profumata, come vuole la DOP."]};
-window.__zRender=()=>renderPanel(cur);
-window.__zPaint=(id,c2,t,dt)=>{const o=ctx;ctx=c2;try{if(id==="microbes")stepMicro(t,dt);if(id==="molecules")stepMol(dt);LV[id].draw(t)}finally{ctx=o}};
-function renderPanel(id){const L=LV[id];
-  panel.innerHTML=`${LF>1&&LEG[L.ctl]?`<ul class="zleg">${LEG[L.ctl].map(([c,n])=>`<li><i style="background:${c}"></i><span>${n}</span></li>`).join("")}</ul>`:""}<span class="k">${L.k}</span><h3>${L.t}</h3>${L.p.map(x=>`<p>${x}</p>`).join("")}<div class="secret"><b>Il piccolo segreto.</b> ${L.s}</div>${ctlHTML(L.ctl)}
-  ${window.__bridge?window.__bridge(ZB[id][0],ZB[id][1]):""}<div class="go">${L.hs.map(h=>`<button data-zto="${h.to}">Zoom: ${LV[h.to].name.toLowerCase()} →</button>`).join("")}${L.parent?`<button data-zto="${L.parent}" style="background:transparent;color:#283c80;border:1.5px solid #283c80">← Torna a: ${LV[L.parent].name.toLowerCase()}</button>`:""}</div>`;
-  const zT=document.getElementById("zT");if(zT){const zH=document.getElementById("zH");const up=()=>{S.T=+zT.value;S.hyd=+zH.value;document.getElementById("zTo").textContent=S.T+" °C";document.getElementById("zHo").textContent=hydLabel(S.hyd);updateMicroReadout()};zT.oninput=up;zH.oninput=up;up();document.getElementById("zRun").onclick=()=>{S.h=0;S.running=true;parts=[];co2=[]}}
-  const zP=document.getElementById("zP");if(zP){zP.oninput=()=>{S.mpH=+zP.value;updateMol()};S.mpH=+zP.value;updateMol()}
-  const zO=document.getElementById("zO");if(zO){const up=()=>{S.ovenT=+zO.value;document.getElementById("zOo").textContent=S.ovenT+" °C";document.getElementById("zOs").textContent=crustPhase(S.ovenT)};zO.oninput=up;up()}
-}
-panel.addEventListener("click",e=>{const b=e.target.closest("[data-zto]");if(b)go(b.dataset.zto)});
-
-/* ---------- navigazione e transizioni ---------- */
-let cur="loaf",tr=null;
-const crumbs=document.getElementById("zcrumbs");
-function pathTo(id){const p=[];let x=id;while(x){p.unshift(x);x=LV[x].parent}return p}
-function renderCrumbs(){const p=pathTo(cur);crumbs.innerHTML=ORDER.map(id=>{const on=p.includes(id);return `<button data-zto="${id}" ${id===cur?'aria-current="step"':""}>${LV[id].n} · ${LV[id].name} <small>${LV[id].sc[1]}</small></button>`}).join("")}
-crumbs.addEventListener("click",e=>{const b=e.target.closest("[data-zto]");if(b)go(b.dataset.zto)});
-function setChrome(){const L=LV[cur];document.getElementById("zlevel").textContent=`${L.n} · ${L.name}`;const sc=document.getElementById("zscale");sc.querySelector("i").style.width=Math.round((cv.clientWidth||W)*L.sc[0]/W)+"px";sc.querySelector("span").textContent=L.sc[1];document.getElementById("zback").hidden=!L.parent;renderCrumbs();renderPanel(cur);const ca=crumbs.querySelector("[aria-current]");if(ca&&crumbs.scrollWidth>crumbs.clientWidth)crumbs.scrollTo({left:Math.max(0,ca.offsetLeft-crumbs.offsetLeft-16),behavior:"smooth"})}
-function go(to){if(to===cur||tr)return;
-  const isChild=LV[to].parent===cur, isParent=LV[cur].parent===to;
-  if(to==="microbes"){S.h=0;S.running=true;parts=[];co2=[]}
-  if(RM){cur=to;setChrome();return}
-  if(!isChild&&!isParent){tr={from:cur,to,dir:LV[to].n>LV[cur].n?1:-1,fx:W/2,fy:H/2,t0:performance.now()};cur=to;setChrome();return}
-  const hsrc=isChild?LV[cur].hs.find(h=>h.to===to):LV[to].hs.find(h=>h.to===cur);
-  tr={from:cur,to,dir:isChild?1:-1,fx:hsrc.x,fy:hsrc.y,t0:performance.now()};cur=to;setChrome();}
-document.getElementById("zback").onclick=()=>{const p=LV[cur].parent;if(p)go(p)};
-
-function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
-cv.addEventListener("click",e=>{const[x,y]=pt(e);const h=LV[cur].hs.find(h=>Math.hypot(h.x-x,h.y-y)<46);if(h)go(h.to)});
-cv.addEventListener("mousemove",e=>{const[x,y]=pt(e);cv.style.cursor=LV[cur].hs.some(h=>Math.hypot(h.x-x,h.y-y)<46)?"zoom-in":"default"});
-
-function drawHotspots(id,t){LV[id].hs.forEach((h,i)=>{const p=RM?0:((t*.6+i*.4)%1);
-  ctx.strokeStyle=`rgba(227,154,59,${1-p})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(h.x,h.y,22+p*26,0,7);ctx.stroke();
-  ctx.fillStyle="#e39a3b";ctx.strokeStyle="#1d2752";ctx.lineWidth=3;ctx.beginPath();ctx.arc(h.x,h.y,20,0,7);ctx.fill();ctx.stroke();
-  ctx.strokeStyle="#1d2752";ctx.lineWidth=3;ctx.beginPath();ctx.arc(h.x-2,h.y-2,7,0,7);ctx.moveTo(h.x+3,h.y+3);ctx.lineTo(h.x+9,h.y+9);ctx.stroke();
-  ctx.font="700 "+px(15)+" 'Averia Libre', serif";const w=ctx.measureText(h.l).width+20;const lx=clamp(h.x+28,8,W-w-8);ctx.fillStyle="rgba(29,39,82,.88)";rr(lx,h.y-6-7*LF,w,12+14*LF,13);ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="left";ctx.fillText(h.l,lx+10,h.y+5)})}
-function scene(id,t,hot){LV[id].draw(t);if(hot)drawHotspots(id,t)}
-
-let dpr=1;function resize(){dpr=Math.min(2,window.devicePixelRatio||1);const w=cv.clientWidth||800;LF=Math.max(1,Math.min(1.7,640/w));cv.width=Math.round(w*dpr);cv.height=Math.round(w*.75*dpr)}
-resize();window.addEventListener("resize",()=>{resize();setChrome()});
-let visible=true;try{new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(cv)}catch(e){}
-function frame(now){
-  const t=now/1000,dt=Math.min(.05,lastT?t-lastT:0);lastT=t;
-  if(visible&&!document.hidden){
-    stepMicro(t,dt);stepMol(dt);stepCrust(dt);
-    const k=cv.width/W;ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,W,H);
-    if(tr){const p=clamp((now-tr.t0)/900,0,1),e=p*p*(3-2*p);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-      // dissolvenza morbida: il livello di partenza sfuma mentre quello d'arrivo emerge, con un leggero zoom verso il punto toccato
-      const z=tr.dir>0?1:-1;
-      ctx.save();ctx.translate(tr.fx,tr.fy);const s1=1+z*.12*e;ctx.scale(s1,s1);ctx.translate(-tr.fx,-tr.fy);scene(tr.from,t,false);ctx.restore();
-      ctx.save();ctx.globalAlpha=e;ctx.translate(tr.fx,tr.fy);const s2=1-z*.08*(1-e);ctx.scale(s2,s2);ctx.translate(-tr.fx,-tr.fy);scene(tr.to,t,false);ctx.restore();
-      ctx.globalAlpha=1;if(p>=1)tr=null}
-    else scene(cur,t,true);
-  }
-  requestAnimationFrame(frame);
-}
-setChrome();requestAnimationFrame(frame);
-})();
-
-
 /* ---------- pillole ---------- */
-/* ---------- home: lente interattiva sulla fetta ---------- */
-/* campo di molecole per la lente: acqua, acido lattico, acido acetico in moto browniano */
+/* campo di molecole del viaggio in versione 2D: acqua, acido lattico, acido acetico in moto browniano */
 const MF=(function(){
   const A={C:["#3d414d",8],O:["#d9574a",8.5],H:["#f4f1ea",5]};
   const M={
@@ -1894,52 +1432,6 @@ const MF=(function(){
       g.fillStyle=best.k==="lactic"?"rgba(227,154,59,.95)":"rgba(88,194,108,.95)";g.beginPath();g.roundRect?g.roundRect(x,y,w,h,h/2):g.rect(x,y,w,h);g.fill();g.fillStyle="#1d2752";g.textAlign="left";g.fillText(t,x+S*.02,y+h*.7)}
   }
   return{step,draw,WD,HD};
-})();
-
-(function(){
-const box=document.getElementById("tlens"),lens=document.getElementById("lens"),lc=document.getElementById("lensCv"),g=lc.getContext("2d"),cap=document.getElementById("lcap"),base=document.getElementById("lensBase");
-if(!box||!window.__zPaint)return;
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const CAP={photo:"Alveoli della mollica · 4×",wall:"Rete di glutine e granuli di amido · 100 µm",microbes:"Lieviti e batteri lattici del lievito madre · 10 µm",molecules:"Acido lattico, acido acetico, acqua · 0,3 nm"};
-let lv="molecules",px=.55,py=.55,user=false,vis=false,last=0;
-const off=document.createElement("canvas");off.width=800;off.height=600;const og=off.getContext("2d");
-function size(){const d=lens.clientWidth,k=Math.min(2,devicePixelRatio||1);lc.width=lc.height=Math.round(d*k)}
-function place(){const r=box.getBoundingClientRect(),d=lens.clientWidth;
-  const x=Math.max(d*.3,Math.min(r.width-d*.3,px*r.width)),y=Math.max(d*.3,Math.min(r.height-d*.3,py*r.height));
-  lens.style.transform=`translate(${x-d/2}px,${y-d/2}px)`}
-function draw(t,dt){
-  const S=lc.width;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S,S);
-  if(lv==="photo"){
-    if(base.complete&&base.naturalWidth){const r=box.getBoundingClientRect(),iw=base.naturalWidth,ih=base.naturalHeight;
-      const sc=Math.max(r.width/iw,r.height/ih),ox=(r.width-iw*sc)/2,oy=(r.height-ih*sc)/2;
-      const cx=(px*r.width-ox)/sc,cy=(py*r.height-oy)/sc,span=lens.clientWidth/sc/4;
-      g.drawImage(base,cx-span/2,cy-span/2,span,span,0,0,S,S)}
-  }else if(lv==="molecules"){if(dt)MF.step(dt);MF.draw(g,S,px*MF.WD,py*MF.HD,220)
-  }else{
-    og.setTransform(1,0,0,1,0,0);window.__zPaint(lv,og,t,dt);
-    const span=300,cx=200+px*400,cy=170+py*230;
-    g.drawImage(off,cx-span/2,cy-span/2,span,span,0,0,S,S)}
-  // vetro: vignetta, riflesso, bordo cromatico
-  const v=g.createRadialGradient(S/2,S/2,S*.32,S/2,S/2,S*.5);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(10,15,40,.45)");g.fillStyle=v;g.fillRect(0,0,S,S);
-  const hl=g.createRadialGradient(S*.32,S*.26,0,S*.32,S*.26,S*.42);hl.addColorStop(0,"rgba(255,255,255,.28)");hl.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=hl;g.fillRect(0,0,S,S);
-  g.lineWidth=S*.012;g.strokeStyle="rgba(255,255,255,.5)";g.beginPath();g.arc(S/2,S/2,S*.43,3.5,4.6);g.stroke();
-}
-function loop(now){if(!vis)return;const t=now/1000,dt=Math.min(.05,last?t-last:0);last=t;
-  if(!user&&!RM){px=.5+.2*Math.sin(t*.3);py=.58+.14*Math.sin(t*.47+1);place()}
-  draw(t,dt);requestAnimationFrame(loop)}
-function setLv(k){lv=k;cap.textContent=CAP[k];box.querySelectorAll("[data-lz]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lz===k));if(RM)draw(0,0)}
-function move(e){const r=box.getBoundingClientRect();px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));user=true;place();if(RM)draw(0,0)}
-box.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||drag)move(e)});
-let drag=false;
-lens.addEventListener("pointerdown",e=>{drag=true;lens.setPointerCapture(e.pointerId);move(e)});
-lens.addEventListener("pointerup",()=>{drag=false});lens.addEventListener("pointercancel",()=>{drag=false});
-box.addEventListener("click",e=>{const b=e.target.closest("[data-lz]");if(b){setLv(b.dataset.lz);return}
-  if(e.target.closest(".lens")||e.target.closest(".lgo"))return;if(e.pointerType!=="mouse"){move(e)}});
-lens.addEventListener("keydown",e=>{const s=.04,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!m)return;e.preventDefault();px=Math.max(0,Math.min(1,px+m[0]));py=Math.max(0,Math.min(1,py+m[1]));user=true;place();if(RM)draw(0,0)});
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){size();place();last=0;if(RM)draw(0,0);else requestAnimationFrame(loop)}}).observe(box);
-addEventListener("resize",()=>{size();place();if(RM)draw(0,0)});
-base.addEventListener("load",()=>{if(lv==="photo")draw(0,0)});
-setLv("molecules");
 })();
 
 const PL=["Com’è nato il Consorzio del Pane di Altamura DOP?","Cos’è il lievito madre e come si tiene vivo?","Acido lattico e acido acetico: cosa fanno nel pane?","Perché il Pane di Altamura dura tanti giorni?","Come si riconosce un vero Pane di Altamura DOP?","Il timbro: cosa significava per le famiglie?","Il gesto della forma: come si piega il pane?","Qual è il piccolo segreto che non hai mai raccontato?","Come si conserva e si recupera il pane a casa?"];
@@ -2033,7 +1525,6 @@ document.addEventListener("click",e=>{
 
 window.__bridge=(id,txt)=>{const x=base(id);if(!x)return"";return `<div class="bridge"><img src="${x.imgs?x.imgs[0]:"img/"+x.img+".jpg"}" data-fb="img/${x.fb}.jpg" onerror="__imgFb(this)" alt=""><div class="bt"><small>Dal nostro forno</small><b>${x.n}</b><span>${txt}</span></div><div class="bb"><span class="price">${fmt(pmin(x))}</span><button data-add="${x.id}">Aggiungi</button><button class="ghost" data-info="${x.id}">Ingredienti</button></div></div>`};
 document.querySelectorAll(".bridge[data-bridge]").forEach(b=>{b.outerHTML=window.__bridge(b.dataset.bridge,b.dataset.btext)});
-if(window.__zRender)window.__zRender();
 const boxIll=document.querySelector(".boxill").outerHTML;
 function boxCard(id,why){const x=EXTRA[id];return `<article class="card"><a class="img" href="#home" aria-label="${x.n}">${boxIll}</a><div class="body"><h3>${x.n}</h3><p class="why">${why}</p><div class="row"><span class="price">${fmt(x.p)}</span><button class="add" data-add="${id}" aria-label="Aggiungi ${x.n}">Aggiungi</button></div></div></article>`}
 function card(x,why){
@@ -2117,8 +1608,8 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if
 
 /* ---------- lingua ---------- */
 const EN={nav_home:"Home",nav_scuola:"Bread school",nav_storia:"Our story",nav_shop:"Shop",nav_pro:"For businesses",nav_contact:"Contact",cart:"Cart",
-h_eyebrow:"Lesson 1 · Inside the loaf",h_t1:"Touch the loaf.",h_t2:"Go down to the molecules.",
-h_lead:"Watch the film, then explore at your own pace: six magnifications, from the whole loaf to less than a millionth of a millimetre.",
+h_eyebrow:"Lesson 1 · Inside the loaf",h_t1:"One minute inside the bread.",h_t2:"From the crust to the molecules.",
+h_lead:"We enter one of our loaves and move closer and closer: the holes, the gluten, the yeasts and bacteria, down to the acids that keep it fresh.",
 b_title:"From our oven to your table",b_lead:"Bread, frise, crostini, scaldatelle and almond sweets. Free shipping in Italy from €70.",b_cta:"See all 42 products",b_guide:"Help me choose",
 s_title:"Our bakery, at your home",s_lead:"All 42 products from the bakery. Tap a photo for ingredients, storage and nutrition."};
 const IT={};document.querySelectorAll("[data-i]").forEach(el=>IT[el.dataset.i]=el.textContent);
