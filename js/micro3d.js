@@ -66,20 +66,38 @@ const SMS = 2048;
 export function makeCell(scene, o) {
   /* La parete in fondo all'alveolo: una superficie a sé, dietro i lembi della foto (che restano davanti, intatti).
      o: {F:[x,y] base, holes, mob}; unità: pixel della foto base, y in su = -y foto */
-  const pp = o.holes.main.p, F = o.F, cx = -9, cy = -10; let Rm = 0; for (const [x, y] of pp) Rm += Math.hypot(x, y) / pp.length;
-  const D = Rm * 1.05, nz = noise3(7), EXT = 82;
-  const zAt = (x, y) => { const d = Math.hypot(x - cx, y - cy) / 62; return -D * (1 - .5 * ss(d)) + .05 * Rm * (fbm(nz, x * .06, y * .06, 3.1) - .0) };
+  const pp = o.holes.main.p, F = o.F, cx = -1, cy = 19.4; let Rm = 0; for (const [x, y] of pp) Rm += Math.hypot(x, y) / pp.length;
+  const D = Rm * 1.05, nz = noise3(7), EXT = 100, ZL = -.9;
+  /* la sporgenza orizzontale in basso: il suo bordo superiore, preso dalla foto (x da -9 a 7,5, un valore ogni mezza unità) */
+  const TOP = [14, 13.4, 12.8, 12.2, 11, 10.5, 10.3, 10.3, 10.4, 10.8, 11.2, 11.6, 11.8, 11.85, 11.9, 11.95, 12, 12, 12, 12, 12.05, 12.1, 12.1, 12.15, 12.2, 12.25, 12.3, 12.4, 12.5, 12.6, 12.8, 13, 13.4, 14];
+  const topAt = x => { const u = Math.max(0, Math.min(TOP.length - 1.001, (x + 9) * 2)), i = Math.floor(u); return lerp(TOP[i], TOP[i + 1], u - i) + (x < -9 ? Math.min(6, (-9 - x)) : 0) };
+  /* contorno entro cui nascono i granuli */
+  const LED = [[-7.2, 12.4], [-6.6, 10.9], [-5.6, 10.6], [-4, 11.7], [0, 12], [5, 12.5], [4.6, 15], [4, 17.5], [4, 20], [4.5, 22.5], [5.1, 25.5], [4, 28], [0, 29], [-4, 28.6], [-6.3, 27], [-6.4, 24.5], [-5.6, 22], [-5.3, 20], [-6, 18], [-6.8, 16]];
+  const inLed = (x, y) => { let c = false, d = 1e9; for (let i = 0, j = LED.length - 1; i < LED.length; j = i++) { const [xi, yi] = LED[i], [xj, yj] = LED[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    const ux = xj - xi, uy = yj - yi, k = cl(((x - xi) * ux + (y - yi) * uy) / (ux * ux + uy * uy)); d = Math.min(d, Math.hypot(x - xi - k * ux, y - yi - k * uy)) } return c ? d : -d };
+  /* fondo dell'alveolo e, più vicino, la sporgenza con il bordo arrotondato */
+  const zLed = (x, y) => ZL + .45 * fbm(nz, x * .16, y * .16, 5.2, 2), zAt = (x, y) => { const e = Math.hypot(x + 9, y + 10) / 62, zf = -D * (1 - .5 * ss(e)) + .05 * Rm * fbm(nz, x * .06, y * .06, 3.1), d = y - topAt(x);
+    if (d <= -.9) return zf; const u = cl(1 - d / 1.5), zl = zLed(x, y) - 1.1 * (1 - Math.sqrt(Math.max(0, 1 - u * u))); return d >= 0 ? zl : lerp(zLed(x, y) - 1.1, zf, ss(-d / .9)) };
+  /* piano su cui stanno la rete di glutine e i granuli visti al microscopio */
+  const zN = (x, y) => ZL - D * -.5 * ss(Math.hypot(x - cx, y - cy) / 62) + .05 * Rm * (fbm(nz, x * .06, y * .06, 3.1) - fbm(nz, cx * .06, cy * .06, 3.1));
   /* granuli d'amido sotto la pellicola di glutine: lenticolari grandi e tondi piccoli */
   const R = rng(5), GR = [], cell_ = 3, bins = new Map(), near = (x, y) => { const bx = Math.floor(x / cell_), by = Math.floor(y / cell_), L = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const l = bins.get((bx + a) + "," + (by + b)); if (l) L.push(...l) } return L };
+  /* il granulo in cui entra la camera: tondo, fermo, al centro della parete */
+  { const g = { x: cx, y: cy, r: 1.55, h: .8, e: 1, c: 1, s: 0, t: .04, pin: 1 }; GR.push(g); bins.set(Math.floor(cx / cell_) + "," + Math.floor(cy / cell_), [g]) }
   const RG = 58, NG = 3000; for (let tries = 0; GR.length < NG && tries < 60000; tries++) { const big = tries < 9000, r = big ? lerp(.9, 1.6, R()) : lerp(.38, .75, R()), a = R() * 6.283, q = Math.sqrt(R()) * RG, x = cx + Math.cos(a) * q, y = cy + Math.sin(a) * q;
     if (near(x, y).some(g => Math.hypot(g.x - x, g.y - y) < (g.r + r) * .94)) continue;
-    const e = lerp(1, 1.22, R()), an = R() * 3.14, g = { x, y, r, h: r * (big ? lerp(.48, .62, R()) : lerp(.65, .85, R())), e, c: Math.cos(an), s: Math.sin(an), t: Math.min(1, q / 46 * .72 + R() * .28) };
+    const e = lerp(1, 1.22, R()), an = R() * 3.14, g = { x, y, r, h: r * (big ? lerp(.48, .62, R()) : lerp(.65, .85, R())), e, c: Math.cos(an), s: Math.sin(an), t: Math.min(1, q / 10 * .62 + R() * .36) };
     GR.push(g); const k = Math.floor(x / cell_) + "," + Math.floor(y / cell_); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(g) }
+  /* sulla parete dell'alveolo i granuli nascono solo sulla sporgenza, dentro il suo contorno; i più piccoli riempiono i vuoti */
+  const GA = GR.slice(), inside = g => inLed(g.x, g.y) > g.r * 1.1 + .3; bins.clear(); GR.length = 0;
+  const put = g => { GR.push(g); const k = Math.floor(g.x / cell_) + "," + Math.floor(g.y / cell_); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(g) }; GA.filter(inside).forEach(put);
+  for (let i = 0; i < 6000; i++) { const x = lerp(-8, 6, R()), y = lerp(10, 29, R()), r = i < 2500 ? lerp(.45, .85, R()) : lerp(.2, .42, R()), an = R() * 3.14, g = { x, y, r, h: r * lerp(.6, .8, R()), e: lerp(1, 1.18, R()), c: Math.cos(an), s: Math.sin(an), t: Math.min(1, Math.hypot(x - cx, y - cy) / 10 * .62 + R() * .36) };
+    if (inside(g) && !near(x, y).some(q => Math.hypot(q.x - x, q.y - y) < (q.r + r) * .98)) put(g) }
   /* gli stessi granuli in due tabelle per la scheda grafica: contorni, luci e ombre si calcolano per ogni pixel, non sui vertici (niente seghettature) */
   const GW = 128, GHt = Math.ceil(GR.length * 2 / GW), gd = new Float32Array(GW * GHt * 4); GR.forEach((g, i) => { g.i = i; gd.set([g.x, g.y, g.r, g.h, g.e, g.c, g.s, g.t], i * 8) });
   const CN = 256, CS = 124 / CN, cd = new Float32Array(CN * 2 * CN * 4).fill(-1);
   for (let j = 0; j < CN; j++) for (let i = 0; i < CN; i++) { const x = cx - 62 + (i + .5) * CS, y = cy - 62 + (j + .5) * CS;
-    near(x, y).map(g => [Math.max(0, Math.hypot(x - g.x, y - g.y) - CS * .71) / g.r / g.e, g.i]).filter(a => a[0] < 1.75).sort((a, b) => a[0] - b[0]).slice(0, 8).forEach((a, k) => { cd[(j * CN * 2 + i * 2) * 4 + k] = a[1] }) }
+    near(x, y).map(g => { const d = Math.hypot(x - g.x, y - g.y); return [d - g.r * g.e, g.i, (d - CS * .71) / g.r / g.e] }).filter(a => a[2] < 1.3).sort((a, b) => a[0] - b[0]).slice(0, 8).forEach((a, k) => { cd[(j * CN * 2 + i * 2) * 4 + k] = a[1] }) }
   const ftex = (d, w, h) => { const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t };
   const M = o.mob ? 480 : 760, n1 = M + 1, map = i => { const s = i / M * 2 - 1; return EXT * s * (.36 + .64 * s * s) };
   const pg = new THREE.BufferGeometry(), cnt = n1 * n1, pos = new Float32Array(cnt * 3), B = new Float32Array(cnt), Gm = new Float32Array(cnt), AOv = new Float32Array(cnt), Tb = new Float32Array(cnt);
@@ -92,7 +110,7 @@ export function makeCell(scene, o) {
     const at = (n, v) => pg.setAttribute(n, new THREE.BufferAttribute(v, v.length === cnt ? 1 : 3)); pg.setIndex(new THREE.BufferAttribute(idx, 1));
     at("position", pos); pg.computeVertexNormals(); at("aB", B); at("aT", Tb) }
   /* materiale: la foto proiettata dalla camera del passaggio (identica a ciò che si vedeva), che si trasforma nella parete vera della bolla */
-  const U = { uPhoto: { value: null }, uC0: { value: new THREE.Vector3() }, uMR: { value: new THREE.Vector3(F[0] - 64, -(F[1] + 64), 128) }, uMix: { value: 0 }, uGrow: { value: 0 }, uGD: { value: ftex(gd, GW, GHt) }, uCD: { value: ftex(cd, CN * 2, CN) } };
+  const U = { uPhoto: { value: null }, uC0: { value: new THREE.Vector3() }, uMR: { value: new THREE.Vector3(F[0] - 64, -(F[1] + 64), 128) }, uMix: { value: 0 }, uGrow: { value: 0 }, uTm: { value: 0 }, uGD: { value: ftex(gd, GW, GHt) }, uCD: { value: ftex(cd, CN * 2, CN) } };
   const wallMat = () => { const mat = new THREE.MeshPhysicalMaterial({ color: 0xf2c47c, roughness: .46, clearcoat: .3, clearcoatRoughness: .3, sheen: .35, sheenColor: new THREE.Color(0xffd28a), sheenRoughness: .55, envMapIntensity: .25 });
   mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     /* ogni granulo ha il suo momento di nascita (aT): spuntano dal punto più profondo e si allargano sulla parete */
@@ -101,7 +119,7 @@ export function makeCell(scene, o) {
       .replace("#include <begin_vertex>", `vec3 transformed=position+vec3(0.,0.,aB*g_);vLP=vec2(position.x-${F[0].toFixed(1)},-position.y-${F[1].toFixed(1)});`)
       .replace("#include <project_vertex>", "#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-uniform sampler2D uPhoto;uniform vec3 uC0,uMR;uniform float uMix,uGrow;uniform highp sampler2D uGD,uCD;varying vec3 vWP;varying vec2 vLP;
+uniform sampler2D uPhoto;uniform vec3 uC0,uMR;uniform float uMix,uGrow,uTm;uniform highp sampler2D uGD,uCD;varying vec3 vWP;varying vec2 vLP;vec2 wLP;
 float vG,vAO;vec4 gA_[8],gB_[8];int gN_;
 /* altezza della pellicola: unione morbida dei granuli vicini */
 vec2 hh_(vec2 p){float h=0.;vec2 g=vec2(0.);for(int i=0;i<gN_;i++){vec4 a=gA_[i],b=gB_[i];vec2 q=p-a.xy,n=vec2(-b.z,b.y);vec2 l=vec2(dot(q,b.yz)/b.x,dot(q,n))/a.z;float d=length(l);if(d>1.25)continue;
@@ -109,13 +127,14 @@ vec2 gd=(b.yz*l.x/b.x+n*l.y)/(a.z*max(d,1e-3));float o=1.-d*d,c=o>0.?pow(o,.72):
 vec2 gv=gd*A*(c>k?-1.44*d*pow(max(o,.02),-.28):-2.16*u*(1.-u));
 float m=max(.07-abs(h-v),0.)/.07*step(.001,min(h,v));g=h>v?mix(g,gv,.5*m):mix(gv,g,.5*m);h=max(h,v)+m*m*.0175;}return g;}
 vec2 dh_;
-void gran_(){gN_=0;vG=0.;vAO=1.;dh_=vec2(0.);vec2 g=(vLP-vec2(${(cx - 62).toFixed(1)},${(cy - 62).toFixed(1)}))/${CS.toFixed(6)};
+void gran_(){gN_=0;vG=0.;vAO=1.;dh_=vec2(0.);/* i granuli si muovono appena nella pasta */
+vec2 cq_=vLP-vec2(${cx.toFixed(1)},${cy.toFixed(1)});wLP=vLP+.42*smoothstep(1.5,5.,length(cq_))*vec2(sin(vLP.y*.33+uTm*1.6)+.5*sin(vLP.x*.5-uTm*1.2),sin(vLP.x*.29-uTm*1.4+1.7)+.5*sin(vLP.y*.47+uTm*1.1));vec2 g=(wLP-vec2(${(cx - 62).toFixed(1)},${(cy - 62).toFixed(1)}))/${CS.toFixed(6)};
 if(g.x<0.||g.y<0.||g.x>=${CN}.||g.y>=${CN}.)return;ivec2 c=ivec2(g);vec4 l0=texelFetch(uCD,ivec2(c.x*2,c.y),0),l1=texelFetch(uCD,ivec2(c.x*2+1,c.y),0);
 float d1=9.,d2=9.,g1=0.,g2=0.;
 for(int i=0;i<8;i++){float f=i<4?l0[i]:l1[i-4];if(f<0.)break;int k=int(f+.5)*2;vec4 a=texelFetch(uGD,ivec2(k%${GW},k/${GW}),0),b=texelFetch(uGD,ivec2((k+1)%${GW},(k+1)/${GW}),0);
 b.w=smoothstep(0.,1.,clamp((uGrow*1.3-b.w)/.3,0.,1.));if(b.w<=0.)continue;gA_[gN_]=a;gB_[gN_]=b;gN_++;
-vec2 q=vLP-a.xy;float d=length(vec2(dot(q,b.yz)/b.x,dot(q,vec2(-b.z,b.y))))/a.z;if(d<d1){d2=d1;g2=g1;d1=d;g1=b.w;}else if(d<d2){d2=d;g2=b.w;}}
-if(gN_==0)return;float e=length(fwidth(vLP));dh_=hh_(vLP)/(1.+4.*e*e);dh_*=min(1.,2.6/max(length(dh_),1e-4));
+vec2 q=wLP-a.xy;float d=length(vec2(dot(q,b.yz)/b.x,dot(q,vec2(-b.z,b.y))))/a.z;if(d<d1){d2=d1;g2=g1;d1=d;g1=b.w;}else if(d<d2){d2=d;g2=b.w;}}
+if(gN_==0)return;float e=length(fwidth(vLP));dh_=hh_(wLP)/(1.+4.*e*e);dh_*=min(1.,2.6/max(length(dh_),1e-4));
 vG=smoothstep(0.,1.,(1.03-d1)/.22)*g1;vAO=1.-.5*smoothstep(0.,1.,(d1-.72)/.4)*smoothstep(0.,1.,(1.7-d2)/.6)*min(g1,g2);}
 float h3_(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3_(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3_(i),h3_(i+vec3(1,0,0)),f.x),mix(h3_(i+vec3(0,1,0)),h3_(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3_(i+vec3(0,0,1)),h3_(i+vec3(1,0,1)),f.x),mix(h3_(i+vec3(0,1,1)),h3_(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
@@ -125,7 +144,8 @@ float vKC;gran_();vec2 pu_=((uC0.xy+(vWP.xy-uC0.xy)*uC0.z/(uC0.z-vWP.z))-uMR.xy)
 /* fibre di glutine stirate nella pellicola */
 float st_=smoothstep(.5,.8,n3_(vec3(vWP.x*.6,vWP.y*3.,vWP.z*.6)+a_*1.5));
 vec3 base_=diffuseColor.rgb*mix(.88,1.05,a_);base_=mix(base_,vec3(.66,.42,.18),st_*.42*(1.-vG));
-base_=mix(base_,vec3(1.,.93,.76),vG*.9);
+/* tra i granuli resta il colore della sporgenza nella foto */
+base_=mix(base_,clamp(ph_*1.75,0.,1.)*mix(.9,1.06,a_),.8*(1.-vG));base_=mix(base_,vec3(1.,.90,.68),vG*.9);
 /* colore: quello della foto (resa più chiara, perché la luce ora la dà la scena), che vicino alla camera lascia il posto alla parete fine */
 vKC=(1.-smoothstep(${(.12 * Rm).toFixed(1)},${(1.5 * Rm).toFixed(1)},length(vViewPosition)));
 vec3 pa_=clamp(ph_*1.9+.03,0.,1.);
@@ -135,14 +155,14 @@ diffuseColor.rgb=mix(pa_*mix(.92,1.04,a_),base_,vKC);}`)
       .replace("#include <opaque_fragment>", `#include <opaque_fragment>
 gl_FragColor.rgb*=vAO;
 /* da lontano la parete tiene la tinta esatta della foto: la luce 3D aggiunge solo il rilievo */
-{vec3 lw_=vec3(.2126,.7152,.0722);float sh_=dot(gl_FragColor.rgb,lw_)/max(dot(diffuseColor.rgb,lw_),.01);vec3 fr_=mix(ph_,dot(ph_,lw_)*vec3(1.95,1.4,.66)*2.1,vG*.75)*(1.+.45*vG)*clamp(sh_/1.5,.25,2.6);gl_FragColor.rgb=mix(ph_,mix(fr_,gl_FragColor.rgb*mix(.9,mix(.5,.54,vG),vKC),vKC),uMix);}`) };
-  mat.customProgramCacheKey = () => "cellwall4"; return mat };
+{vec3 lw_=vec3(.2126,.7152,.0722);float sh_=dot(gl_FragColor.rgb,lw_)/max(dot(diffuseColor.rgb,lw_),.01);vec3 fr_=mix(ph_,dot(ph_,lw_)*vec3(1.95,1.4,.66)*2.1,vG*.75)*(1.+.45*vG)*clamp(sh_/1.5,.25,2.6);gl_FragColor.rgb=mix(ph_,mix(fr_,gl_FragColor.rgb*mix(.9,mix(.40,.43,vG),vKC),vKC),uMix);}`) };
+  mat.customProgramCacheKey = () => "cellwall6"; return mat };
   const floor = new THREE.Mesh(pg, wallMat()); floor.frustumCulled = false; floor.renderOrder = -10; floor.visible = false; floor.receiveShadow = true; scene.add(floor);
   /* fibrille di glutine: tese sopra i granuli, che seguono senza mai entrarci, con le estremità che si assottigliano */
   const hAt = (x, y) => { let h = 0; for (const g of near(x, y)) { const dx = x - g.x, dy = y - g.y, d = Math.hypot((dx * g.c + dy * g.s) / g.e, -dx * g.s + dy * g.c) / g.r; if (d < 1) h = Math.max(h, g.h * Math.sqrt(1 - d * d)) } return h };
   /* rete: fili principali su più piani, rami che nascono da un filo e confluiscono in un altro (mai estremità libere), nodi ispessiti */
   const env_ = P2 => { const n = P2.length - 1, H_ = P2.map(([x, y]) => hAt(x, y)), mx = H_.map((_, i) => { let m = 0; for (let q = -5; q <= 5; q++) m = Math.max(m, H_[Math.min(n, Math.max(0, i + q))]); return m });
-    return P2.map(([x, y], i) => { let m = 0; for (let q = -6; q <= 6; q++) m += mx[Math.min(n, Math.max(0, i + q))]; return zAt(x, y) + m / 13 }) };
+    return P2.map(([x, y], i) => { let m = 0; for (let q = -6; q <= 6; q++) m += mx[Math.min(n, Math.max(0, i + q))]; return zN(x, y) + m / 13 }) };
   const tubes = [], MA = [], NP = 150, v3 = ([x, y], z) => new THREE.Vector3(F[0] + x, -(F[1] + y), z);
   const main = (a, off, L, r, lift, soft, wa) => { const wf = lerp(.7, 1.7, R()), ph = R() * 6, w2 = lerp(2.5, 4.5, R()), c = Math.cos(a), s_ = Math.sin(a), X = [];
     for (let i = 0; i <= NP; i++) { const u = i / NP, l = (u - .5) * L, w = off + wa * Math.sin(u * wf * 6.283 + ph) + wa * .22 * Math.sin(u * w2 * 6.283 + ph * 2); X.push([cx + c * l - s_ * w, cy + s_ * l + c * w]) }
@@ -159,11 +179,11 @@ const LL = d * 1.1; tubes.push({ p: X.map((e, u) => v3(e, z[u])), r: u => r * (1
   for (let k = 0; k < 8; k++) main(k * 2.17 + .4, (k % 2 ? 1 : -1) * lerp(1.5, 17, k / 7), 80, lerp(.16, .42, R()), lerp(1.8, 4.2, R()), 1, lerp(1, 3.5, R()));
   /* fili più in basso della parete: si vedono solo quando la luce attraversa il preparato */
   for (let k = 0; k < 11; k++) main(k * 1.71 + .9, (k % 2 ? 1 : -1) * lerp(1, 30, k / 10), 110, lerp(.2, .75, R()), -lerp(4, 13, R()), 2, lerp(1, 5, R()));
-  const net = { lines: tubes, GR: GR.map(g => ({ X: F[0] + g.x, Y: -(F[1] + g.y), Z: zAt(g.x, g.y) + g.h * .4, r: g.r })) }, zF = zAt(cx, cy) + .75;
+  const net = { B: { X: F[0] + cx, Y: -(F[1] + cy) }, lines: tubes, GR: GA.map(g => ({ X: F[0] + g.x, Y: -(F[1] + g.y), Z: zN(g.x, g.y) + g.h * .4, r: g.r, pin: g.pin })) }, zF = zAt(cx, cy) + .75, zc = zAt(cx, cy);
   return {
-    net, zF, D, c: new THREE.Vector3(F[0] + cx, -(F[1] + cy), -D), Rm, U,
+    net, zF, D: -zc, c: new THREE.Vector3(F[0] + cx, -(F[1] + cy), zc), Rm, U,
     show(on) { floor.visible = on },
-setMix(m, mg) { U.uMix.value = m; U.uGrow.value = mg }
+setMix(m, mg, t) { U.uTm.value = t; U.uMix.value = m; U.uGrow.value = mg }
   };
 
 }

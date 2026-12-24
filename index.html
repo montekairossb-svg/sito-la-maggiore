@@ -643,6 +643,27 @@ input,select,textarea{font-size:16px}
 .zf-ctl .tm{font:500 .74rem var(--mono);color:rgba(247,242,232,.85);white-space:nowrap}
 @media (max-width:640px){.zf-scale{bottom:auto;top:46px}.zf-cap{bottom:64px;padding:10px 12px}.zf-cap p{font-size:.78rem}}
 @media (min-width:900px){.zf-cap{width:min(520px,40vw);padding:18px 22px;bottom:84px;border-radius:18px}.zf-cap .k{font-size:.78rem}.zf-cap h2{font-size:1.65rem}.zf-cap p{font-size:1.06rem;line-height:1.55}.zf-cap .lg{gap:6px 14px;margin-top:10px}.zf-cap .lg span{font-size:.86rem}.zf-cap .lg i{width:12px;height:12px}.zf-scale{font-size:.9rem;bottom:96px}.zf-mag{font-size:1.9rem}.zf-ctl .tm{font-size:.86rem}.zf-top a{font-size:.95rem}.zf-intro .k{font-size:.9rem}}
+/* prova C: schermata iniziale con il tasto e invito finale */
+.zf-start{display:none;flex-direction:column;align-items:inherit;gap:14px;margin-top:10px;max-width:min(30rem,100%);transition:opacity .7s}
+.zf.zc .zf-start{display:flex;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
+.zf.zc.wait .zf-start{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .7s}
+.zf-start p{font-size:1.02rem;line-height:1.55;color:#f7f2e8;text-shadow:0 1px 4px rgba(0,0,0,.8),0 0 22px rgba(0,0,0,.7)}
+.zf-start .btn{margin-top:8px;white-space:normal;text-align:left;background:#e39a3b;border-color:#e39a3b;color:#1d1408;padding:15px 24px;font-size:1.02rem;line-height:1.25;box-shadow:0 0 0 0 rgba(227,154,59,.5);animation:zfgo 2.8s ease-out infinite;transition:background .25s,border-color .25s,transform .25s}
+.zf-start .btn:hover{background:#f3b45c;border-color:#f3b45c;transform:translateY(-1px)}
+.zf-start .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.zf-start .btn svg{width:20px;height:20px;flex:none;fill:currentColor}
+@keyframes zfgo{0%{box-shadow:0 0 0 0 rgba(227,154,59,.5)}70%,100%{box-shadow:0 0 0 18px rgba(227,154,59,0)}}
+.zf .zf-ctl{transition:opacity .7s}.zf.zc.wait .zf-ctl{opacity:0;pointer-events:none;visibility:hidden}
+.zf.zc.wait .zf-cap,.zf.zc.wait .zf-scale{visibility:hidden}
+.zf.zc.wait.flat .zf-intro{background:rgba(14,8,3,.68)}
+@media (max-width:899px){.zf.zc .zf-start{max-width:25rem}.zf.zside.zc .zf-intro{padding-top:max(58px,9vh)}.zf-start p{font-size:.98rem;line-height:1.5}}
+@media (prefers-reduced-motion:reduce){.zf-start .btn{animation:none}}
+.zf-end{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 32px));transform:translate(-50%,-46%);z-index:4;background:rgba(250,245,234,.93);color:#1d2752;border-radius:22px;padding:clamp(22px,4vw,36px);text-align:center;box-shadow:0 24px 60px rgba(60,34,10,.28);opacity:0;visibility:hidden;transition:opacity .8s,transform .8s,visibility 0s .8s}
+.zf.zc.done .zf-end{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .8s .3s,transform .8s .3s}
+.zf-end h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.12;margin:0 0 .4em;text-wrap:balance}
+.zf-end p{margin:0 0 1.3em;font-size:1.05rem;line-height:1.55;color:#3b4266}
+.zf-end .btns{justify-content:center}
+.zf.zc.done .zf-cap{opacity:0!important;pointer-events:none}
 .zf-how{background:#f7f2e8}
 .lw-h{font-size:clamp(2rem,4.4vw,3.4rem)}
 .lw-lead{font-size:clamp(1.05rem,1.5vw,1.28rem);line-height:1.6;color:var(--muted);margin:0}
@@ -1219,7 +1240,9 @@ html[data-zv="b"] .zf-how-a,html:not([data-zv="b"]) .zf-how-b{display:none}
     <div class="zf-stage">
     <canvas id="zfc" aria-hidden="true"></canvas>
     <div class="zf-top"><a href="#scuola">← Scuola del pane</a></div>
-    <div class="zf-intro" id="zfIntro"><h1>Viaggio <em>nella fetta</em></h1><span class="k">del pane di Altamura DOP La Maggiore</span></div>
+    <div class="zf-intro" id="zfIntro"><h1>Viaggio <em>nella fetta</em></h1><span class="k">del pane di Altamura DOP La Maggiore</span>
+      <div class="zf-start" id="zfStart"><p>In un minuto entrerai nel nostro pane: dalla crosta alla mollica, fino a ciò che si vede solo al microscopio.</p><p>Lo mostriamo perché chi mangia ha il diritto di sapere cosa c'è nel pane e come nasce. Per noi la trasparenza è una responsabilità verso le persone e verso la nostra terra.</p><button type="button" class="btn" id="zfGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Inizia il viaggio dentro il Pane di Altamura DOP</span></button></div></div>
+    <div class="zf-end" id="zfEnd" inert><h2>Assaggia il pane che hai appena visto</h2><p>Semola rimacinata di grano duro, acqua, sale e lievito madre: il Pane di Altamura DOP che hai attraversato esce dal nostro forno.</p><div class="btns"><a class="btn primary" id="zfShop" href="#negozio">Vai al Pane di Altamura DOP</a><button type="button" class="btn" id="zfAgain">Rivedi il viaggio</button></div></div>
     <div class="zf-scale" id="zfScale"><b class="zf-mag" id="zfMag"></b><i></i><span></span></div>
     <div class="zf-ctl"><button id="zfPlay" type="button" aria-label="Pausa"></button><div class="zf-bar" id="zfBar" role="slider" tabindex="0" aria-label="Avanzamento del viaggio" aria-valuemin="0" aria-valuemax="30"><div class="fill"></div><b style="left:16.00%"></b><b style="left:32.67%"></b><b style="left:47.33%"></b><b style="left:66.67%"></b><b style="left:84.67%"></b></div><span class="tm" id="zfTime">0:00 / 1:00</span></div>
     </div>
@@ -2095,7 +2118,7 @@ const CT=[0,4.8,9.8,14.2,20,25.4];
 /* prova C in 3D: i capitoli dentro la mollica raccontano quello che la scena mostra (ingresso nella bolla, gemmazione, zuccheri) */
 const CC={2:{k:"1 millimetro",t:"Dentro un alveolo",p:"Entriamo nell'alveolo: era una bolla di anidride carbonica. Le sue pareti sono sottili come un foglio di carta, una trama di semola cotta, lucida e compatta, che ha trattenuto il gas fino all'ultimo minuto in forno."},
  3:{k:"Un decimo di millimetro",t:"Glutine e amido",p:"La parete della bolla, da vicino. Quando la semola incontra l'acqua, due proteine, gliadine e glutenine, formano una rete elastica: il glutine. Avvolge i granuli di amido e trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#a85a1c","rete di glutine"],["#f3dfb4","granulo di amido"]]},
- 4:{k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. Gli enzimi della farina spezzano l'amido in zuccheri: i lieviti li mangiano, si moltiplicano per gemmazione e liberano anidride carbonica, che gonfia l'impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#7f9a83","lievito"],["#4a5c9c","batterio lattico"],["#5b9bd0","zuccheri"],["ring","CO₂"],["#e08a2e","acido lattico"],["#4f9d62","acido acetico"]]}};
+ 4:{k:"Un centesimo di millimetro",t:"Lieviti e batteri lattici",p:"Il lievito madre è vivo. Gli enzimi della farina spezzano l'amido in zuccheri: i lieviti li mangiano, si moltiplicano per gemmazione e liberano anidride carbonica, che gonfia l'impasto. I batteri lattici, molto più numerosi, producono acido lattico e acido acetico.",lg:[["#d8c080","lievito"],["#b05a3c","batterio lattico"],["#7fa6bf","zuccheri"],["ring","CO₂"],["#e08a2e","acido lattico"],["#6f9a4a","acido acetico"]]}};
 function size(){hh=document.querySelector("header.site")?.offsetHeight||64;document.documentElement.style.setProperty("--hh",hh+"px");
   dpr=Math.min(ZS&&ZS.cov&&Math.min(innerWidth,innerHeight)<700?DPM:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
 /* ---- foto a strati ---- */
@@ -2121,7 +2144,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=18")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=20")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open2.webp",wall:"img/fc-wall2.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -2153,7 +2176,7 @@ function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high
   else if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
   const ga=g.globalAlpha;
   /* apertura e zoom in un.unica scena WebGL: mezzo pane in piedi sul tavolo, camera sempre dritta */
-  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al,op:window.__op!=null?window.__op:t<.04?V3.op:Math.max(V3.op,4.8+2*t)});show3D(c);return SLICE_MM/(FW*s)}}
+  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al,op:window.__op!=null?window.__op:t<.04?V3.op:Math.max(V3.op,4.8+2*t),w:V3.w||0});show3D(c);return SLICE_MM/(FW*s)}}
   if(ZS.cov&&D3OK()&&V3.st<2&&location.hash!=="#viaggio3-legno"){preFlour();return SLICE_MM/(FW*s)}
   if(ZS.wood&&st===0&&D3OK()){if(!WOOD){WOOD=new Image();WOOD.src=ZS.wood}if(WOOD.complete&&WOOD.naturalWidth){const [x,y,w,h]=ZS.woodR;g.drawImage(WOOD,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}}
   for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
@@ -2311,10 +2334,15 @@ function frame(dt){
   let idx=0;CT.forEach((c,i)=>{if(t>=c)idx=i});
   if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=(ZS===ZSET.c&&D3OK()&&CC[cur])||C[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector(".n").textContent="Capitolo "+(cur+1)+" di 6 · ";tabs.forEach((b,i)=>{b.classList.toggle("on",i===cur);b.setAttribute("aria-selected",String(i===cur))});cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
     cap.querySelector(".lg").innerHTML=(c.lg||[]).map(([col,l])=>`<span><i class="${col==="ring"?"rg":col==="h"?"hp":""}" ${col.startsWith("#")?`style="background:${col}"`:""}>${col==="h"?"H⁺":""}</i>${l}</span>`).join("");cap.classList.remove("out")},cap.querySelector("h2").textContent?260:0)}
+  {const c=$("zf").classList,w=WAIT&&t<.04,d=ZS===ZSET.c&&t>=T;c.toggle("wait",w);c.toggle("flat",w&&!D3OK());$("zfStart").inert=!w;if(c.contains("done")!==d){c.toggle("done",d);zEnd.inert=!d}}
   $("zf").classList.toggle("lab",ZS===ZSET.c&&V3.st===2&&t>16.2);
   fill.style.width=(t/T*100)+"%";{const r=Math.floor(t*2);tm.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0")+" / 1:00"}}
-function setPlay(o){playing=o;if(o&&t>=T){t=0;cur=-1}btn.innerHTML=o?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':(t>=T?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>');btn.setAttribute("aria-label",o?"Pausa":t>=T?"Rivedi":"Riproduci")}
+let WAIT=false;const zEnd=$("zfEnd");
+function setPlay(o){playing=o;if(o)WAIT=false;if(o&&t>=T){t=0;cur=-1}btn.innerHTML=o?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':(t>=T?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>');btn.setAttribute("aria-label",o?"Pausa":t>=T?"Rivedi":"Riproduci")}
 btn.onclick=()=>setPlay(!playing);
+$("zfGo").onclick=()=>{setPlay(true);sec.focus({preventScroll:true})};$("zfAgain").onclick=()=>{setPlay(true);sec.focus({preventScroll:true})};
+/* dal film alla scheda del pane, nel negozio */
+$("zfShop").onclick=()=>setTimeout(()=>{const b=document.querySelector('[data-view="negozio"] [data-info="pane-di-altamura-dop"]');if(b){b.scrollIntoView({block:"center"});b.click()}},150);
 const tabs=[...document.querySelectorAll("#zfTabs button")];tabs.forEach(b=>b.onclick=()=>{t=CT[+b.dataset.ch]+(b.dataset.ch==="0"?0:.05);BUB=[];DOTS=[];HP=[];setPlay(true)});
 function seek(e){const r=bar.getBoundingClientRect();t=cl((e.clientX-r.left)/r.width)*T;BUB=[];DOTS=[];HP=[]}
 bar.addEventListener("pointerdown",e=>{bar.setPointerCapture(e.pointerId);seek(e);const mv=ev=>seek(ev),up=()=>{bar.removeEventListener("pointermove",mv);bar.removeEventListener("pointerup",up)};bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up)});
@@ -2327,15 +2355,15 @@ function loop(now){if(!vis)return;const s=now/1000,dt=Math.min(.05,last?s-last:0
   const wI=ZS&&ZS.cov&&t<.04&&imgs&&imgs.some(i=>!(i.complete&&i.naturalWidth))&&(V3.wi=(V3.wi||0)+dt)<8;
   if(V3.st===2&&!wI&&!V3.wm&&V3.api.warm){V3.wm=1;V3.api.warm()}
   /* apertura con la farina: 4,8 s prima che il viaggio parta */
-  const wO=ZS&&ZS.d3&&D3OK()&&V3.st===2&&t<.04&&!wI&&V3.op<4.8;if(t<.04&&V3.lt>=.04)V3.op=0;V3.lt=t;if(wO&&playing)V3.op+=dt;
+  const wO=ZS&&ZS.d3&&D3OK()&&V3.st===2&&t<.04&&!wI&&V3.op<4.8;if(t<.04&&V3.lt>=.04)V3.op=0;V3.lt=t;if(wO&&playing)V3.op+=dt;else if(wO&&WAIT){V3.op=Math.min(1.35,V3.op+dt);V3.w=(V3.w||0)+dt}
   if(playing&&!w3&&!wI&&!wO){t+=dt/2;if(t>=T){t=T;setPlay(false)}}frame(playing?dt:0);
   /* telefono che non regge la definizione piena: un gradino in meno, mai scatti */
   if(playing&&DPM>2&&V3.st===2&&t>.5&&dt>0){SLOW=SLOW*.96+dt*.04;if(SLOW>.03){DPM=DPM>2.5?2.5:2;SLOW=.016;size()}}
   requestAnimationFrame(loop)}
 function check(){const on=!sec.closest("[data-view]").hidden;
   if(on&&!$("zfBuy").innerHTML&&window.__bridge)$("zfBuy").innerHTML=__bridge("altamura-dop","Il pane di questo viaggio: mollica gialla e alveoli irregolari.");
-  if(on){const k=/^#viaggio3/.test(location.hash)?"c":"a";if(ZS!==ZSET[k]){useSet(k);t=0;cur=-1;BUB=[];DOTS=[];HP=[]}}
-  if(on&&!vis){setTimeout(()=>{scrollTo(0,sec.getBoundingClientRect().top+scrollY-hh);size()},80);vis=true;size();last=0;t=0;cur=-1;BUB=[];DOTS=[];HP=[];setPlay(true);requestAnimationFrame(loop)}else if(!on){vis=false;playing=false}}
+  if(on){const k=/^#viaggio3/.test(location.hash)?"c":"a";if(ZS!==ZSET[k]){useSet(k);t=0;cur=-1;BUB=[];DOTS=[];HP=[];if(vis){WAIT=false;setPlay(k!=="c");WAIT=k==="c"}}}
+  if(on&&!vis){setTimeout(()=>{scrollTo(0,sec.getBoundingClientRect().top+scrollY-hh);size()},80);vis=true;size();last=0;t=0;cur=-1;BUB=[];DOTS=[];HP=[];WAIT=false;if(ZS===ZSET.c){setPlay(false);WAIT=true}else setPlay(true);requestAnimationFrame(loop)}else if(!on){vis=false;playing=false}}
 addEventListener("resize",()=>{if(vis)size()});addEventListener("hashchange",()=>setTimeout(check,0));setTimeout(check,0);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlay(false)});
 window.__zf={seek:s=>{t=s},play:setPlay,dbg:()=>({PSc,s:photoScale(t),c:pathC(photoScale(t)),HRM,W,H,t})};
