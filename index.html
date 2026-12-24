@@ -927,7 +927,7 @@ sub,sup{font-size:.7em;line-height:0}
         </div>
         <p class="lead" data-i="h_lead">Entriamo in una nostra pagnotta e scendiamo sempre più vicino: gli alveoli, il glutine, i lieviti e i batteri, fino agli acidi che la conservano.</p>
       </div>
-      <div class="film"><div class="ftxt"><h3>Viaggio al centro del Pane La Maggiore</h3><p>Un minuto dalla crosta alle molecole, dentro una nostra pagnotta fotografata da vicino.</p><a class="btn primary" href="#viaggio">Guarda il viaggio</a></div><img src="img/viaggio-copertina.jpg?v=2" alt="La nostra pagnotta tagliata, in controluce tra la farina sospesa: l’inizio del viaggio" loading="lazy"></div>
+      <div class="film"><div class="ftxt"><h3>Viaggio al centro del Pane La Maggiore</h3><p>Un minuto dalla crosta alle molecole, dentro una nostra pagnotta fotografata da vicino.</p><a class="btn primary" href="#viaggio">Guarda il viaggio</a></div><img src="img/viaggio-copertina.jpg?v=3" alt="La nostra pagnotta tagliata, in controluce tra la farina sospesa: l’inizio del viaggio" loading="lazy"></div>
     </div>
   </section>
   <section class="band lesson-sec" id="lez2">
@@ -1678,7 +1678,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=27")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=28")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -1710,7 +1710,7 @@ function drawPhoto(s){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high
   else if(k>=1)for(let i=PY.length-1;i>0;i--)if(al[i]>=1){st=i;break}
   const ga=g.globalAlpha;
   /* apertura e zoom in un.unica scena WebGL: mezzo pane in piedi sul tavolo, camera sempre dritta */
-  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al,op:window.__op!=null?window.__op:t<.04?V3.op:Math.max(V3.op,4.8+2*t),w:V3.w||0});show3D(c);return SLICE_MM/(FW*s)}}
+  if(ZS.d3&&D3OK()&&V3.st===2){const TI=ZS.d3.TI;photoScale(0);if(t<PSc.T3){const c=V3.api.intro(W,H,dpr,cl(t/TI),{s,cx,cy,al,op:window.__op!=null?window.__op:t<.04?V3.op+2*t:Math.max(V3.op,4.8)+2*t,w:V3.w||0});show3D(c);return SLICE_MM/(FW*s)}}
   if(ZS.cov&&D3OK()&&V3.st<2&&location.hash!=="#viaggio3-legno"){preFlour();return SLICE_MM/(FW*s)}
   if(ZS.wood&&st===0&&D3OK()){if(!WOOD){WOOD=new Image();WOOD.src=ZS.wood}if(WOOD.complete&&WOOD.naturalWidth){const [x,y,w,h]=ZS.woodR;g.drawImage(WOOD,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}}
   for(let i=st;i<PY.length;i++){if(al[i]<=0)break;const im=imgs[i];if(!(im.complete&&im.naturalWidth))continue;const [x,y,w,h]=PY[i];g.globalAlpha=ga*al[i];g.drawImage(im,W/2+(x-cx)*s,H/2+(y-cy)*s,w*s,h*s)}
