@@ -4,7 +4,7 @@
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
 import { makeEnv, makeCell } from "./micro3d.js?v=11";
-import { makeScope } from "./scope.js?v=1";
+import { makeScope } from "./scope.js?v=2";
 const SMS = 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
@@ -294,10 +294,10 @@ float lu(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 float h1(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*17.);}
 float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return n2(p)*.5+n2(p*2.1+3.7)*.3+n2(p*4.3+9.1)*.2;}
-/* campo luminoso del microscopio: luce fredda della lampada, mai perfettamente uniforme, con residui fuori fuoco che scorrono piano */
+/* campo luminoso del microscopio: luce della lampada, calda come il pane sul glutine e poi via via più neutra, mai perfettamente uniforme, con residui fuori fuoco che scorrono piano */
 vec3 lamp(vec2 u){vec2 p=(u-.5)*vec2(uAsp,1.);float a=fb(p*1.5+vec2(uT*.035,-uT*.022)),b=fb(p*3.1+vec2(-uT*.05,uT*.03)+7.);
-vec3 blu=mix(vec3(.50,.58,.86),vec3(.80,.84,.98),smoothstep(.25,.75,a)),gri=mix(vec3(.47,.45,.53),vec3(.76,.74,.80),smoothstep(.25,.75,a)),aci=mix(vec3(.50,.62,.86),vec3(.82,.90,.99),smoothstep(.25,.75,a));
-vec3 c=mix(mix(blu,gri,uG),aci,uB);c*=.93+.14*b;c*=1.10-.16*dot(p-vec2(-.12,.1),p-vec2(-.12,.1));return c*(1.+.008*sin(uT*9.)+.006*sin(uT*23.));}
+vec3 mie=mix(vec3(.80,.52,.24),vec3(.99,.83,.56),smoothstep(.2,.8,a)),gri=mix(vec3(.47,.45,.53),vec3(.76,.74,.80),smoothstep(.25,.75,a)),aci=mix(vec3(.50,.62,.86),vec3(.82,.90,.99),smoothstep(.25,.75,a));
+vec3 c=mix(mix(mie,gri,uG),aci,uB);c*=.93+.14*b;c*=1.10-.16*dot(p-vec2(-.12,.1),p-vec2(-.12,.1));return c*(1.+.008*sin(uT*9.)+.006*sin(uT*23.));}
 void main(){vec3 a=vec3(0.),c;float lb=0.;
 if(uL>0.){ /* si accende la lampada sotto il vetrino e il colorante si diffonde dal centro, con un fronte irregolare */
 vec2 p=(vU-uC)*vec2(uAsp,1.);float r=length(p)*(1.+.0)+.34*(fb(p*3.+4.)-.5)+.10*(fb(p*9.)-.5),R=uL*uL*2.1;lb=1.-smoothstep(R-.55*uL-.05,R,r);lb=mix(lb,1.,smoothstep(.85,1.,uL));}
@@ -359,7 +359,7 @@ c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu
     const u = post.uniforms, L = cell ? cl((t - 15) / 2.1) : 0, mic = !!cell && t > 14.6; if (mic) ensure();
     if (L < 1) { r.setRenderTarget(rtA); r.render(scene, cam); r.setRenderTarget(null) }
     if (mic) scope.render(r, rtM, t, W, H, wP ? cam : null);
-    u.uTA.value = ss((t - 15.6) / 2.4); u.uT.value = t; u.uM.value = mic ? 1 : 0; u.uL.value = L; u.uAsp.value = W / H; u.uG.value = ss((t - 18.8) / 2); u.uB.value = ss((t - 24.4) / 1.8);
+    u.uTA.value = ss((t - 15.6) / 2.4); u.uT.value = t; u.uM.value = mic ? 1 : 0; u.uL.value = L; u.uAsp.value = W / H; u.uG.value = ss((t - 18.6) / 2.8); u.uB.value = ss((t - 24.4) / 1.8);
     if (cell && L > 0 && L < 1) { pv.copy(cell.c).project(cam); u.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5) }
     u.uSh.value = (window.__nosh ? 0 : 1) * 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .5) / 2.6));
     r.render(pScene, pCam); return r.domElement;

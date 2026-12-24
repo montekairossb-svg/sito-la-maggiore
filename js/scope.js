@@ -79,7 +79,7 @@ export function makeScope(net, F, zF) {
   const S1 = new THREE.Scene(), S2 = new THREE.Scene(), S3 = new THREE.Scene();
   /* ===== glutine e amido: stesse posizioni della parete dell'alveolo ===== */
   const fil = ribbons(net.lines); S1.add(fil.o);
-  const st = shapes(net.GR.length); { const R = rng(3); st.begin(); for (const g of net.GR) { const keep = R(); if (keep > .5) continue; st.add(g.X, g.Y, g.Z, g.r * .97, 0, 0, 0, R(), [.50, .40, .20], .30 + .2 * R(), .55 + .35 * R(), .22, .16, 2) } st.end() } S1.add(st.o);
+  const st = shapes(net.GR.length); { const R = rng(3); st.begin(); for (const g of net.GR) { const keep = R(); if (keep > .5) continue; st.add(g.X, g.Y, g.Z, g.r * .97, 0, 0, 0, R(), [.35, .62, 1.15], .22 + .15 * R(), .55 + .35 * R(), .22, .16, 2) } st.end() } S1.add(st.o);
   /* ===== lieviti, batteri lattici, zuccheri, CO2, acidi ===== */
   const lf = shapes(2200); S2.add(lf.o); const camL = new THREE.PerspectiveCamera(36, 1, .1, 900);
   const R = rng(41), CE = [], BA = [], HB = new THREE.Vector3(8.5, -5, 10), YC = [.46, .24, .40];
@@ -140,7 +140,7 @@ export function makeScope(net, F, zF) {
     mo.end(); return d;
   }
   const set = (U, D, ap, de, k, px) => { U.uDf.value = D; U.uAp.value = ap; U.uDe.value = de; U.uK.value = k; U.uPx.value = px };
-  const BR = new THREE.Vector3(.10, .55, 1.5), BLU = new THREE.Vector3(1.95, 1.05, .27), white = new THREE.Color(1, 1, 1), old = new THREE.Color();
+  const BR = new THREE.Vector3(.10, .55, 1.5), AMB = new THREE.Vector3(.56, 1.22, 2.15), white = new THREE.Color(1, 1, 1), old = new THREE.Color();
   /* fuoco: respira appena, come una mano sulla vite micrometrica */
   const br = t => Math.sin(t * 1.1) * .5 + Math.sin(t * 2.3 + 1) * .3;
   return {
@@ -150,7 +150,7 @@ export function makeScope(net, F, zF) {
       const px = 2 * Math.tan(18 * Math.PI / 180) / rt.height; r.getClearColor(old); const oa = r.getClearAlpha(), ac = r.autoClear; r.setRenderTarget(rt); r.setClearColor(white, 1); r.clear(); r.autoClear = false;
       if (t < 21.2 && cam) { const lb = ss((t - 15.2) / 1.9), D = Math.max(.5, cam.position.z - zF), out = ss((t - 18.7) / 2.2), pxc = 2 * Math.tan(cam.fov * Math.PI / 360) / rt.height;
         const Df = D * (1 + .03 * br(t)) + 3.2 * (1 - ss((t - 15.4) / 2)) * 0 - 2.6 * (1 - ss((t - 16.1) / 1.5)) * lb + out * D * .35;
-        fil.U.uC.value.lerpVectors(BR, BLU, lb); fil.U.uBk.value = lb; const ko = ss((t - 14.7) / 1.3) * (1 - ss((t - 18.9) / 1.35));
+        fil.U.uC.value.lerpVectors(BR, AMB, lb); fil.U.uBk.value = lb; const ko = ss((t - 14.7) / 1.3) * (1 - ss((t - 18.9) / 1.35));
         set(fil.U, Df, .062, out * D * .02, ko, pxc); set(st.U, Df, .062, out * D * .02, lb * (1 - ss((t - 18.9) / 1.35)), pxc); if (ko > .004) r.render(S1, cam) }
       if (t > 18.5 && t < 26.6 || prep) { const d = life(t, W, H), i = ss((t - 18.9) / 2.1), z0 = lerp(0, HB.z, ss((t - 22.2) / 1.6)), D = camL.position.z - z0 + 3.5 * (1 - ss((t - 22.2) / 1.6)) + br(t) * .035 * d;
         set(lf.U, D, lerp(.05, .05, ss((t - 23) / 2)), d * .028 * (1 - i), prep ? 1 : ss((t - 19.1) / 1.5) * (1 - ss((t - 25.6) / 1)), px); r.render(S2, camL) }
