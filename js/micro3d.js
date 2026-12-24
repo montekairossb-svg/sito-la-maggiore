@@ -95,7 +95,7 @@ export function makeCell(scene, o) {
     const at = (n, v) => pg.setAttribute(n, new THREE.BufferAttribute(v, v.length === cnt ? 1 : 3)); pg.setIndex(new THREE.BufferAttribute(idx, 1));
     at("position", pos); pg.computeVertexNormals(); at("aB", B); at("aT", Tb) }
   /* materiale: la foto proiettata dalla camera del passaggio (identica a ciò che si vedeva), che si trasforma nella parete vera della bolla */
-  const U = { uPhoto: { value: null }, uC0: { value: new THREE.Vector3() }, uMR: { value: new THREE.Vector3(F[0] - 64, -(F[1] + 64), 128) }, uMix: { value: 0 }, uGrow: { value: 0 }, uTm: { value: 0 }, uGD: { value: ftex(gd, GW, GHt) }, uCD: { value: ftex(cd, CN * 2, CN) } };
+  const U = { uPhoto: { value: null }, uC0: { value: new THREE.Vector3() }, uMR: { value: new THREE.Vector3(F[0] - 64, -(F[1] + 64), 128) }, uMix: { value: 0 }, uGrow: { value: 0 }, uTm: { value: 0 }, uFg: { value: 0 }, uGD: { value: ftex(gd, GW, GHt) }, uCD: { value: ftex(cd, CN * 2, CN) } };
   const wallMat = () => { const mat = new THREE.MeshPhysicalMaterial({ color: 0xf2c47c, roughness: .46, clearcoat: .3, clearcoatRoughness: .3, sheen: .35, sheenColor: new THREE.Color(0xffd28a), sheenRoughness: .55, envMapIntensity: .25 });
   mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     /* ogni granulo ha il suo momento di nascita (aT): spuntano dal punto più profondo e si allargano sulla parete */
@@ -105,24 +105,25 @@ export function makeCell(scene, o) {
       .replace("#include <project_vertex>", "#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
 uniform sampler2D uPhoto;uniform vec3 uC0,uMR;uniform float uMix,uGrow,uTm;uniform highp sampler2D uGD,uCD;varying vec3 vWP;varying vec2 vLP;vec2 wLP;
-float vG,vAO,vMo;vec4 gn1_;float gs_;vec4 gA_[8],gB_[8];int gN_;
+uniform float uFg;float vBl,vBm,vSp,vG,vAO,vMo;vec4 gn1_;float gs_;vec4 gA_[8],gB_[8];int gN_;
 /* altezza della pellicola: unione morbida dei granuli vicini */
 vec2 hh_(vec2 p){float h=0.;vec2 g=vec2(0.);for(int i=0;i<gN_;i++){vec4 a=gA_[i],b=gB_[i];vec2 q=p-a.xy,n=vec2(-b.z,b.y);vec2 l=vec2(dot(q,b.yz)/b.x,dot(q,n))/a.z;float d=length(l);if(d>1.25)continue;
 vec2 gd=(b.yz*l.x/b.x+n*l.y)/(a.z*max(d,1e-3));float o=1.-d*d,c=o>0.?pow(o,.72):0.,u=clamp((1.25-d)/.5,0.,1.),k=.18*u*u*(3.-2.*u),A=a.w*b.w,v=A*max(c,k);
 vec2 gv=gd*A*(c>k?-1.44*d*pow(max(o,.02),-.28):-2.16*u*(1.-u));
 float m=max(.07-abs(h-v),0.)/.07*step(.001,min(h,v));g=h>v?mix(g,gv,.5*m):mix(gv,g,.5*m);h=max(h,v)+m*m*.0175;}return g;}
 vec2 dh_;
-void gran_(){gN_=0;vG=0.;vMo=1.;gn1_=vec4(9.);gs_=0.;vAO=1.;dh_=vec2(0.);/* i granuli si muovono appena nella pasta */
+void gran_(){gN_=0;vG=0.;vMo=1.;vBl=0.;vBm=0.;vSp=9.;gn1_=vec4(9.);gs_=0.;vAO=1.;dh_=vec2(0.);/* i granuli si muovono appena nella pasta */
 vec2 cq_=vLP-vec2(${cx.toFixed(1)},${cy.toFixed(1)});wLP=vLP+.42*smoothstep(1.5,5.,length(cq_))*vec2(sin(vLP.y*.33+uTm*1.6)+.5*sin(vLP.x*.5-uTm*1.2),sin(vLP.x*.29-uTm*1.4+1.7)+.5*sin(vLP.y*.47+uTm*1.1));vec2 g=(wLP-vec2(${(cx - 62).toFixed(1)},${(cy - 62).toFixed(1)}))/${CS.toFixed(6)};
 if(g.x<0.||g.y<0.||g.x>=${CN}.||g.y>=${CN}.)return;ivec2 c=ivec2(g);vec4 l0=texelFetch(uCD,ivec2(c.x*2,c.y),0),l1=texelFetch(uCD,ivec2(c.x*2+1,c.y),0);
 float d1=9.,d2=9.,g1=0.,g2=0.;
 for(int i=0;i<8;i++){float f=i<4?l0[i]:l1[i-4];if(f<0.)break;int k=int(f+.5)*2;vec4 a=texelFetch(uGD,ivec2(k%${GW},k/${GW}),0),b=texelFetch(uGD,ivec2((k+1)%${GW},(k+1)/${GW}),0);
-b.w=smoothstep(0.,1.,clamp((uGrow*1.3-b.w)/.3,0.,1.));if(b.w<=0.)continue;a.z*=mix(.3,1.,b.w);gA_[gN_]=a;gB_[gN_]=b;gN_++;
-vec2 q=wLP-a.xy;float d=length(vec2(dot(q,b.yz)/b.x,dot(q,vec2(-b.z,b.y))))/a.z;if(d<d1){d2=d1;g2=g1;d1=d;g1=b.w;gn1_=vec4(q/a.z,d,b.w);gs_=fract(f*.6180);}else if(d<d2){d2=d;g2=b.w;}}
+/* fuoco: ogni granulo nasce fuori fuoco e l'obiettivo lo raggiunge mentre cresce; ognuno sta su un piano un po' diverso */
+float ag_=(uGrow*1.3-b.w)/.3,sf_=1.-smoothstep(.5+.5*fract(f*.377),1.75+.5*fract(f*.377),ag_);b.w=smoothstep(0.,1.,clamp(ag_,0.,1.));if(b.w<=0.)continue;float rf_=a.z;a.z*=mix(.45,1.,b.w);sf_=.85*rf_*sf_/a.z+uFg;gA_[gN_]=a;gB_[gN_]=b;gN_++;
+vec2 q=wLP-a.xy;float d=length(vec2(dot(q,b.yz)/b.x,dot(q,vec2(-b.z,b.y))))/a.z;if(d<d1){d2=d1;vBm=vBl;g2=g1;d1=d;g1=b.w;gn1_=vec4(q/a.z,d,b.w);gs_=fract(f*.6180);vBl=sf_;}else if(d<d2){d2=d;g2=b.w;vBm=sf_;}}vSp=d2-d1;vBm=max(vBl,vBm);
 if(gN_==0)return;float e=length(fwidth(vLP));dh_=hh_(wLP)/(1.+4.*e*e);dh_*=min(1.,2.6/max(length(dh_),1e-4));
-vMo=mix(1.,clamp((d1-.97)/.45,0.,1.),smoothstep(0.,.3,g1));vG=smoothstep(0.,1.,(1.03-d1)/.22)*smoothstep(0.,.3,g1);vAO=1.-.5*smoothstep(0.,1.,(d1-.72)/.4)*smoothstep(0.,1.,(1.7-d2)/.6)*min(g1,g2);
+vMo=mix(1.,clamp((d1-.97+vBl*.4)/(.45+vBl*.8),0.,1.),smoothstep(0.,.3,g1));dh_=vec2(0.);vAO=1.-.5*smoothstep(0.,1.,(d1-.72)/.4)*smoothstep(0.,1.,(1.7-d2)/.6)*min(g1,g2);
 /* ombra di contatto: il granulo poggia sulla parete, la luce viene dall'alto a sinistra */
-for(int i=0;i<gN_;i++){vec4 a=gA_[i];vec2 q=wLP-a.xy-vec2(.16,.24)*a.z;float s=length(q)/a.z;vAO*=1.-.5*(1.-vG)*gB_[i].w*(1.-smoothstep(.82,1.4,s));}}
+for(int i=0;i<gN_;i++){vec4 a=gA_[i];vec2 q=wLP-a.xy-vec2(.16,.24)*a.z;float s=length(q)/a.z;vAO*=1.-.5*max(0.,1.-vBl*1.6)*gB_[i].w*(1.-smoothstep(.82,1.4,s));}}
 float h3_(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3_(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3_(i),h3_(i+vec3(1,0,0)),f.x),mix(h3_(i+vec3(0,1,0)),h3_(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3_(i+vec3(0,0,1)),h3_(i+vec3(1,0,1)),f.x),mix(h3_(i+vec3(0,1,1)),h3_(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
       .replace("#include <color_fragment>", `#include <color_fragment>
@@ -150,19 +151,20 @@ float an=n3_(vec3(vLP*.045,uTm*.12));vec3 far_=ph_*vec3(3.1,2.75,2.)+vec3(.06,.0
 vec2 pf=wLP*vec2(.55,.55);float wa=n3_(vec3(pf*.8,3.)),f1=abs(n3_(vec3(pf*1.3+wa*1.6,7.))-.5),f2=abs(n3_(vec3(pf.yx*2.3+wa*2.1,11.))-.5);
 float fb_=exp(-f1*f1*420.)*.8+exp(-f2*f2*300.)*.45,cc=length(vLP-vec2(${cx.toFixed(1)},${cy.toFixed(1)}));fb_*=smoothstep(.9,2.4,cc);
 vec3 pasta=L_*exp(-vec3(.30,1.05,2.4)*(.26+.8*fb_));pasta=mix(gl_FragColor.rgb,pasta,vKC*uMix*smoothstep(.02,.2,uGrow));
-if(q<1.6){float wd=.032+ew*.6;float r2=max(0.,1.-q*q),th=sqrt(r2),bd=exp(-pow((q-.945)/wd,2.)),fr=exp(-pow((q-.945+wd*2.1)/(wd*1.1),2.)),fo=exp(-pow((q-.945-wd*2.)/(wd*1.1),2.));
-float in_=1.-smoothstep(.95-ew,1.03+ew,q),dh=length(gn1_.xy-.13*vec2(cos(gs_*50.),sin(gs_*50.)));
+if(q<1.6+vBl*.7){float bl=vBl,sh_f=1./(1.+bl*bl*30.),wd=.032+ew*.6+bl*.36;float r2=max(0.,1.-q*q),th=sqrt(r2),bd=exp(-pow((q-.945)/wd,2.)),fr=exp(-pow((q-.945+wd*2.1)/(wd*1.1),2.)),fo=exp(-pow((q-.945-wd*2.)/(wd*1.1),2.));
+float in_=1.-smoothstep(.95-ew-bl*.55,1.03+ew+bl*.62,q),dh=length(gn1_.xy-.13*vec2(cos(gs_*50.),sin(gs_*50.)));
 vec3 A=vec3(.26,.52,1.05)*(.30+.55*th)*(.8+.4*n3_(vec3(gn1_.xy*2.2,gs_*60.)));
-A+=vec3(.06)*(.5+.5*sin(dh*32.+n3_(vec3(gn1_.xy*3.,gs_*9.))*3.))*smoothstep(.1,.3,dh)*step(q,.9)*smoothstep(.09,.03,ew);
-A+=vec3(.30)*exp(-pow(length((gn1_.xy-.13*vec2(cos(gs_*50.),sin(gs_*50.)))*vec2(1.,2.6))/.07,2.));
+A+=vec3(.06)*(.5+.5*sh_f*sin(dh*32.+n3_(vec3(gn1_.xy*3.,gs_*9.))*3.))*smoothstep(.1,.3,dh)*step(q,.9)*smoothstep(.09,.03,ew);
+A+=vec3(.30)*sh_f*exp(-pow(length((gn1_.xy-.13*vec2(cos(gs_*50.),sin(gs_*50.)))*vec2(1.,2.6))/.07,2.));
 /* la luce si raccoglie nel granulo come in una goccia: più chiaro in basso a destra, riflesso piccolo in alto a sinistra */
-float gc=dot(gn1_.xy,normalize(vec2(.5,.8)));vec3 li=L_*(1.12+.38*gc*th)+vec3(1.,.9,.7)*(.55*exp(-pow(length(gn1_.xy-vec2(-.36,-.44))/.13,2.))+.10*exp(-pow(length(gn1_.xy-vec2(-.30,-.36))/.34,2.)));
-vec3 gr_=li*exp(-A);gr_*=1.+.34*fr;vec3 c_=mix(pasta*(1.+.16*fo*on)*mix(1.,mix(.62,1.,smoothstep(1.,1.5,q)),on),gr_,in_*on);
-c_*=mix(vec3(1.),vec3(.30,.13,.045),bd*on*.95);gl_FragColor.rgb=mix(gl_FragColor.rgb,c_,step(q,1.6)*max(on,.0));gl_FragColor.rgb=q>1.55?mix(gl_FragColor.rgb,pasta,smoothstep(1.55,1.6,q)):gl_FragColor.rgb;}
+float gc=dot(gn1_.xy,normalize(vec2(.5,.8)));vec3 li=L_*(1.12+.38*gc*th+.55*min(bl,1.))+sh_f*vec3(1.,.9,.7)*(.55*exp(-pow(length(gn1_.xy-vec2(-.36,-.44))/.13,2.))+.10*exp(-pow(length(gn1_.xy-vec2(-.30,-.36))/.34,2.)));
+vec3 gr_=li*exp(-A);gr_*=1.+.34*fr;vec3 c_=mix(pasta*(1.+.16*fo*on)*mix(1.,mix(mix(1.,.62,sh_f),1.,smoothstep(1.,1.5,q)),on),gr_,in_*on);
+c_*=mix(vec3(1.),vec3(.30,.13,.045),bd*on*.95*pow((.032+ew*.6)/wd,.75));/* due granuli sfocati vicini si fondono, senza taglio netto a metà strada */
+float ov=1.-smoothstep(0.,.08+vBm*.65,vSp);ov*=min(vBm*4.,1.)*mix(smoothstep(.97,1.1,q),1.,min(bl*3.,1.));c_=mix(c_,mix(pasta,L_*vec3(.86,.62,.36),.62*min(vBm*3.,1.)*(1.-smoothstep(.95,1.4,q))),ov);gl_FragColor.rgb=mix(gl_FragColor.rgb,c_,on);gl_FragColor.rgb=mix(gl_FragColor.rgb,pasta,smoothstep(1.5+bl*.7,1.6+bl*.7,q));}
 else gl_FragColor.rgb=pasta;}
 /* alfa = pasta tra i granuli: da lì si passa al livello successivo */
 gl_FragColor.a=vMo;`) };
-  mat.customProgramCacheKey = () => "cellwall15"; return mat };
+  mat.customProgramCacheKey = () => "cellwall16"; return mat };
   const floor = new THREE.Mesh(pg, wallMat()); floor.frustumCulled = false; floor.renderOrder = -10; floor.visible = false; floor.receiveShadow = true; scene.add(floor);
   /* fibrille di glutine: tese sopra i granuli, che seguono senza mai entrarci, con le estremità che si assottigliano */
   const hAt = (x, y) => { let h = 0; for (const g of near(x, y)) { const dx = x - g.x, dy = y - g.y, d = Math.hypot((dx * g.c + dy * g.s) / g.e, -dx * g.s + dy * g.c) / g.r; if (d < 1) h = Math.max(h, g.h * Math.sqrt(1 - d * d)) } return h };
@@ -194,7 +196,7 @@ const LL = d * 1.1; tubes.push({ p: X.map((e, u) => v3(e, z[u])), r: u => r * (1
   return {
     net, zF, zW: zAt(cx, cy) + .1, D: -zc, c: new THREE.Vector3(F[0] + cx, -(F[1] + cy), zc), Rm, U,
     show(on) { floor.visible = on },
-setMix(m, mg, t) { U.uTm.value = t; U.uMix.value = m; U.uGrow.value = mg }
+setMix(m, mg, t, fg = 0) { U.uFg.value = fg; U.uTm.value = t; U.uMix.value = m; U.uGrow.value = mg }
   };
 
 }

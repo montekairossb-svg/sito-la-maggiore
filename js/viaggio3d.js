@@ -3,8 +3,8 @@
    2) ingresso nell'alveolo: gli scatti macro prendono rilievo (profondità ricavata da luce e ombra) e la camera scende
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
-import { makeEnv, makeCell } from "./micro3d.js?v=16";
-import { makeScope } from "./scope.js?v=5";
+import { makeEnv, makeCell } from "./micro3d.js?v=17";
+import { makeScope } from "./scope.js?v=6";
 const SMS = 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
@@ -286,7 +286,7 @@ vA*=1.-step(0.,p.z)*(.35+.6*smoothstep(1.2,3.,uO));vC=mix(vec3(1.,.70,.42),vec3(
   const mkRT = () => { const t = new THREE.WebGLRenderTarget(4, 4, { samples: 4 }); t.texture.colorSpace = THREE.SRGBColorSpace; return t };
   const rtA = mkRT(), mkM = () => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }), rtM = mkM(), rtN = mkM();
   const post = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
-    uniforms: { tA: { value: rtA.texture }, tM: { value: rtM.texture }, tN: { value: rtN.texture }, uR: { value: 0 }, uIn: { value: 0 }, uG2: { value: 0 }, uTA: { value: 0 }, uT: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() }, uM: { value: 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uAsp: { value: 1 }, uB: { value: 0 }, uG: { value: 0 }, uOp: { value: 0 }, uRb: { value: 1 }, uMe: { value: Array.from({ length: 6 }, (_, i) => { const e = cell ? cell.net.mesh[i] : null; return e ? new THREE.Vector4(e.nx, e.ny, e.d, e.r) : new THREE.Vector4() }) }, uMc: { value: cell ? cell.net.mesh.map(e => e.c) : [0, 0, 0, 0, 0, 0] } },
+    uniforms: { tA: { value: rtA.texture }, tM: { value: rtM.texture }, tN: { value: rtN.texture }, uR: { value: 0 }, uIn: { value: 0 }, uG2: { value: 0 }, uTA: { value: 0 }, uT: { value: 0 }, uSh: { value: 0 }, uPx: { value: new THREE.Vector2() }, uM: { value: 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uAsp: { value: 1 }, uB: { value: 0 }, uG: { value: 0 }, uOp: { value: 0 }, uFB: { value: 0 }, uRb: { value: 1 }, uMe: { value: Array.from({ length: 6 }, (_, i) => { const e = cell ? cell.net.mesh[i] : null; return e ? new THREE.Vector4(e.nx, e.ny, e.d, e.r) : new THREE.Vector4() }) }, uMc: { value: cell ? cell.net.mesh.map(e => e.c) : [0, 0, 0, 0, 0, 0] } },
     vertexShader: "varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}",
     fragmentShader: `uniform sampler2D tA,tM,tN;uniform float uSh,uTA,uT,uM,uR,uIn,uG2,uAsp,uB,uG;uniform vec2 uPx,uC;varying vec2 vU;
 #include <tonemapping_pars_fragment>
@@ -307,12 +307,12 @@ float l=lu(a),bl=(s/8.)*.6+(s2/8.)*.4,dl=clamp((l-bl)*uSh,-.09,.09);a*=max(0.,1.
 return mix(a,ACESFilmicToneMapping(a*1.05),uTA);}
 /* uM: 0 = parete del pane, 1 = vetrino. uR > 0: varco in cui si entra, al centro uC. Sulla parete è la pasta tra i granuli (alfa di tA), nella rete è una maglia tra sei fili (uMe).
    Granuli e fili restano interi davanti; nel varco c'è già il livello successivo, che si apre dal centro (uOp) */
-uniform vec4 uMe[6];uniform float uOp,uRb,uMc[6];
+uniform vec4 uMe[6];uniform float uOp,uRb,uFB,uMc[6];
 void main(){vec3 c=vec3(0.);float lb=uM,m=0.,sh=1.;vec2 p=(vU-uC)*vec2(uAsp,1.);
 if(uR>0.&&uIn>0.){vec2 w=p*uRb/uR;float px=uPx.y*uRb/uR,rr=length(w),op=uIn*(1.-smoothstep(uOp,uOp*1.3+.4,rr));
 if(uM>.5){float d=9.;for(int i=0;i<6;i++){vec4 e=uMe[i];float s=dot(w,vec2(-e.y,e.x)),a=e.z-uMc[i]*s*s/(1.+s*s/8.)-e.w*1.12-dot(w,e.xy);d=min(d,a);}
-m=smoothstep(-px,px*1.5,d)*op;sh=1.-.42*exp(-max(d,0.)/.09);}
-else{float a=texture2D(tA,vU).a;m=smoothstep(.02,.16,a)*op;sh=mix(.5,1.,smoothstep(0.,.9,a));}}
+m=smoothstep(-px-uFB,px*1.5+uFB,d)*op;sh=1.-.42*exp(-max(d,0.)/.09);}
+else{float a=texture2D(tA,vU).a;m=smoothstep(.02,.16+uFB*2.,a)*op;sh=mix(.5,1.,smoothstep(0.,.9,a));}}
 if(m<.999)c=uM>.5?film(lamp(vU,uG)*texture2D(tM,vU).rgb):wall(vU);
 if(m>0.){vec3 T=uM>.5?texture2D(tN,vU).rgb:texture2D(tM,vU).rgb,b=film(lamp(vU,uG2)*T);
 /* ombra calda dei bordi del varco: si guarda dentro uno spessore */
@@ -355,7 +355,7 @@ c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu
       if (cell && t > o.tH) cell.U.uC0.value.set(st.h.cx, -st.h.cy, (H / st.h.s) / (2 * TAN)); /* punto di vista da cui la parete coincide con la foto */
       poseP(t, st, W, H);
       const on = !!cell && t > o.tH; MKU.uMaskOn.value = on ? 1 : 0;
-      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - 1.9) / 3.1), t) }
+      if (cell) { cell.show(on); cell.setMix(ss((t - o.tH - .5) / 2.6), cl((t - o.tH - 1.9) / 3.1), t, .42 * ss((t - 15.7) / 1.1)) }
       /* tuffo nella pasta: la camera accelera dritta nel varco tra i granuli (poi nella maglia tra i fili), finché il varco copre lo schermo */
       const zP = cam.position.z; if (mic) { camG.copy(cam); const B = bub.set(cell.net.B.X, cell.net.B.Y, inA ? cell.zW : cell.zF), far = Math.hypot(W / H, 1) * .5 * 1.25, dive = (e, rb, c) => { const D = c.position.z - B.z, De = rb / (2 * TAN * far), k = Math.exp(lerp_(0, Math.log(De / D), e)); c.position.set(B.x + (c.position.x - B.x) * k, B.y + (c.position.y - B.y) * k, B.z + D * k); c.near = Math.max(.02, D * k * .02); c.updateProjectionMatrix(); c.updateMatrixWorld(); pv.copy(B).project(c); post.uniforms.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5); R_ = rb / (2 * TAN * (c.position.z - B.z)); post.uniforms.uRb.value = rb; post.uniforms.uOp.value = 9 * e * e + 2.4 * ss((R_ - .05) / .22) };
         const shift = () => { const k = 1 - ss((R_ - .25) / .8), C = post.uniforms.uC.value; sh.set((C.x * 2 - 1) * k, (C.y * 2 - 1) * k) }, es = x => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10) };
@@ -369,10 +369,12 @@ c+=gr*.016*uTA*(.4+sqrt(max(lu(c),0.)))*(1.-lb)+(gr*.018+g2*.034)*lb*sqrt(max(lu
       /* ingrandimento reale della camera: distanza dalla parete che si sta guardando */
       if (cell && st.MM) { const dE = zP + cell.D * ss((t - o.tH) / 2.5), sE = H / (2 * TAN * Math.max(dE, 1e-3)); lastMM = st.MM / sE }
 }
+    /* gioco di fuoco: la rete entra sfocata e si mette a fuoco, poi i suoi fili si sfocano quando li si attraversa e arrivano a fuoco i lieviti */
+    const foc = { a: .035 * (1 - ss((t - 15.6) / 1.3)) + .045 * ss((t - 19.1) / .9), b: .03 * (1 - ss((t - 19.3) / 1.2)) };
     const u = post.uniforms, outW = !mic || inA;
     if (outW) { r.setRenderTarget(rtA); r.render(scene, cam); r.setRenderTarget(null) }
-    if (mic) scope.render(r, rtM, t, W, H, wP ? camG : null, 0, inB ? rtN : null, mL, sh);
-    u.uTA.value = ss((t - 15.6) / 2.4); u.uT.value = t; u.uM.value = outW ? 0 : 1; u.uAsp.value = W / H; u.uB.value = ss((t - 24.4) / 1.8);
+    if (mic) scope.render(r, rtM, t, W, H, wP ? camG : null, 0, inB ? rtN : null, mL, sh, foc);
+    u.uFB.value = inA ? .42 * ss((t - 15.7) / 1.1) : inB ? foc.a * (camG.position.z - cell.zF) : 0; u.uTA.value = ss((t - 15.6) / 2.4); u.uT.value = t; u.uM.value = outW ? 0 : 1; u.uAsp.value = W / H; u.uB.value = ss((t - 24.4) / 1.8);
     u.uR.value = R_; u.uIn.value = inA || inB ? ss((R_ - .045) / .2) : 0; u.uG.value = wP ? 0 : 1; u.uG2.value = inB ? 1 : 0;
     u.uSh.value = (window.__nosh ? 0 : 1) * 1.1 * ss((t - st.T3) / 3) * (1 - ss((t - o.tH - .5) / 2.6));
     r.render(pScene, pCam); return r.domElement;

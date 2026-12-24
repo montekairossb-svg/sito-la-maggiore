@@ -155,13 +155,14 @@ S1.add(st.o);
   const br = t => Math.sin(t * 1.1) * .5 + Math.sin(t * 2.3 + 1) * .3;
   return {
     /* rt: livello che si guarda; rt2: livello già visibile dentro la bollicina (solo durante il passaggio). mL = quanto da lontano si vede la colonia mentre ci si entra */
-    render(r, rt, t, W, H, cam, prep, rt2, mL, sh) {
+    /* foc: sfocature in più, in frazione della distanza: a = rete (entra a fuoco, poi si sfoca mentre la si attraversa), b = lieviti che entrano a fuoco */
+    render(r, rt, t, W, H, cam, prep, rt2, mL, sh, foc = { a: 0, b: 0 }) {
       const px = 2 * Math.tan(18 * Math.PI / 180) / rt.height; r.getClearColor(old); const oa = r.getClearAlpha(), ac = r.autoClear; r.setRenderTarget(rt); r.setClearColor(white, 1); r.clear(); r.autoClear = false;
       if (cam) { const D = Math.max(.3, cam.position.z - zF), pxc = 2 * Math.tan(cam.fov * Math.PI / 360) / rt.height, Df = D * (1 + .03 * br(t));
-        fil.U.uC.value.copy(AMB); fil.U.uT.value = t; fil.U.uAm.value = .55; grains(t); set(fil.U, Df, .062, 0, 1, pxc); set(st.U, Df, .062, 0, 1, pxc); r.render(S1, cam) }
+        fil.U.uC.value.copy(AMB); fil.U.uT.value = t; fil.U.uAm.value = .55; grains(t); set(fil.U, Df, .062, Math.min(D * foc.a, .34), 1, pxc); set(st.U, Df, .062, Math.min(D * foc.a, .34), 1, pxc); r.render(S1, cam) }
       if (rt2) { r.setRenderTarget(rt2); r.clear() }
       if (rt2 || !cam && t < 26.6 || prep) { const d = life(t, W, H, rt2 ? mL : 1, rt2 && sh), z0 = lerp(0, HB.z, ss((t - 22.2) / 1.6)), D = camL.position.z - z0 + 3.5 * (1 - ss((t - 22.2) / 1.6)) + br(t) * .035 * d;
-        set(lf.U, D, .05, 0, prep ? 1 : 1 - ss((t - 25.6) / 1), px); r.render(S2, camL) }
+        set(lf.U, D, .05, Math.min(d * foc.b, .3 * foc.b / .03), prep ? 1 : 1 - ss((t - 25.6) / 1), px); r.render(S2, camL) }
       if (t > 24.6 || prep) { const d = molec(t, W, H), i = ss((t - 24.8) / 2); set(mo.U, d * (1 + .02 * br(t)), .012, d * .03 * (1 - i), prep ? 1 : ss((t - 24.8) / 1.5), px); r.render(S3, camM) }
       r.autoClear = ac; r.setClearColor(old, oa); r.setRenderTarget(null);
     }
