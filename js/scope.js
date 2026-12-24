@@ -65,7 +65,7 @@ function ribbons(list) {
   const U = { ...focU(), uT: { value: 0 }, uAm: { value: 0 }, uO0: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector3() }, uBk: { value: 1 } };
   const m = new THREE.ShaderMaterial({ ...BL, side: THREE.DoubleSide, uniforms: U,
     vertexShader: `attribute vec3 aT;attribute vec4 aR;varying vec4 vA;varying float vS,vSd,vKk;uniform float uBk,uT,uAm;uniform vec3 uO0;${FOC}${FLOW}
-void main(){vec3 p0=position-uO0;vec3 p1=position+uAm*flow(p0,uT)+uAm*.10*vec3(sin(p0.y*1.9+uT*3.1),sin(p0.x*2.1-uT*2.7),0.);vec4 mv=modelViewMatrix*vec4(p1,1.);float D=max(-mv.z,.01);vec2 t=(modelViewMatrix*vec4(aT,0.)).xy;t=normalize(t+1e-6);float s=coc(D),R=aR.y+3.2*s,k=mod(aR.w,4.);
+void main(){vec3 p0=position-uO0;float hk=smoothstep(2.6,8.,length(p0.xy));/* la maglia in cui si entra resta ferma */vec3 p1=position+hk*uAm*flow(p0,uT)+hk*uAm*.10*vec3(sin(p0.y*1.9+uT*3.1),sin(p0.x*2.1-uT*2.7),0.);vec4 mv=modelViewMatrix*vec4(p1,1.);float D=max(-mv.z,.01);vec2 t=(modelViewMatrix*vec4(aT,0.)).xy;t=normalize(t+1e-6);float s=coc(D),R=aR.y+3.2*s,k=mod(aR.w,4.);
 vA=vec4(aR.x*R,aR.y,aR.z,D);vS=s;vSd=floor(aR.w/4.);vKk=k>=2.?(k-2.)*uBk:k;mv.xy+=vec2(-t.y,t.x)*aR.x*R;gl_Position=projectionMatrix*mv;}`,
     fragmentShader: `varying vec4 vA;varying float vS,vSd,vKk;uniform vec3 uC;${FOC}${NOISE}${OPT}
 void main(){float r=vA.y,s=vS,l=vA.z/r,y=vA.x/r;vec3 d=vec3(abs(vA.x))+vec3(-1.,0.,1.)*min(r*.02+s*.04,r*.10);float q=abs(y),fo=exp(-s/r*3.);
@@ -83,10 +83,10 @@ export function makeScope(net, F, zF) {
   /* ===== glutine e amido: stesse posizioni della parete dell'alveolo ===== */
   const fil = ribbons(net.lines); S1.add(fil.o);
   const O0 = new THREE.Vector3(net.B.X, net.B.Y, zF), st = shapes(net.GR.length + 80), SG_ = []; fil.U.uO0.value.copy(O0);
-  { const R = rng(3); for (const g of net.GR) { const keep = R(); if (g.pin) { SG_.push({ pin: 1, x: 0, y: 0, z: 0, r: 1.25, sd: 0, k: .30, e: .85 }); continue } if (keep > .5) continue; SG_.push({ x: g.X - O0.x, y: g.Y - O0.y, z: g.Z - O0.z, r: g.r * .97, sd: R(), k: .22 + .15 * R(), e: .55 + .35 * R(), ph: R() * 6.283, w: lerp(.5, 1.2, R()), dr: lerp(.35, 1.1, R()) }) } }
+  { const R = rng(3); for (const g of net.GR) { const keep = R(); if (keep > .5 || Math.hypot(g.X - O0.x, g.Y - O0.y) < g.r + 2.3) continue; SG_.push({ x: g.X - O0.x, y: g.Y - O0.y, z: g.Z - O0.z, r: g.r * .97, sd: R(), k: .22 + .15 * R(), e: .55 + .35 * R(), ph: R() * 6.283, w: lerp(.5, 1.2, R()), dr: lerp(.35, 1.1, R()) }) } }
   const GB = []; { const R = rng(23); for (let i = 0; i < 26; i++) GB.push({ x: lerp(-20, 20, R()), y: lerp(-14, 14, R()), z: lerp(-2, 2.5, R()), r: lerp(.25, .75, R()), ph: R(), per: lerp(3.5, 6, R()), sd: R() }) }
   /* i granuli dondolano ognuno per conto suo dentro la corrente comune; bollicine di gas nascono, crescono e salgono */
-  const grains = t => { st.begin(); const am = .55; for (const g of SG_) { if (g.pin) { st.add(O0.x, O0.y, O0.z, g.r, 0, 0, 0, 0, [.35, .62, 1.15], g.k, g.e, .22, .16, 2); continue } const f = flow(g.x, g.y, g.z, t), x = g.x + f[0] * am + Math.sin(t * g.w + g.ph) * g.dr * .55, y = g.y + f[1] * am + Math.cos(t * g.w * .8 + g.ph * 2) * g.dr * .55, z = g.z + f[2] * am, a = g.ph + t * .25 * g.w, q = g.r * .13;
+  const grains = t => { st.begin(); const am = .55; for (const g of SG_) { const f = flow(g.x, g.y, g.z, t), x = g.x + f[0] * am + Math.sin(t * g.w + g.ph) * g.dr * .55, y = g.y + f[1] * am + Math.cos(t * g.w * .8 + g.ph * 2) * g.dr * .55, z = g.z + f[2] * am, a = g.ph + t * .25 * g.w, q = g.r * .13;
       st.add(O0.x + x, O0.y + y, O0.z + z, g.r, Math.cos(a) * q, Math.sin(a) * q, 0, g.sd, [.35, .62, 1.15], g.k, g.e, .22, .16, 2) }
     for (const b of GB) { const c = ((t / b.per + b.ph) % 1 + 1) % 1, f = ss(c / .12) * (1 - ss((c - .86) / .14)), w = flow(b.x, b.y, b.z, t); st.add(O0.x + b.x + w[0] * am + Math.sin(t * 2 + b.ph * 9) * .2, O0.y + b.y + w[1] * am + c * 5, O0.z + b.z, b.r * (.35 + .75 * c), 0, 0, 0, b.sd, [.3, .5, .9], .08 * f, 1.5 * f, .4 * f, .45 * f, 3) } st.end() };
 S1.add(st.o);
