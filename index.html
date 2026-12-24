@@ -1646,8 +1646,8 @@ const MC=[
  {at:6.1,k:"Un solo alveolo · circa 1 centimetro",t:"Puntiamo a questo",p:"Alveoli irregolari e di tante misure sono il segno di una fermentazione lenta, con lievito madre."},
  {at:8.5,k:"Sul bordo · pochi millimetri",t:"Entriamo nell’alveolo",p:"Qui dentro c’era il gas che ha fatto crescere il pane."},
  {at:10.8,k:"Dentro la bolla · 1 millimetro",t:"La sua parete",p:"Sottile come un foglio di carta: semola cotta, lucida e compatta, che ha trattenuto il gas in forno."},
- {at:13.1,k:"Sulla parete · un decimo di millimetro",t:"I granuli di amido",p:"Siamo alla misura di un capello. L’amido è la riserva di energia del grano.",lg:[["#f3dfb4","granulo di amido"]]},
- {at:15.4,k:"Tra un granulo e l’altro · centesimi di millimetro",t:"Passiamo nel glutine",p:"Due proteine della semola, gliadine e glutenine, si legano con l’acqua e tengono insieme i granuli.",lg:[["#a85a1c","glutine"],["#f3dfb4","granulo di amido"]]},
+ {at:13.1,k:"Nella parete · un decimo di millimetro",t:"I fili del glutine",p:"Siamo alla misura di un capello. Due proteine della semola, gliadine e glutenine, si legano con l’acqua.",lg:[["#a85a1c","filo di glutine"]]},
+ {at:15.4,k:"Tra i fili · centesimi di millimetro",t:"I granuli di amido",p:"I cerchietti sono l’amido, la riserva di energia del grano. Il glutine li avvolge.",lg:[["#a85a1c","filo di glutine"],["#f3dfb4","granulo di amido"]]},
  {at:17.7,k:"Dentro la rete · un centesimo di millimetro",t:"Una rete elastica",p:"Il glutine trattiene il gas come un palloncino. In forno la struttura si fissa.",lg:[["#a85a1c","filo di glutine"]]},
  {at:20,k:"Tra le maglie · millesimi di millimetro",t:"I lieviti",p:"Mangiano gli zuccheri dell’amido, si moltiplicano per gemmazione e liberano il gas che gonfia l’impasto.",lg:[L_Y,["#7fa6bf","zuccheri"],["ring","CO₂"]]},
  {at:22.7,k:"Accanto ai lieviti · un millesimo di millimetro",t:"I batteri lattici",p:"Molto più numerosi dei lieviti, producono acido lattico e acido acetico.",lg:[L_B,L_L,L_A]},
@@ -1678,7 +1678,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=28")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=32")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -1869,7 +1869,7 @@ function frame(dt){
   if(idx!==cur){cur=idx;cap.classList.add("out");setTimeout(()=>{const c=MC[cur];cap.querySelector(".k").textContent=c.k;cap.querySelector("h2").textContent=c.t;cap.querySelector("p").textContent=c.p;
     cap.querySelector(".lg").innerHTML=(c.lg||[]).map(([col,l])=>`<span><i class="${col==="ring"?"rg":col==="h"?"hp":""}" ${col.startsWith("#")?`style="background:${col}"`:""}>${col==="h"?"H⁺":""}</i>${l}</span>`).join("");cap.classList.remove("out")},cap.querySelector("h2").textContent?260:0)}
   {const c=$("zf").classList,w=WAIT&&t<.04,d=ZS===ZSET.c&&t>=T;c.toggle("wait",w);c.toggle("flat",w&&!D3OK());$("zfStart").inert=!w;if(c.contains("done")!==d){c.toggle("done",d);zEnd.inert=!d}}
-  $("zf").classList.toggle("lab",ZS===ZSET.c&&V3.st===2&&t>16.2);
+  $("zf").classList.toggle("lab",ZS===ZSET.c&&V3.st===2&&t>15);
   fill.style.width=(t/T*100)+"%";{const r=Math.floor(t*2);tm.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0")+" / 1:00"}}
 let WAIT=false;const zEnd=$("zfEnd");
 function setPlay(o){playing=o;if(o)WAIT=false;if(o&&t>=T){t=0;cur=-1}btn.innerHTML=o?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':(t>=T?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>');btn.setAttribute("aria-label",o?"Pausa":t>=T?"Rivedi":"Riproduci")}
@@ -1903,7 +1903,7 @@ window.__zf={seek:s=>{t=s},play:setPlay,dbg:()=>({PSc,s:photoScale(t),c:pathC(ph
 })();
 
 /* ---------- routing ---------- */
-const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"],viaggio:["zoomfoto"],viaggio2:["zoomfoto"],scelta:["negozio","scelta"],viaggio3:["zoomfoto"],"viaggio3-2d":["zoomfoto"],"viaggio3-legno":["zoomfoto"],"viaggio3-scuro":["zoomfoto"],"viaggio3-teatro":["zoomfoto"]};
+const views=["home","scuola","zoomfoto","storia","negozio","ciambella","professionisti","contatti"],alias={pillole:["scuola","lez3"],viaggio:["zoomfoto"],viaggio2:["zoomfoto"],scelta:["negozio","scelta"],viaggio3:["zoomfoto"],"viaggio3-2d":["zoomfoto"],"viaggio3-fuoco":["zoomfoto"],"viaggio3-legno":["zoomfoto"],"viaggio3-scuro":["zoomfoto"],"viaggio3-teatro":["zoomfoto"]};
 const TITLES={scuola:"La scuola del pane",zoomfoto:"Viaggio al centro del pane",storia:"La nostra storia",negozio:"Negozio",ciambella:"Ciambella Federiciana",professionisti:"Professionisti",contatti:"Contatti"};
 function route(){
   let h=location.hash.slice(1),jump=null;if(alias[h]){jump=alias[h][1];h=alias[h][0]}
