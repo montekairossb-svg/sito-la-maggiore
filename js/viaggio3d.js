@@ -4,7 +4,7 @@
       nella cavità con un leggero movimento, seguendo esattamente lo zoom del film. Unità: pixel della foto base (y in su = -y foto). */
 import * as THREE from "./three.module.min.js";
 import { makeEnv, makeCell } from "./micro3d.js?v=17";
-import { makeScope } from "./scope.js?v=6";
+import { makeScope } from "./scope.js?v=7";
 const SMS = 2048;
 
 const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);

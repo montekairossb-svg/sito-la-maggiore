@@ -10,14 +10,15 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Panificio La Maggiore · Pane di Altamura DOP dal 1880</title>
-<link rel="preload" href="fonts/averia-libre-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/averia-libre-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-700.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.__imgFb=function(i){var f=i.getAttribute("data-fb");i.onerror=null;if(f&&i.src.indexOf(f)<0){i.src=f}else{i.style.visibility="hidden"}}</script>
 <style>
-/* Un solo carattere per tutto il sito: Averia Libre (licenza OFL, fonts/OFL.txt). Contorni morbidi e irregolari, vicini alla scritta a mano del logo */
-@font-face{font-family:"Averia Libre";src:url(fonts/averia-libre-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Averia Libre";src:url(fonts/averia-libre-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Averia Libre";src:url(fonts/averia-libre-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+/* Un solo carattere per tutto il sito: Alegreya (licenza OFL, fonts/OFL.txt), scelto dal panificio. size-adjust compensa le minuscole piccole */
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-400.woff2) format("woff2");font-weight:400;font-style:normal;size-adjust:109%;font-display:swap}
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;size-adjust:109%;font-display:swap}
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-500.woff2) format("woff2");font-weight:500;font-style:normal;size-adjust:109%;font-display:swap}
+@font-face{font-family:"Alegreya";src:url(fonts/alegreya-700.woff2) format("woff2");font-weight:700;font-style:normal;size-adjust:109%;font-display:swap}
 /* Layout: sito a pagine con header blu del marchio; fasce alterne crema / blu / ocra; il motivo a cerchi concentrici del catalogo fa da firma */
 :root{
   --bg:#f7f2e8;        /* crema del catalogo */
@@ -32,7 +33,7 @@
   --crust:#a45a22;
   --coral:#d9574a;     /* linea Benessere & Salute */
   --green:#4d8a4a;     /* linea Vegan */
-  --font:"Averia Libre",Georgia,serif;
+  --font:"Alegreya",Georgia,serif;
   /* ruoli: usano tutti lo stesso carattere */
   --display:var(--font);--body:var(--font);--serif:var(--font);--mono:var(--font);
 }
@@ -57,6 +58,8 @@ a{color:inherit}
 .serif{font-family:var(--serif);font-style:italic;font-weight:400}
 :focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* cifre allineate: prezzi e pesi si leggono meglio */
+*,::before,::after{font-variant-numeric:lining-nums!important}
 .spaced{font-family:var(--font);font-style:italic;font-weight:400;font-size:1.12rem;line-height:1.3;color:var(--ochre-ink)}
 .band-blue .spaced,.hero .spaced{color:var(--ochre)}
 .muted{color:var(--muted)}
@@ -200,7 +203,7 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 .card h3{font-size:1.02rem;line-height:1.25}
 .card .meta{font:400 0.84rem var(--mono);color:var(--muted)}
 .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:8px}
-.card .price{font:700 1.1rem var(--display);font-variant-numeric:tabular-nums}
+.card .price{font:700 1.1rem var(--display);font-variant-numeric:lining-nums tabular-nums!important}
 .add{border:0;background:var(--blue);color:var(--on-blue);border-radius:999px;padding:8px 14px;font:700 0.88rem var(--body);cursor:pointer}
 .linkbtn{border:0;background:none;color:var(--ochre-ink);font:700 0.88rem var(--body);cursor:pointer;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .shop{display:grid;grid-template-columns:250px 1fr;gap:32px;align-items:start}
@@ -223,7 +226,7 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 .modal .txt{padding:22px;display:flex;flex-direction:column;gap:12px}
 .nut{width:100%;border-collapse:collapse;font-size:.9rem}
 .nut td{padding:5px 0;border-bottom:1px solid var(--line)}
-.nut td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.nut td:last-child{text-align:right;font-variant-numeric:lining-nums tabular-nums!important;font-family:var(--mono)}
 @media (max-width:640px){.modal .box{grid-template-columns:1fr}.modal .box .frame{aspect-ratio:16/9}}
 
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -237,7 +240,7 @@ nav.main a[aria-current="page"]{background:#e39a3b;color:#1d2752}
 .tli{position:relative;padding:0 0 40px 30px;display:grid;grid-template-columns:160px 1fr 260px;gap:22px;align-items:start}
 .tli > *{min-width:0}
 .tli::before{content:"";position:absolute;left:-9px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ochre)}
-.tli .y{font:700 2rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--blue)}
+.tli .y{font:700 2rem/1 var(--display);font-variant-numeric:lining-nums tabular-nums!important;color:var(--blue)}
 .tli .y small{display:block;font:400 0.84rem var(--mono);color:var(--crust);margin-top:6px;}
 .tli .frame{aspect-ratio:4/3}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tli .y{color:var(--ochre)}}
@@ -365,7 +368,7 @@ input,select,textarea{font-size:16px}
 .drawer li{align-items:center;display:grid;grid-template-columns:1fr auto auto;gap:10px}
 .qty{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:2px}
 .qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);font:700 1.10rem var(--body);cursor:pointer}
-.cl-p{font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.cl-p{font-variant-numeric:lining-nums tabular-nums!important;min-width:62px;text-align:right}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:95;background:#1d2752;color:#f7f2e8;padding:10px 16px;border-radius:999px;font:700 0.88rem var(--body);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
 .mcart{display:none}
 /* archivio */
@@ -559,7 +562,7 @@ input,select,textarea{font-size:16px}
 .zf-cap .lg i.hp{width:auto;height:auto;border-radius:999px;background:#ffe7a8;color:#5a3418;font:700 .66rem var(--body);font-style:normal;padding:1px 5px;box-shadow:none}
 .zf-scale{position:absolute;right:clamp(16px,3vw,32px);bottom:86px;text-align:right;z-index:3;opacity:0;color:#f7f2e8;font:500 .76rem var(--mono);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .zf-scale i{display:block;height:3px;width:72px;background:#f7f2e8;border-radius:2px;margin:0 0 6px auto}
-.zf-mag{display:block;font:600 clamp(1.05rem,2.4vw,1.5rem) var(--display);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.zf-mag{display:block;font:600 clamp(1.05rem,2.4vw,1.5rem) var(--display);margin-bottom:6px;font-variant-numeric:lining-nums tabular-nums!important}
 .zf-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,3vw,32px) calc(14px + env(safe-area-inset-bottom,0px));z-index:3;background:linear-gradient(rgba(10,6,3,0),rgba(10,6,3,.6))}
 .zf-ctl button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#f7f2e8;color:#1d2752;display:grid;place-items:center;cursor:pointer}
 .zf-ctl button svg{width:18px;height:18px;fill:currentColor}
@@ -811,8 +814,8 @@ sub,sup{font-size:.7em;line-height:0}
  <g transform="rotate(-6 300 120) translate(0 -18)">
   <rect x="105" y="30" width="390" height="205" rx="10" fill="#283c80"/>
   <rect x="122" y="46" width="356" height="173" rx="6" fill="none" stroke="#e39a3b" stroke-width="2.4" stroke-dasharray="2 7"/>
-  <text x="300" y="84" text-anchor="middle" fill="#e39a3b" stroke="none" font-family="Averia Libre,Georgia,serif" font-style="italic" font-size="40">La Maggiore</text>
-  <text x="300" y="112" text-anchor="middle" fill="#f7f2e8" stroke="none" font-family="Averia Libre,Georgia,serif" font-weight="600" font-size="15" letter-spacing="6">BOX ALTAMURA</text>
+  <text x="300" y="84" text-anchor="middle" fill="#e39a3b" stroke="none" font-family="Alegreya,Georgia,serif" font-style="italic" font-size="40">La Maggiore</text>
+  <text x="300" y="112" text-anchor="middle" fill="#f7f2e8" stroke="none" font-family="Alegreya,Georgia,serif" font-weight="600" font-size="15" letter-spacing="6">BOX ALTAMURA</text>
   <g stroke="#e39a3b" stroke-width="2.4" fill="none"><path d="M170 96v-34M170 70l-8-7M170 78l-8-7M170 86l-8-7M170 70l8-7M170 78l8-7M170 86l8-7"/><path d="M430 96v-34M430 70l-8-7M430 78l-8-7M430 86l-8-7M430 70l8-7M430 78l8-7M430 86l8-7"/></g>
  </g>
  <!-- interno -->
@@ -826,8 +829,8 @@ sub,sup{font-size:.7em;line-height:0}
  <path d="M318 118 L326 104 L384 104 L392 118" fill="#dcbd88"/>
  <path d="M326 104 l6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8" fill="none" stroke-width="2"/>
  <rect x="320" y="150" width="70" height="50" rx="5" fill="#283c80"/>
- <text x="355" y="172" text-anchor="middle" fill="#f7f2e8" stroke="none" font-family="Averia Libre,Georgia,serif" font-weight="600" font-size="10.5" letter-spacing="1">CROSTINI</text>
- <text x="355" y="189" text-anchor="middle" fill="#e39a3b" stroke="none" font-family="Averia Libre,Georgia,serif" font-style="italic" font-size="12">Cappelli</text>
+ <text x="355" y="172" text-anchor="middle" fill="#f7f2e8" stroke="none" font-family="Alegreya,Georgia,serif" font-weight="600" font-size="10.5" letter-spacing="1">CROSTINI</text>
+ <text x="355" y="189" text-anchor="middle" fill="#e39a3b" stroke="none" font-family="Alegreya,Georgia,serif" font-style="italic" font-size="12">Cappelli</text>
  <!-- pane di altamura DOP (accavallato) -->
  <path d="M120 252 C112 196 150 158 214 152 C268 148 312 178 314 228 L314 252 Z" fill="#c9823c"/>
  <path d="M150 196 C162 150 214 120 262 136 C300 148 312 182 300 206 C270 186 210 178 150 196 Z" fill="#a45a22"/>
@@ -846,11 +849,11 @@ sub,sup{font-size:.7em;line-height:0}
  <path d="M74 262 L526 262" stroke-width="4"/>
  <rect x="84" y="300" width="432" height="44" fill="#283c80" stroke="none" transform="skewX(0)"/>
  <path d="M80 300 L520 300 M84 344 L516 344" />
- <text x="300" y="328" text-anchor="middle" fill="#f7f2e8" stroke="none" font-family="Averia Libre,Georgia,serif" font-weight="600" font-size="13" letter-spacing="3">PANIFICIO LA MAGGIORE · ALTAMURA</text>
+ <text x="300" y="328" text-anchor="middle" fill="#f7f2e8" stroke="none" font-family="Alegreya,Georgia,serif" font-weight="600" font-size="13" letter-spacing="3">PANIFICIO LA MAGGIORE · ALTAMURA</text>
  <!-- bollino DOP -->
  <g transform="rotate(-10 452 378)"><circle cx="452" cy="378" r="34" fill="#e39a3b"/><circle cx="452" cy="378" r="26" fill="none" stroke-width="1.8" stroke-dasharray="3 4"/>
- <text x="452" y="375" text-anchor="middle" fill="#1d2752" stroke="none" font-family="Averia Libre,Georgia,serif" font-weight="700" font-size="14">DOP</text>
- <text x="452" y="390" text-anchor="middle" fill="#1d2752" stroke="none" font-family="Averia Libre,Georgia,serif" font-weight="600" font-size="7.5" letter-spacing="1">ALTAMURA</text></g>
+ <text x="452" y="375" text-anchor="middle" fill="#1d2752" stroke="none" font-family="Alegreya,Georgia,serif" font-weight="700" font-size="14">DOP</text>
+ <text x="452" y="390" text-anchor="middle" fill="#1d2752" stroke="none" font-family="Alegreya,Georgia,serif" font-weight="600" font-size="7.5" letter-spacing="1">ALTAMURA</text></g>
 </g>
 </svg>
           <div class="stack" style="gap:12px">
@@ -1200,7 +1203,7 @@ sub,sup{font-size:.7em;line-height:0}
           <ellipse cx="160" cy="110" rx="64" ry="50" fill="url(#lwBub)"/>
           <ellipse cx="160" cy="110" rx="64" ry="50" fill="none" stroke="#fff4dc" stroke-width="3" opacity=".8"/>
           <ellipse cx="136" cy="88" rx="24" ry="12" fill="#fff" opacity=".55" transform="rotate(-28 136 88)"/>
-          <text x="160" y="118" text-anchor="middle" font-family="Averia Libre,Georgia,serif" font-weight="700" font-size="20" fill="#fff8ea">CO₂</text>
+          <text x="160" y="118" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="700" font-size="20" fill="#fff8ea">CO₂</text>
           <g stroke="#a8844a" stroke-width="1.2"><ellipse cx="62" cy="160" rx="16" ry="11" fill="url(#lwSt)"/><ellipse cx="258" cy="70" rx="14" ry="10" fill="url(#lwSt)"/><ellipse cx="250" cy="176" rx="12" ry="8" fill="url(#lwSt)"/><ellipse cx="74" cy="44" rx="11" ry="8" fill="url(#lwSt)"/></g>
         </svg>
         <div class="lw-nettxt"><span class="lw-tag" style="--c:#b07a3a">Il palcoscenico</span><h3>Il glutine, la rete che trattiene il gas</h3><p>Con l’acqua, le proteine della semola (gliadine e glutenine) formano una rete elastica che trattiene le bolle di gas. In forno la rete si fissa insieme all’amido e nascono gli alveoli.</p>
@@ -1314,7 +1317,7 @@ sub,sup{font-size:.7em;line-height:0}
           <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#efe6d3"/>
             <g stroke="#fffaf0" stroke-linecap="round" fill="none"><path d="M-10 210 C80 190 160 200 230 150 S360 80 420 70" stroke-width="16"/><path d="M120 -10 L170 320" stroke-width="10"/><path d="M-10 90 L420 130" stroke-width="8"/><path d="M290 -10 L250 320" stroke-width="8"/><path d="M-10 270 L420 250" stroke-width="6"/></g>
             <g fill="#e2d6bd"><rect x="20" y="110" width="80" height="60" rx="6"/><rect x="190" y="20" width="80" height="80" rx="6"/><rect x="300" y="160" width="90" height="70" rx="6"/><rect x="185" y="200" width="50" height="40" rx="6"/></g>
-            <text x="250" y="118" font-family="Averia Libre,Georgia,serif" font-size="11" fill="#8a7a5c" transform="rotate(-20 250 118)">Via Matera</text>
+            <text x="250" y="118" font-family="Alegreya,Georgia,serif" font-size="11" fill="#8a7a5c" transform="rotate(-20 250 118)">Via Matera</text>
             <g transform="translate(205 140)"><circle r="34" fill="#e39a3b" opacity=".25"/><path d="M0 14s-16-14-16-26a16 16 0 0 1 32 0C16 0 0 14 0 14z" fill="#283c80" transform="translate(0 -14)"/><circle cy="-26" r="6" fill="#f7f2e8"/></g>
           </svg>
         </div>
@@ -1428,7 +1431,7 @@ const MF=(function(){
         const depth=p.k==="water"?.55:1;one(g,M[p.k],X,Y,p.a,k*(p.k==="water"?.9:1.05),depth);
         if(p.k!=="water"){const d=Math.hypot(X-S/2,Y-S/2);if(d<bd){bd=d;best={X,Y,k:p.k}}}}});
     g.globalAlpha=1;
-    if(!nolab&&best&&bd<S*.4){const t=M[best.k].lab;g.font=`600 ${Math.round(S*.05)}px 'Averia Libre', serif`;const w=g.measureText(t).width+S*.04,h=S*.075,x=Math.min(S-w-S*.06,Math.max(S*.06,best.X-w/2)),y=Math.min(S*.86,best.Y+S*.1);
+    if(!nolab&&best&&bd<S*.4){const t=M[best.k].lab;g.font=`600 ${Math.round(S*.05)}px 'Alegreya', serif`;const w=g.measureText(t).width+S*.04,h=S*.075,x=Math.min(S-w-S*.06,Math.max(S*.06,best.X-w/2)),y=Math.min(S*.86,best.Y+S*.1);
       g.fillStyle=best.k==="lactic"?"rgba(227,154,59,.95)":"rgba(88,194,108,.95)";g.beginPath();g.roundRect?g.roundRect(x,y,w,h,h/2):g.rect(x,y,w,h);g.fill();g.fillStyle="#1d2752";g.textAlign="left";g.fillText(t,x+S*.02,y+h*.7)}
   }
   return{step,draw,WD,HD};
@@ -1678,7 +1681,7 @@ function show3D(c,f){if(f||t<SEG.glu[0]-.02){if(c.parentNode!==cv.parentNode){c.
 
 function load3D(){if(V3.st||!D3OK())return;V3.st=1;const D=ZS.d3,lv=D.lv;
   const ld=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(ok=>im.addEventListener("load",ok,{once:true}));
-  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=28")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
+  ld(imgs[0]).then(()=>import("./js/viaggio3d.js?v=29")).then(m=>m.create({F,FW,FH,holes:ZS.holes,open:"img/fc-open.webp",wall:"img/fc-wall.webp",tH:SEG.glu[0],RATE,depth:"img/fc-depth.png",depthRect:PY[lv],lv:PY.slice(lv-1).map((rect,i)=>({rect,img:imgs[lv-1+i]})),
     intro:{lv:PY.slice(0,lv).map((rect,i)=>({rect,img:imgs[i]})),woodS:"img/fc-woodS.jpg",woodB:ZS.wood,woodR:ZS.woodR,crust:"img/fc-crust.jpg",crustN:"img/fc-crust-n.jpg",outline:"img/fc-outline.json?v=3",TH:D.TH,edge:D.edge,tilt:D.tilt,lift:D.lift,theatre:location.hash!=="#viaggio3-legno",look:(location.hash.match(/^#viaggio3-(legno|scuro|teatro)$/)||[0,"farina"])[1]}}))
     .then(api=>{V3.api=api;V3.st=2}).catch(e=>{console.warn("3D non disponibile",e);V3.st=3})}
 function photoScale(tt){if(ZS.cov)return photoScaleC(tt);const key=W+"x"+H+FW;if(!PSc||PSc.k!==key){const sF=Math.min(W/FW,H/FH)*1.06,t1=SEG.glu[0],rT=.27*Math.min(W,H),sEnd=rT/HRM;
@@ -1837,7 +1840,7 @@ function drawMolec(tt,z,dt){const D=Math.max(W,H),S=Math.min(1600,Math.round(D*d
   if(typeof MF!=="undefined")MF.draw(mg,S,MF.WD/2,MF.HD/2,span,true);g.drawImage(mc,(W-D)/2,(H-D)/2,D,D);
   if(dt&&Math.random()<dt*5)HP.push({x:lerp(.1,.9,Math.random())*W,y:lerp(.12,.8,Math.random())*H,vx:lerp(-10,10,Math.random()),vy:lerp(-14,-4,Math.random()),l:0});
   HP.forEach(h=>{h.x+=h.vx*dt;h.y+=h.vy*dt;h.l+=dt});HP=HP.filter(h=>h.l<3.2);
-  const ga=g.globalAlpha,fs=Math.max(12,Math.min(W,H)*.032);g.font="700 "+fs+"px 'Averia Libre', serif";g.textAlign="center";g.textBaseline="middle";
+  const ga=g.globalAlpha,fs=Math.max(12,Math.min(W,H)*.032);g.font="700 "+fs+"px 'Alegreya', serif";g.textAlign="center";g.textBaseline="middle";
   HP.forEach(h=>{const a=Math.sin(Math.PI*h.l/3.2);g.globalAlpha=ga*a;const r=fs*1.05;const gr=g.createRadialGradient(h.x,h.y,0,h.x,h.y,r*1.8);gr.addColorStop(0,"rgba(255,214,120,.55)");gr.addColorStop(1,"rgba(255,214,120,0)");g.fillStyle=gr;g.beginPath();g.arc(h.x,h.y,r*1.8,0,7);g.fill();
     g.fillStyle="#ffe7a8";g.beginPath();g.arc(h.x,h.y,r,0,7);g.fill();g.fillStyle="#5a3418";g.fillText("H⁺",h.x,h.y+1)});g.globalAlpha=ga;
   return span*1.4e-8/D}
